@@ -17,7 +17,7 @@ Welcome to the Package-Notification-HUB-AppDaemon wiki!
   * [HUB Alexa](#hub-alexa)
   * [HUB Google](#hub-google)
   * [Build Messages](#build-messages)
-- [Automations Examples](#automation-examples)
+- [Automations Examples](#automations-examples)
   * [Examples](#examples)
     + [Examples](#examples-1)
       - [Examples](#examples-2)
@@ -232,7 +232,7 @@ Sotto “data:” andremo ad inserire tutti i parametri che riguardano la nostra
 ## Secret
 
 
-### [Automation Examples][AutoEx]
+### [Automations Examples][AutoEx]
 
 <details>
 <summary>Click to expand</summary>
