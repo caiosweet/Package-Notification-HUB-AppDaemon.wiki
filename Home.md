@@ -140,7 +140,7 @@ alexa:
 ```yaml
 alexa:
   message: >
-    Parlo piano e abbassa voce. Sono le 11 Buonanotte e sogni d'oro!
+    Parlo piano e a bassa voce. Sono le 11 Buonanotte e sogni d'oro!
   whisper: true
   rate: 80
   ssml_volume: 4.1
