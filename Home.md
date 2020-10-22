@@ -89,8 +89,8 @@ Sotto “data:” andremo ad inserire tutti i parametri che riguardano la nostra
 | title                 | string      | Optional      | None | Titolo per il servizio push (non valido per dropin notification)
 | push                  | bool      | Optional      | False | Se vero, invia una notifica push oltre al messaggio tts |
 | wait_time             | float      | Optional      | input_number.tts_wait_time | Tempo stimato per la conclusione del messaggio, prima di passare al successivo. Valore espresso in secondi |
-| ssml_switch           | bool      | Optional      | False / input_boolean.alexa_ssml | bypassa switch della UI Attiva o disattiva la modalità [SSML][SSML]|
-| audio                 | string      | Optional      | None | File audio da riprodurre via internet (es. `soundbank://soundlibrary/foley/amzn_sfx_clock_ticking_01` ) <br>o `<audio src="soundbank://soundlibrary/foley/amzn_sfx_clock_ticking_01"/>` |
+| ssml_switch           | bool      | Optional      | False / input_boolean.alexa_ssml | by-pass switch della UI Attiva o disattiva la modalità [SSML][SSML]|
+| audio                 | string      | Optional      | None | File audio da riprodurre. [see below examples](#examplse-alexa) |
 | language              | string      | Optional      | input_select.language | Il formato è xx-XX (es. en-GB) vedi tabella lingue supportate |
 | rate                  | float      | Optional      | input_number.alexa_prosody_rate | valore min 20 max 200 |
 | pitch                 | float      | Optional      | input_number.alexa_prosody_pitch | valore min -33.3 max 50 |
