@@ -25,7 +25,7 @@ Welcome to the Package-Notification-HUB-AppDaemon wiki!
 
 # What This Is
 
-Centro Notifiche è un package che funziona insieme all'app [Notifier](https://github.com/jumping2000/notifier) in AppDaemon,
+Centro Notifiche è un package che funziona insieme all'[App Notifier][Notifier] in [AppDaemon][AppDaemon],
 
 # What It Does
 
@@ -53,47 +53,49 @@ How this works
 
 # Variables
 
+Ricordate sempre che queste opzioni sovrascrivono quelle impostate di default (UI)<br>
 Sotto “data:” andremo ad inserire tutti i parametri che riguardano la nostra notifica, compreso il messaggio vero e proprio, se non inseriamo nessun parametro ma soltanto il “message” il centro notifiche utilizzerà tutte le impostazioni di default che abbiamo settato nel frontend. Vi lascio una lista completa dei parametri data da noi previsti ed il loro funzionamento:
 
 | Options               | Type      | Requirement   | Default   | Description |
 | --------------------- | --------- | ------------- | --------- | ----------- |
-| message | string  | Required    | xxxxxxx | inserite qui il testo racchiuso tra ” ” per il messaggio vero e proprio |
-| title   | string  | Optional    | ???? | inserite qui il testo racchiuso tra " " per dare un titolo alla vostra notifica testuale |
-| notify  | string  | Optional    | True/input_select.text_notify| 0 non verrà inviata alcuna notifica testuale, ricordate sempre che queste opzioni 
+| message | string  | Required    | | inserite qui il testo racchiuso tra singoli o dippi apici (" ") per il messaggio vero e proprio |
+| title   | string  | Optional    | None | inserite qui il testo racchiuso tra singoli o dippi apici (" ") per dare un titolo alla vostra notifica testuale |
+| notify  | string  | Optional    | input_select.text_notify (UI)| 0(zero)/false non verrà inviata alcuna notifica testuale. <br> nome della notifica da utilizzare, ad esempio famiglia (se avete un servizio notifica chiamato cosi) oppure telegram etc etc, va da se che se nel fronted avete impostato come defaul telegram e volete inviare a questo servizio è inutile aggiungere questo parametro.
 | caption  | string | Optional | Message | se lasciato vuoto il testo della funzione “message:” viene inserito nell’immagine, altrimenti potete scrivere il testo direttamente qui |
-| file  | string | Optional | ???? | inserite il link di un file da inviare, funziona solo con i servizi notifiche che permettono di inviarle. |
-| url  | string | Optional | ???? |  inserite il link di un immagine da inviare, funziona solo con i servizi notifiche che permettono di inviarle. |
-| link  | string | Optional | ???? |  https://hassiohelp.eu/ per inviare il link nella notifica testuale. |
-| called_number  | int | Optional | False/input_text.phone_called_number | Inserite il numero da chiamare se usate l’addon voip, oppure l’user name telegram se usate call me bot |
+| file  | string | Optional | None | inserite il link di un file da inviare, funziona solo con i servizi notifiche che permettono di inviarle. |
+| url  | string | Optional | None |  inserite il link di un immagine da inviare, funziona solo con i servizi notifiche che permettono di inviarle. |
+| link  | string | Optional | None |  https://hassiohelp.eu/ per inviare il link nella notifica testuale. |
+| called_number  | int | Optional | input_text.phone_called_number (UI)| Inserite il numero da chiamare se usate l’addon voip, oppure l’user name telegram se usate call me bot |
 | priority  | bool | Optional | False | by-passa il DND (do not disturb), utile per tutte quelle notifiche di emergenza che vogliamo siano riprodotte anche quando stiamo dormendo. |
-| no_show  | bool | Optional | True | disabilita la notifica persistente per questo messaggio. |
-| location  | string | Optional | True | se non specificato invia in entrambi i casi home: per inviare le notifiche di testo soltanto quando siete a casa. not_home: per inviare le notifiche di testo soltanto quando non siete a casa. |
-| alexa   | dict | Optional | False | [see below](#alexa) |
-| google  | dict | Optional | False | [see below](#google) |
+| no_show  | bool | Optional | False | disabilita la notifica persistente per questo messaggio. |
+| location  | string | Optional | None | se non specificato invia in entrambi i casi. <br> home: per inviare le notifiche di testo soltanto quando siete a casa. <br> not_home: per inviare le notifiche di testo soltanto quando non siete a casa. |
+| alexa   | dict | Optional | None | [see below](#alexa) |
+| google  | dict | Optional | None | [see below](#google) |
 
 #### Alexa
 
 | Options               | Type      | Requirement   | Default   | Description |
 | --------------------- | --------- | -----------   | -------   | ----------- |
-| mode                  | bool      | Required      | False  | xxxxxxx |
-| message_tts           | string      | Optional      | Message | xxxxxxx |
-| media_player          | string      | Optional      | input_select.notification_media_player_alexa | xxxxxxx |
-| volume                | float      | Optional    | ??? | xxxxxxx |
-| method                | string      | Optional      | input_select.default_alexa_method | xxxxxxx |
-| type                  | string      | Optional      | input_select.default_alexa_type | xxxxxxx |
-| push                  | bool      | Optional      | False | xxxxxxx |
-| wait_time             | float      | Optional      | input_number.tts_wait_time | xxxxxxx |
-| ssml_switch           | bool      | Optional      | False | xxxxxxx |
-| audio                 | string      | Optional      | None | xxxxxxx |
-| language              | string      | Optional      | input_select.language | xxxxxxx |
-| rate                  | float      | Optional      | input_number.alexa_prosody_rate | xxxxxxx |
-| pitch                 | float      | Optional      | input_number.alexa_prosody_pitch | xxxxxxx |
-| ssml_volume           | float      | Optional      | input_number.alexa_prosody_volume | xxxxxxx |
-| voice                 | string      | Optional      | input_select.alexa_voice | xxxxxxx |
-| whisper               | bool      | Optional      | False | xxxxxxx |
+| mode                  | bool      | Required      | False  | Attiva il TTS per questo messaggio |
+| message_tts / message | string      | Optional      | Message | Se non specificato, prende il valore del messaggio principale. <br> Per alexa si può scrivere anche solo message, sovrascrive comunque il messaggio principale e non passa per il template build message nel caso lo utilizzi. |
+| media_player          | string      | Optional      | input_select.notification_media_player_alexa (UI) | Entity o friendly_name del media player, sensore o gruppo. Anche misti (es. Last Alexa, Studio, media_player.sala|
+| volume                | float      | Optional    | None | Volume con un valore compreso tra 0 a 1 (es. 0.3) |
+| method                | string      | Optional      | input_select.default_alexa_method (UI)| all, speak |
+| type                  | string      | Optional      | input_select.default_alexa_type (UI)| tts, announce, push, dropin, dropin_notification |
+| title                 | string      | Optional      | None | Titolo per il servizio push (non valido per dropin notification)
+| push                  | bool      | Optional      | False | Se vero, invia una notifica push oltre al messaggio tts |
+| wait_time             | float      | Optional      | input_number.tts_wait_time (UI)| Tempo stimato per la conclusione del messaggio, prima di passare al successivo. Valore espresso in secondi |
+| ssml_switch           | bool      | Optional      | False / input_boolean.alexa_ssml (UI)| bypassa switch della UI Attiva o disattiva la modalità SSML|
+| audio                 | string      | Optional      | None | File audio da riprodurre via internet (es. `soundbank://soundlibrary/foley/amzn_sfx_clock_ticking_01` ) o `<audio src="soundbank://soundlibrary/foley/amzn_sfx_clock_ticking_01"/>` |
+| language              | string      | Optional      | input_select.language (UI) | Il formato è xx-XX (es. en-GB) vedi tabella lingue supportate |
+| rate                  | float      | Optional      | input_number.alexa_prosody_rate (UI)| valore min 20 max 200 |
+| pitch                 | float      | Optional      | input_number.alexa_prosody_pitch (UI)| valore min -33.3 max 50 |
+| ssml_volume           | float      | Optional      | input_number.alexa_prosody_volume (UI)| valore min -50 max 4.08 |
+| voice                 | string      | Optional      | input_select.alexa_voice (UI)| Vedi tabella voci supportate |
+| whisper               | bool      | Optional      | False | Parla sottovoce |
 | notifier              | string      | Optional      | alexa_media | Services Alexa|
-| media_content_id      | string      | Optional      | None | xxxxxxx |
-| media_content_type    | string      | Optional      | None | xxxxxxx |
+| media_content_id      | string      | Optional      | None | da ricordare, con media content non c'è coda... non c'è modo di sapere se Alexa parla... |
+| media_content_type    | string      | Optional      | None | sound, image, TUNEIN, AMAZON_MUSIC, SPOTIFY, APPLE_MUSIC ... |
 
 
 #### Google
@@ -102,124 +104,75 @@ Sotto “data:” andremo ad inserire tutti i parametri che riguardano la nostra
 | --------------------- | --------- | -----------   | -------   | ----------- |
 | mode                  | bool      | Required      | Optional  | xxxxxxx |
 | message_tts           | string      | Optional      | Message | xxxxxxx |
-| volume                | float     | Optional      | Optional  | xxxxxxx |
-| media_content_id      | float     | Optional      | Optional  | xxxxxxx |
-| media_content_type    | string      | Optional      | Optional | xxxxxxx |
+| volume                | float     | Optional      | None  | xxxxxxx |
+| media_content_id      | float     | Optional      | None  | xxxxxxx |
+| media_content_type    | string      | Optional      | None | xxxxxxx |
 
 
 # File
 
-## [HUB Main][HubMain]
+  To know all the package entities, use this jinja code in dev-tools templates
+  ```yaml
+  {% for state in states -%}
+  {% if 'centro notifiche' in state.attributes.package|lower %}
+  - {{ state.entity_id -}}
+  {% endif %}
+  {%- endfor %}
+  ```
+
+## [Hub Main][HubMain]
+
+Questo è il file principale, necessario per creare l'evento HUB tramite lo script my_notify.
+Contiene numerose entities, dai sensori per calcolare il periodo del giorno, 
+al sensore per il DND (Do Not Disturb), ai vari interruttori per controllare
+priorità dei messaggi, testo e tts, vacanze, giorni festivi etc ect
+e altro. 
 <details>
-<summary>All Entities - Click to expand</summary>
+<summary>Jinja code to show all HubMain entities - Click to expand</summary>
 
-  #### AUTOMATION
-
-  ```yaml
-    automation.create_notification_automation_group_hub
-    automation.guest_mode_hub
-    automation.notification_repeat_last_message_hub
-    automation.send_intercom_message_hub
-  ```
-  #### BINARY SENSOR
-  ```yaml
-    binary_sensor.dnd
-  ```
-  #### GROUP
 ```yaml
-    group.automations_notification_hub
-    group.location_tracker
-```
-  #### INPUT BOOLEAN
-```yaml
-    input_boolean.guest_mode
-    input_boolean.holidays
-    input_boolean.last_message
-    input_boolean.phone_notifications
-    input_boolean.priority_message
-    input_boolean.screen_notifications
-    input_boolean.speech_notifications
-    input_boolean.text_notifications
-```
-  #### INPUT DATETIME
-```yaml
-    input_datetime.start_morning
-    input_datetime.start_afternoon
-    input_datetime.start_evening
-    input_datetime.start_night
-```
-  #### INPUT NUMBER
-```yaml
-    input_number.morning_volume
-    input_number.afternoon_volume
-    input_number.evening_volume
-    input_number.night_volume
-    input_number.default_restore_volume
-    input_number.intercom_message_volume
-    input_number.tts_wait_time
-```
-  #### INPUT SELECT
-```yaml
-    input_select.language
-    input_select.phone_notify
-    input_select.text_notify
-```
-  #### INPUT TEXT
-```yaml
-    input_text.phone_called_number
-    input_text.last_message
-    input_text.intercom_message_hub
-    input_text.personal_assistant_name
-```
-  #### SCRIPT
-```yaml
-    script.my_notify
-```
-  #### SENSOR
-```yaml
-    sensor.period_of_day
-    sensor.period_of_day_volume
+{% for state in states -%}
+{% if 'centro notifiche' in state.attributes.package|lower 
+  and 'main' in state.attributes.version|lower %}
+- {{ state.entity_id -}}
+{% endif %}
+{%- endfor %}
 ```
 </details>
 
-## [HUB Alexa][HubAlexa]
-
+## [Hub Alexa][HubGoogle]
+Questo file contiene tutte le entities utilizzate per Alexa.
+Se non hai nessun dispositivo Amazon Alexa, puoi eliminarlo, 
+risparmiando inutili entities nel sistema.
 <details>
-<summary>All Entities - Click to expand</summary>
- 
-  ## AUTOMAZIONI
+<summary>Jinja code to show all HubAlexa entities - Click to expand</summary>
+
 ```yaml
-    automation.alexa_volume_automatico
-```
-  ## INPUT 
-```yaml
-    input_boolean.alexa_switch
-    input_boolean.alexa_ssml
-    input_number.alexa_prosody_rate
-    input_number.alexa_prosody_pitch
-    input_number.alexa_prosody_volume
-    input_select.alexa_voice
-    #input_select.alexa_language
-    input_select.notification_media_player_alexa
-    input_select.default_alexa_method
-    input_select.default_alexa_type
-```
-  ## SCRIPT
-```yaml
-    script.ssml_reset
-```
-  ## SENSOR
-```yaml
-    #sensor.last_alexa
-    sensor.media_player_alexa
+{% for state in states -%}
+{% if 'centro notifiche' in state.attributes.package|lower 
+  and 'alexa' in state.attributes.version|lower %}
+- {{ state.entity_id -}}
+{% endif %}
+{%- endfor %}
 ```
 </details>
 
-## [HUB Google][HubGoogle]
+## [Hub Google][HubGoogle]
+Questo file contiene tutte le entities utilizzate per Google.
+Se non hai nessun dispositivo Google, puoi eliminarlo, 
+risparmiando inutili entities nel sistema.
 
 <details>
-<summary>All Entities - Click to expand</summary>
+<summary>Jinja code to show all HubGoogle entities - Click to expand</summary>
 
+```yaml
+{% for state in states -%}
+{% if 'centro notifiche' in state.attributes.package|lower 
+  and 'google' in state.attributes.version|lower %}
+- {{ state.entity_id -}}
+{% endif %}
+{%- endfor %}
+```
 </details>
 
 ## [Build Messages][HubBuild]
@@ -229,8 +182,29 @@ Sotto “data:” andremo ad inserire tutti i parametri che riguardano la nostra
 
 </details>
 
-## Secret
+## [Secret][Secret]
 
+Nel file secrets.yaml le liste possono essere scritte in uno dei seguenti modi:
+<details>
+<summary>Examples - Click to expand</summary>
+
+```yaml
+# Modo 1
+notification_media_player_alexa_hub: [
+  "Sala",
+  "Studio",
+  "Gruppo Alexa",
+  "Last Alexa"
+]
+
+# Modo 2
+notification_media_player_alexa_hub: 
+  - Sala
+  - Studio
+  - Gruppo Alexa
+  - Last Alexa
+```
+</details>
 
 ### [Automations Examples][AutoEx]
 
@@ -383,8 +357,11 @@ MIT
 
 **Free Software**
 
-   [HubMain]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_main.yaml>
-   [HubAlexa]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_alexa.yaml>
-   [HubGoogle]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_google.yaml>
-   [HubBuild]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_build_message.yml>
-   [AutoEx]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/examples/hub_automations.yaml>
+[Notifier]: <https://github.com/jumping2000/notifier>
+[HubMain]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_main.yaml>
+[HubAlexa]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_alexa.yaml>
+[HubGoogle]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_google.yaml>
+[HubBuild]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_build_message.yml>
+[Secret]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/secrets.yaml>
+[AutoEx]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/examples/hub_automations.yaml>
+[AppDaemon]: <https://appdaemon.readthedocs.io/en/stable/index.html>
