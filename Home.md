@@ -64,12 +64,12 @@ Sotto “data:” andremo ad inserire tutti i parametri che riguardano la nostra
 | --------------------- | --------- | ------------- | --------- | ----------- |
 | message | string  | Required    | | inserite qui il testo racchiuso tra singoli o dippi apici (" ") per il messaggio vero e proprio |
 | title   | string  | Optional    | None | inserite qui il testo racchiuso tra singoli o dippi apici (" ") per dare un titolo alla vostra notifica testuale |
-| notify  | string  | Optional    | input_select.text_notify | 0(zero)/false non verrà inviata alcuna notifica testuale. <br> nome della notifica da utilizzare, ad esempio famiglia (se avete un servizio notifica chiamato cosi) oppure telegram etc etc, va da se che se nel fronted avete impostato come defaul telegram e volete inviare a questo servizio è inutile aggiungere questo parametro.
+| notify  | string  | Optional    | input_select<br>text_notify | 0(zero)/false non verrà inviata alcuna notifica testuale. <br> nome della notifica da utilizzare, ad esempio famiglia (se avete un servizio notifica chiamato cosi) oppure telegram etc etc, va da se che se nel fronted avete impostato come defaul telegram e volete inviare a questo servizio è inutile aggiungere questo parametro.
 | caption  | string | Optional | Message | se lasciato vuoto il testo della funzione “message:” viene inserito nell’immagine, altrimenti potete scrivere il testo direttamente qui |
 | file  | string | Optional | None | inserite il link di un file da inviare, funziona solo con i servizi notifiche che permettono di inviarle. |
 | url  | string | Optional | None |  inserite il link di un immagine da inviare, funziona solo con i servizi notifiche che permettono di inviarle. |
 | link  | string | Optional | None |  https://hassiohelp.eu/ per inviare il link nella notifica testuale. |
-| called_number  | int | Optional | input_text.phone_called_number | Inserite il numero da chiamare se usate l’addon voip, oppure l’user name telegram se usate call me bot |
+| called_number  | int | Optional | input_text<br>phone_called_number | Inserite il numero da chiamare se usate l’addon voip, oppure l’user name telegram se usate call me bot |
 | priority  | bool | Optional | False | by-passa il DND (do not disturb), utile per tutte quelle notifiche di emergenza che vogliamo siano riprodotte anche quando stiamo dormendo. |
 | no_show  | bool | Optional | False | disabilita la notifica persistente per questo messaggio. |
 | location  | string | Optional | None | se non specificato invia in entrambi i casi. <br> home: per inviare le notifiche di testo soltanto quando siete a casa. <br> not_home: per inviare le notifiche di testo soltanto quando non siete a casa. |
@@ -82,20 +82,20 @@ Sotto “data:” andremo ad inserire tutti i parametri che riguardano la nostra
 | --------------------- | --------- | -----------   | -------   | ----------- |
 | mode                  | bool      | Required      | False  | Attiva il TTS per questo messaggio |
 | message_tts / message | string      | Optional      | Message | Se non specificato, prende il valore del messaggio principale. <br> Per alexa si può scrivere anche solo message, sovrascrive comunque il messaggio principale e non passa per il template build message nel caso lo utilizzi. |
-| media_player          | string      | Optional      | input_select.notification_media_player_alexa | Entity o friendly_name del media player, sensore o gruppo. Anche misti (es. Last Alexa, Studio, media_player.sala|
+| media_player          | string      | Optional      | input_select<br>notification_media_player_alexa | Entity o friendly_name del media player, sensore o gruppo. Anche misti (es. Last Alexa, Studio, media_player.sala|
 | volume                | float      | Optional    | None | Volume con un valore compreso tra 0 a 1 (es. 0.3) |
-| method                | string      | Optional      | input_select.default_alexa_method | all, speak |
-| type                  | string      | Optional      | input_select.default_alexa_type | tts, announce, push, dropin, dropin_notification |
+| method                | string      | Optional      | input_select<br>default_alexa_method | all, speak |
+| type                  | string      | Optional      | input_select<br>default_alexa_type | tts, announce, push, dropin, dropin_notification |
 | title                 | string      | Optional      | None | Titolo per il servizio push (non valido per dropin notification)
 | push                  | bool      | Optional      | False | Se vero, invia una notifica push oltre al messaggio tts |
-| wait_time             | float      | Optional      | input_number.tts_wait_time | Tempo stimato per la conclusione del messaggio, prima di passare al successivo. Valore espresso in secondi |
-| ssml_switch           | bool      | Optional      | False / input_boolean.alexa_ssml | by-pass switch della UI Attiva o disattiva la modalità [SSML][SSML]|
+| wait_time             | float      | Optional      | input_number<br>tts_wait_time | Tempo stimato per la conclusione del messaggio, prima di passare al successivo. Valore espresso in secondi |
+| ssml_switch           | bool      | Optional      | input_boolean<br>alexa_ssml | by-pass switch SSML. Attiva o disattiva la modalità [SSML][SSML]|
 | audio                 | string      | Optional      | None | File audio da riprodurre. [see below examples](#examplse-alexa) |
-| language              | string      | Optional      | input_select.language | Il formato è xx-XX (es. en-GB) vedi tabella lingue supportate |
-| rate                  | float      | Optional      | input_number.alexa_prosody_rate | valore min 20 max 200 |
-| pitch                 | float      | Optional      | input_number.alexa_prosody_pitch | valore min -33.3 max 50 |
-| ssml_volume           | float      | Optional      | input_number.alexa_prosody_volume | valore min -50 max 4.08 |
-| voice                 | string      | Optional      | input_select.alexa_voice | Vedi tabella voci supportate |
+| language              | string      | Optional      | input_select<br>language | Il formato è xx-XX (es. en-GB) vedi tabella lingue supportate |
+| rate                  | float      | Optional      | input_number<br>alexa_prosody_rate | valore min 20 max 200 |
+| pitch                 | float      | Optional      | input_number<br>alexa_prosody_pitch | valore min -33.3 max 50 |
+| ssml_volume           | float      | Optional      | input_number<br>alexa_prosody_volume | valore min -50 max 4.08 |
+| voice                 | string      | Optional      | input_select<br>alexa_voice | Vedi tabella voci supportate |
 | whisper               | bool      | Optional      | False | Parla sottovoce |
 | notifier              | string      | Optional      | alexa_media | Services Alexa|
 | media_content_id      | string      | Optional      | None | da ricordare, con media content non c'è coda... non c'è modo di sapere se Alexa parla... |
@@ -146,6 +146,17 @@ alexa:
   ssml_volume: 4.1
   type: tts
   volume: 0.4
+```
+```yaml
+alexa:
+  media_content_id: Alexa.GoodMorning.Play
+  media_content_type: sequence
+```
+```yaml
+alexa:
+  media_content_id: Alexa.FlashBriefing.Play
+  media_content_type: sequence
+  notifier: alexa_media_sala
 ```
 </details>
 
