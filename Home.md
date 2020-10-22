@@ -1,8 +1,6 @@
-# work in progress
+# work in progress 3.0.0
 
 Welcome to the Package-Notification-HUB-AppDaemon wiki! 
-
-[![N|Solid](https://avatars1.githubusercontent.com/u/24454580?s=400&u=4d6b36443980882e973bccdc4e1a280f7afdffda&v=4)](https://github.com/caiosweet/Package-Notification-HUB-AppDaemon)
 
 # Package Notification HUB
 
@@ -36,22 +34,11 @@ Centro Notifiche è un package che funziona insieme all'[App Notifier][Notifier]
 Serve per inviare messaggi di testo (Telegram, Push...), 
 TTS Google e Alexa, notifiche VoIP a te e / o ai tuoi dispositivi come PC, smartphone, pad, ecc.
 
-Allows for control of ...:
-
-- One
-- Two:
-  - Two A
-
 # How this works
 
 How this works
 
-  - list 1
-  - list 2
-  - list 3
-
 # New Features!
-
   - Added auto SSML
   - Added support for media content id and type.
 
@@ -90,7 +77,7 @@ Sotto “data:” andremo ad inserire tutti i parametri che riguardano la nostra
 | push                  | bool      | Optional      | False | Se vero, invia una notifica push oltre al messaggio tts |
 | wait_time             | float      | Optional      | input_number<br>tts_wait_time | Tempo stimato per la conclusione del messaggio, prima di passare al successivo. Valore espresso in secondi |
 | ssml_switch           | bool      | Optional      | input_boolean<br>alexa_ssml | by-pass switch SSML. Attiva o disattiva la modalità [SSML][SSML]|
-| audio                 | string      | Optional      | None | File audio da riprodurre. [see below examples](#examplse-alexa) |
+| audio                 | string      | Optional      | None | File audio da riprodurre. [see below examples](#examples-alexa) |
 | language              | string      | Optional      | input_select<br>language | Il formato è xx-XX (es. en-GB) vedi tabella lingue supportate |
 | rate                  | float      | Optional      | input_number<br>alexa_prosody_rate | valore min 20 max 200 |
 | pitch                 | float      | Optional      | input_number<br>alexa_prosody_pitch | valore min -33.3 max 50 |
@@ -151,6 +138,7 @@ alexa:
 alexa:
   media_content_id: Alexa.GoodMorning.Play
   media_content_type: sequence
+  media_player: studio, last alexa
 ```
 ```yaml
 alexa:
@@ -394,16 +382,11 @@ alexa:
 
 </details>
 
-You can also:
-  - AAAAA
-
 Markdown 
 
 > Test ok
 > Syntax ok
 > Etcetc
-
-This text...
 
 # Utility
 
@@ -443,6 +426,7 @@ License
 
 MIT
 
+[![N|Solid](https://avatars1.githubusercontent.com/u/24454580?s=400&u=4d6b36443980882e973bccdc4e1a280f7afdffda&v=4)](https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/wiki)
 
 **Free Software**
 
