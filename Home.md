@@ -11,6 +11,7 @@ Welcome to the Package-Notification-HUB-AppDaemon wiki!
 - [How this works](#how-this-works)
 - [Variables](#variables)
   * [Alexa](#alexa)
+    + [Examples](#Examples-Alexa)
   * [Google](#google)
 - [File](#file)
   * [HUB Main](#hub-main)
@@ -22,6 +23,9 @@ Welcome to the Package-Notification-HUB-AppDaemon wiki!
     + [Examples](#examples-1)
       - [Examples](#examples-2)
       - [Examples](#examples-3)
+- [Utility](#Utility)
+- [FAQ](#FAQ)
+
 
 # What This Is
 
@@ -85,7 +89,7 @@ Sotto “data:” andremo ad inserire tutti i parametri che riguardano la nostra
 | title                 | string      | Optional      | None | Titolo per il servizio push (non valido per dropin notification)
 | push                  | bool      | Optional      | False | Se vero, invia una notifica push oltre al messaggio tts |
 | wait_time             | float      | Optional      | input_number.tts_wait_time (UI)| Tempo stimato per la conclusione del messaggio, prima di passare al successivo. Valore espresso in secondi |
-| ssml_switch           | bool      | Optional      | False / input_boolean.alexa_ssml (UI)| bypassa switch della UI Attiva o disattiva la modalità SSML|
+| ssml_switch           | bool      | Optional      | False / input_boolean.alexa_ssml (UI)| bypassa switch della UI Attiva o disattiva la modalità [SSML][SSML]|
 | audio                 | string      | Optional      | None | File audio da riprodurre via internet (es. `soundbank://soundlibrary/foley/amzn_sfx_clock_ticking_01` ) o `<audio src="soundbank://soundlibrary/foley/amzn_sfx_clock_ticking_01"/>` |
 | language              | string      | Optional      | input_select.language (UI) | Il formato è xx-XX (es. en-GB) vedi tabella lingue supportate |
 | rate                  | float      | Optional      | input_number.alexa_prosody_rate (UI)| valore min 20 max 200 |
@@ -96,6 +100,54 @@ Sotto “data:” andremo ad inserire tutti i parametri che riguardano la nostra
 | notifier              | string      | Optional      | alexa_media | Services Alexa|
 | media_content_id      | string      | Optional      | None | da ricordare, con media content non c'è coda... non c'è modo di sapere se Alexa parla... |
 | media_content_type    | string      | Optional      | None | sound, image, TUNEIN, AMAZON_MUSIC, SPOTIFY, APPLE_MUSIC ... |
+
+#### Examples Alexa
+<details>
+<summary>How to use parameters - Click to expand</summary>
+
+[Amazon Sounds][AmazonSounds]
+
+```yaml
+alexa:
+  wait_time: 0
+  push: true
+  title: Segnale Orario
+  message: >
+    Cucù! Sono le {{now().strftime("%H:%M")}},  accipicchia! 
+  audio: soundbank://soundlibrary/foley/amzn_sfx_clock_ticking_01
+```
+you need the [sensor.last_alexa](#Utility)
+
+```yaml
+alexa: 
+  message_tts: "Attenzione! Allerta Temporali"
+  media_player: Last Alexa
+  audio: >
+   <audio src="soundbank://soundlibrary/weather/thunder/thunder_01"/>
+```
+```yaml
+alexa:
+  message: "Houston, we have a problem! "
+  language: en-US
+  voice: Matthew
+```
+```yaml
+alexa:
+  message: "Houston, we have a problem, here!"
+  language: en-US
+  voice: Joey 
+```
+```yaml
+alexa:
+  message: >
+    Parlo piano e abbassa voce. Sono le 11 Buonanotte e sogni d'oro!
+  whisper: true
+  rate: 80
+  ssml_volume: 4.1
+  type: tts
+  volume: 0.4
+```
+</details>
 
 
 #### Google
@@ -342,6 +394,32 @@ Markdown
 
 This text...
 
+# Utility
+
+```yaml
+sensor:
+#Classic sensor Last Alexa
+  # - platform: template
+  #   sensors:
+  #     last_alexa:
+  #       value_template: >
+  #         {{ states.media_player | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
+
+# Sensor Last Alexa by group
+  - platform: template
+    sensors:
+      last_alexa:
+        value_template: >
+          {{ expand(states.group.media_player_alexa) | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
+
+group:
+  media_player_alexa:
+    name: Gruppo Alexa
+    entities:
+      - media_player.sala
+      - media_player.studio
+```
+
 ### Todos
 
  - Write MORE MORE AND MORE :O)
@@ -365,3 +443,5 @@ MIT
 [Secret]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/secrets.yaml>
 [AutoEx]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/examples/hub_automations.yaml>
 [AppDaemon]: <https://appdaemon.readthedocs.io/en/stable/index.html>
+[AmazonSounds]: <https://developer.amazon.com/it-IT/docs/alexa/custom-skills/ask-soundlibrary.html>
+[SSML]: <https://developer.amazon.com/it-IT/docs/alexa/custom-skills/speech-synthesis-markup-language-ssml-reference.html#about-ssml>
