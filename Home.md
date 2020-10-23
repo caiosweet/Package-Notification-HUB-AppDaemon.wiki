@@ -7,6 +7,7 @@ Welcome to the Package-Notification-HUB-AppDaemon wiki!
 - [What This Is](#what-this-is)
 - [What It Does](#what-it-does)
 - [How this works](#how-this-works)
+- [Requirements](#requirements)
 - [Variables](#variables)
   - [Alexa](#alexa)
     - [Examples](#Examples-Alexa)
@@ -17,14 +18,8 @@ Welcome to the Package-Notification-HUB-AppDaemon wiki!
   - [HUB Google](#hub-google)
   - [Build Messages](#build-messages)
 - [Automations Examples](#automations-examples)
-  - [Examples](#examples)
-    - [Examples](#examples-1)
-      - [Examples](#examples-2)
-      - [Examples](#examples-3)
 - [Extra](#extra)
   - [Binary sensor People at Home](#binary-sensor-people-at-home)
-  - [Binary sensor Workday](#binary-sensor-workday)
-  - [Sensor Time & Date](#sensor-time--date)
   - [Group media players Alexa](#group-media-players-alexa)
   - [Sensor Home Assistant Start](#sensor-home-assistant-start)
 - [FAQ](#FAQ)
@@ -42,6 +37,47 @@ TTS Google e Alexa, notifiche VoIP a te e / o ai tuoi dispositivi come PC, smart
 # How this works
 
 How this works
+
+# Requirements
+
+  - [AppDaemon][AppDaemon] - [Addon][Addon-AD]
+  - [Notifier][Notifier]
+  - [Sensor Time & Date][TimeDate]
+    <details>
+    <summary>Example - Click to expand</summary>
+
+    ```yaml
+    sensor:
+      - platform: time_date
+        display_options:
+          - 'time'
+          - 'date'
+          - 'date_time'
+          - 'date_time_utc'
+          - 'date_time_iso'
+          - 'time_date'
+          - 'time_utc'
+          - 'beat'
+    ```
+    </details>
+  - [Sensor Workday][Workday]
+    <details>
+    <summary>Example - Click to expand</summary>
+
+    ```yaml
+    binary_sensor:
+      - platform: workday
+        country: IT
+        workdays: [mon,tue,wed,thu,fri]
+        excludes: [sat,sun,holiday]
+        add_holidays:
+          - '2021-08-31'
+          - '2022-08-31'
+          - '2023-08-31'
+          - '2024-08-31'
+          - '2025-08-31'
+    ```
+    </details>
 
 # New Features!
   - Added auto SSML
@@ -76,7 +112,7 @@ How this works
 | --------------------- | --------- | -----------   | -------   | ----------- |
 | mode                  | bool      | Required      | False  | **1** / **True** / **On** / **Yes**<br>Attiva Alexa senza parametri aggiuntivi e se message è valorizzato. |
 | message_tts / message | string      | Optional      | message | Per alexa si può usare anche solo message<br>sovrascrive comunque il messaggio principale e non passa per il template build message. |
-| media_player          | string      | Optional      | input_select<br>notification_media_player_alexa | Entity, friendly_name  o entrambi<br>per media player, sensore o gruppo.<br>(es. Last Alexa, Studio, media_player.sala) |
+| media_player          | string      | Optional      | input_select<br>notification_media_player_alexa | **Entity**, **friendly_name**  o entrambi<br>per media player, sensore o gruppo.<br>(es. Last Alexa, Studio, media_player.sala) |
 | volume                | float      | Optional    | None | Imposta il Volume con un valore compreso tra 0 e 1 (es. 0.3) |
 | method                | string      | Optional      | input_select<br>default_alexa_method | all, speak |
 | type                  | string      | Optional      | input_select<br>default_alexa_type | tts, announce, push, dropin, dropin_notification |
@@ -340,7 +376,6 @@ notification_media_player_alexa_hub:
                       media_content_id: https://actions.google.com/sounds/v1/cartoon/cartoon_boing.ogg
                       # Examples sound library https://developers.google.com/assistant/tools/sound-library
 ```
-
 ```yaml
   #----------------------------------------------------------------------------------------------------#
   # Accesso Fallito # Banned IP persistent_notification.ip_ban title: Banning IP address
@@ -369,8 +404,6 @@ notification_media_player_alexa_hub:
           google:
             message_tts: *tts_login
 ```
-
-
 ```yaml
 notify: False
 alexa:
@@ -378,24 +411,15 @@ alexa:
   language: en-US
   voice: Matthew
 ```
-
-
 ```yaml
 alexa:
   message: "Houston, we have a problem, here!"
   language: en-US
   voice: Joey 
 ```
-
 </details>
 
-Markdown 
-
-> Test ok
-> Syntax ok
-> Etcetc
-
-# Extra
+# [Extra][Extra]
 
 #### Binary sensor people at home
 
@@ -429,38 +453,6 @@ binary_sensor:
             {{expand('group.location_tracker')|selectattr('state','eq','home')
             |join(', ',attribute='name')+(', Ospiti' if is_state('input_boolean.guest_mode','on') else '')}}
             {%endif%}
-```
-
-#### [Binary sensor Workday][Workday]
-
-```yaml
-  # Binary sensor workday
-  - platform: workday
-    country: IT
-    workdays: [mon,tue,wed,thu,fri]
-    excludes: [sat,sun,holiday]
-    add_holidays:
-      - '2021-08-31'
-      - '2022-08-31'
-      - '2023-08-31'
-      - '2024-08-31'
-      - '2025-08-31'
-```
-
-#### [Sensor Time & Date][TimeDate]
-
-```yaml
-sensor:
-  - platform: time_date
-    display_options:
-      - 'time'
-      - 'date'
-      - 'date_time'
-      - 'date_time_utc'
-      - 'date_time_iso'
-      - 'time_date'
-      - 'time_utc'
-      - 'beat'
 ```
 
 #### [Sensor Last Alexa][LastAlexa]
@@ -526,13 +518,17 @@ MIT
 **Free Software**
 
 [Notifier]: <https://github.com/jumping2000/notifier>
+[AppDaemon]: <https://appdaemon.readthedocs.io/en/stable/index.html>
+[Addon-AD]: <https://github.com/hassio-addons/repository>
+
 [HubMain]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_main.yaml>
 [HubAlexa]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_alexa.yaml>
 [HubGoogle]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_google.yaml>
 [HubBuild]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_build_message.yml>
 [Secret]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/secrets.yaml>
 [AutoEx]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/examples/hub_automations.yaml>
-[AppDaemon]: <https://appdaemon.readthedocs.io/en/stable/index.html>
+[Extra]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/extra>
+
 [AmazonSounds]: <https://developer.amazon.com/it-IT/docs/alexa/custom-skills/ask-soundlibrary.html>
 [SSML]: <https://developer.amazon.com/it-IT/docs/alexa/custom-skills/speech-synthesis-markup-language-ssml-reference.html#about-ssml>
 
@@ -541,3 +537,5 @@ MIT
 [LastAlexa]: <https://github.com/custom-components/alexa_media_player/wiki#creating-sensorlast_alexa>
 [DssVoip]: <https://github.com/sdesalve/hassio-addons/tree/master/dss_voip>
 [Callmebot]: <https://www.callmebot.com/telegram-call-api/>
+
+
