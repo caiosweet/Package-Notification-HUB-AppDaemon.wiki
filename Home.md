@@ -8,20 +8,25 @@ Welcome to the Package-Notification-HUB-AppDaemon wiki!
 - [What It Does](#what-it-does)
 - [How this works](#how-this-works)
 - [Variables](#variables)
-  * [Alexa](#alexa)
-    + [Examples](#Examples-Alexa)
-  * [Google](#google)
+  - [Alexa](#alexa)
+    - [Examples](#Examples-Alexa)
+  - [Google](#google)
 - [File](#file)
-  * [HUB Main](#hub-main)
-  * [HUB Alexa](#hub-alexa)
-  * [HUB Google](#hub-google)
-  * [Build Messages](#build-messages)
+  - [HUB Main](#hub-main)
+  - [HUB Alexa](#hub-alexa)
+  - [HUB Google](#hub-google)
+  - [Build Messages](#build-messages)
 - [Automations Examples](#automations-examples)
-  * [Examples](#examples)
-    + [Examples](#examples-1)
+  - [Examples](#examples)
+    - [Examples](#examples-1)
       - [Examples](#examples-2)
       - [Examples](#examples-3)
-- [Utility](#Utility)
+- [Extra](#extra)
+  - [Binary sensor People at Home](#binary-sensor-people-at-home)
+  - [Binary sensor Workday](#binary-sensor-workday)
+  - [Sensor Time & Date](#sensor-time--date)
+  - [Group media players Alexa](#group-media-players-alexa)
+  - [Sensor Home Assistant Start](#sensor-home-assistant-start)
 - [FAQ](#FAQ)
 
 
@@ -44,22 +49,24 @@ How this works
 
 # Variables
 
-Ricordate sempre che queste opzioni sovrascrivono quelle impostate di default (UI)<br>
-Sotto “data:” andremo ad inserire tutti i parametri che riguardano la nostra notifica, compreso il messaggio vero e proprio, se non inseriamo nessun parametro ma soltanto il “message” il centro notifiche utilizzerà tutte le impostazioni di default che abbiamo settato nel frontend. Vi lascio una lista completa dei parametri data da noi previsti ed il loro funzionamento:
+> Ricordate sempre che queste opzioni sovrascrivono quelle impostate di default (UI)<br>
+> Sotto “data:” andremo ad inserire tutti i parametri che riguardano la nostra notifica, compreso il messaggio vero e proprio, se non inseriamo nessun
+> parametro ma soltanto il “message” il centro notifiche utilizzerà tutte le impostazioni di default che abbiamo settato nel frontend. Vi lascio una lista
+> completa dei parametri data da noi previsti ed il loro funzionamento:
 
 | Options               | Type      | Requirement   | Default   | Description |
 | --------------------- | --------- | ------------- | --------- | ----------- |
-| message | string  | Required    | | inserite qui il testo racchiuso tra singoli o dippi apici (" ") per il messaggio vero e proprio |
-| title   | string  | Optional    | None | inserite qui il testo racchiuso tra singoli o dippi apici (" ") per dare un titolo alla vostra notifica testuale |
-| notify  | string  | Optional    | input_select<br>text_notify | 0(zero)/false non verrà inviata alcuna notifica testuale. <br> nome della notifica da utilizzare, ad esempio famiglia (se avete un servizio notifica chiamato cosi) oppure telegram etc etc, va da se che se nel fronted avete impostato come defaul telegram e volete inviare a questo servizio è inutile aggiungere questo parametro.
-| caption  | string | Optional | Message | se lasciato vuoto il testo della funzione “message:” viene inserito nell’immagine, altrimenti potete scrivere il testo direttamente qui |
-| file  | string | Optional | None | inserite il link di un file da inviare, funziona solo con i servizi notifiche che permettono di inviarle. |
-| url  | string | Optional | None |  inserite il link di un immagine da inviare, funziona solo con i servizi notifiche che permettono di inviarle. |
-| link  | string | Optional | None |  https://hassiohelp.eu/ per inviare il link nella notifica testuale. |
-| called_number  | int | Optional | input_text<br>phone_called_number | Inserite il numero da chiamare se usate l’addon voip, oppure l’user name telegram se usate call me bot |
-| priority  | bool | Optional | False | by-passa il DND (do not disturb), utile per tutte quelle notifiche di emergenza che vogliamo siano riprodotte anche quando stiamo dormendo. |
-| no_show  | bool | Optional | False | disabilita la notifica persistente per questo messaggio. |
-| location  | string | Optional | None | se non specificato invia in entrambi i casi. <br> home: per inviare le notifiche di testo soltanto quando siete a casa. <br> not_home: per inviare le notifiche di testo soltanto quando non siete a casa. |
+| message | string  | Required    | | Messaggio da inviare. |
+| title   | string  | Optional    | None | Titolo per le notifiche testuali |
+| notify  | string<br>bool  | Optional    | input_select<br>text_notify | **0** / **False** / **Off** / **No** Non invia la notifica testuale.<br>**Nome del notify** invia notifica ad un dispositivo diverso da quello di default.
+| caption  | string | Optional | Message | Testo diverso da message |
+| file  | string | Optional | None | Link valido per invio di file. |
+| url  | string | Optional | None |  Link valido per l'invio di immagini. |
+| link  | string | Optional | None | Aggiunge il link nella notifica testuale https://hassiohelp.eu/. |
+| called_number  | int | Optional | input_text<br>phone_called_number | Numero telefonico [DssVoip][DssVoip]<br>username o number [CallMeBot][Callmebot]<br>se diverso dal default. |
+| priority  | bool | Optional | False | **1** / **True** / **On** / **Yes**<br>by-pass DND (do not disturb) e tutti gli switch. |
+| no_show  | bool | Optional | False | **1** / **True** / **On** / **Yes**<br>disabilita la notifica persistente. |
+| location  | string | Optional | All | **home**: invia notifica solo se in casa. <br> **not_home**: invia notifica solo se fuori casa. |
 | alexa   | dict | Optional | None | [see below](#alexa) |
 | google  | dict | Optional | None | [see below](#google) |
 
@@ -67,26 +74,26 @@ Sotto “data:” andremo ad inserire tutti i parametri che riguardano la nostra
 
 | Options               | Type      | Requirement   | Default   | Description |
 | --------------------- | --------- | -----------   | -------   | ----------- |
-| mode                  | bool      | Required      | False  | Attiva il TTS per questo messaggio |
-| message_tts / message | string      | Optional      | Message | Se non specificato, prende il valore del messaggio principale. <br> Per alexa si può scrivere anche solo message, sovrascrive comunque il messaggio principale e non passa per il template build message nel caso lo utilizzi. |
-| media_player          | string      | Optional      | input_select<br>notification_media_player_alexa | Entity o friendly_name del media player, sensore o gruppo. Anche misti (es. Last Alexa, Studio, media_player.sala|
-| volume                | float      | Optional    | None | Volume con un valore compreso tra 0 a 1 (es. 0.3) |
+| mode                  | bool      | Required      | False  | **1** / **True** / **On** / **Yes**<br>Attiva Alexa senza parametri aggiuntivi e se message è valorizzato. |
+| message_tts / message | string      | Optional      | message | Per alexa si può usare anche solo message<br>sovrascrive comunque il messaggio principale e non passa per il template build message. |
+| media_player          | string      | Optional      | input_select<br>notification_media_player_alexa | Entity, friendly_name  o entrambi<br>per media player, sensore o gruppo.<br>(es. Last Alexa, Studio, media_player.sala) |
+| volume                | float      | Optional    | None | Imposta il Volume con un valore compreso tra 0 e 1 (es. 0.3) |
 | method                | string      | Optional      | input_select<br>default_alexa_method | all, speak |
 | type                  | string      | Optional      | input_select<br>default_alexa_type | tts, announce, push, dropin, dropin_notification |
 | title                 | string      | Optional      | None | Titolo per il servizio push (non valido per dropin notification)
-| push                  | bool      | Optional      | False | Se vero, invia una notifica push oltre al messaggio tts |
-| wait_time             | float      | Optional      | input_number<br>tts_wait_time | Tempo stimato per la conclusione del messaggio, prima di passare al successivo. Valore espresso in secondi |
-| ssml_switch           | bool      | Optional      | input_boolean<br>alexa_ssml | by-pass switch SSML. Attiva o disattiva la modalità [SSML][SSML]|
-| audio                 | string      | Optional      | None | File audio da riprodurre. [see below examples](#examples-alexa) |
+| push                  | bool      | Optional      | False | **1** / **True** / **On** / **Yes**<br>Invia una notifica push oltre al messaggio tts |
+| wait_time             | float      | Optional      | input_number<br>tts_wait_time | Tempo stimato per la conclusione del messaggio,<br>prima di passare al successivo.<br>Valore espresso in secondi (es. -2 o 8) |
+| ssml_switch           | bool      | Optional      | input_boolean<br>alexa_ssml | **1** / **True** / **On** / **Yes**<br>By-pass switch SSML. Attiva o disattiva la modalità [SSML][SSML]|
+| audio                 | string      | Optional      | None | File audio da riprodurre. [see below examples Alexa](#examples-alexa) |
 | language              | string      | Optional      | input_select<br>language | Il formato è xx-XX (es. en-GB) vedi tabella lingue supportate |
-| rate                  | float      | Optional      | input_number<br>alexa_prosody_rate | valore min 20 max 200 |
-| pitch                 | float      | Optional      | input_number<br>alexa_prosody_pitch | valore min -33.3 max 50 |
-| ssml_volume           | float      | Optional      | input_number<br>alexa_prosody_volume | valore min -50 max 4.08 |
+| rate                  | float      | Optional      | input_number<br>alexa_prosody_rate | valore min **20** max **200** |
+| pitch                 | float      | Optional      | input_number<br>alexa_prosody_pitch | valore min **-33.3** max **50** |
+| ssml_volume           | float      | Optional      | input_number<br>alexa_prosody_volume | valore min **-50** max **4.08** |
 | voice                 | string      | Optional      | input_select<br>alexa_voice | Vedi tabella voci supportate |
-| whisper               | bool      | Optional      | False | Parla sottovoce |
-| notifier              | string      | Optional      | alexa_media | Services Alexa|
-| media_content_id      | string      | Optional      | None | da ricordare, con media content non c'è coda... non c'è modo di sapere se Alexa parla... |
-| media_content_type    | string      | Optional      | None | sound, image, TUNEIN, AMAZON_MUSIC, SPOTIFY, APPLE_MUSIC ... |
+| whisper               | bool      | Optional      | False | **1** / **True** / **On** / **Yes**<br>parla sottovoce |
+| notifier              | string      | Optional      | alexa_media | Services Alexa |
+| media_content_id      | string      | Optional      | None | Es. amzn_sfx_doorbell_chime_01, Alexa.GoodMorning.Play |
+| media_content_type    | string      | Optional      | None | sound, sequence, image, TUNEIN, AMAZON_MUSIC, SPOTIFY, APPLE_MUSIC ... |
 
 #### Examples Alexa
 <details>
@@ -153,9 +160,9 @@ alexa:
 
 | Options               | Type      | Requirement   | Default   | Description |
 | --------------------- | --------- | -----------   | -------   | ----------- |
-| mode                  | bool      | Required      | Optional  | xxxxxxx |
-| message_tts           | string      | Optional      | Message | xxxxxxx |
-| volume                | float     | Optional      | None  | xxxxxxx |
+| mode                  | bool      | Required      | Optional  | True per attivare Google senza parametri aggiuntivi |
+| message_tts           | string      | Optional      | Message | Messagio alternativo a quello principale |
+| volume                | float     | Optional      | None  | Volume con un valore compreso tra 0 a 1 (es. 0.9) |
 | media_content_id      | float     | Optional      | None  | xxxxxxx |
 | media_content_type    | string      | Optional      | None | xxxxxxx |
 
@@ -388,25 +395,113 @@ Markdown
 > Syntax ok
 > Etcetc
 
-# Utility
+# Extra
+
+#### Binary sensor people at home
+
+```yaml
+binary_sensor:
+  # Binary sensor People at Home based on the group.location_tracker
+  - platform: template
+    sensors:
+      people_home:
+        friendly_name: Persone in casa # People at Home ## chancge in attribute name, Ospiti to Guest
+        device_class: presence
+        value_template: "{{is_state('group.location_tracker','home')}}"
+        icon_template: >-
+          {% set people = expand('group.location_tracker')|selectattr('state','eq','home')
+            |list|count+(1 if is_state('input_boolean.guest_mode','on') else 0) %}
+          {% set icon = {
+            0 :'mdi:account-off',
+            1 :'mdi:account',
+            2 :'mdi:account-multiple',
+            3 :'mdi:account-multiple-check'
+          } %}
+          {{icon[people] if people in icon else 'mdi:account-group'}}
+        attribute_templates:
+          number: >-
+            {% if is_state('group.location_tracker','home')%}
+            {{expand('group.location_tracker')|selectattr('state','eq','home')
+            |list|count+(1 if is_state('input_boolean.guest_mode','on') else 0)}}
+            {%endif%}
+          name: >-
+            {% if is_state('group.location_tracker','home')%}
+            {{expand('group.location_tracker')|selectattr('state','eq','home')
+            |join(', ',attribute='name')+(', Ospiti' if is_state('input_boolean.guest_mode','on') else '')}}
+            {%endif%}
+```
+
+#### [Binary sensor Workday][Workday]
+
+```yaml
+  # Binary sensor workday
+  - platform: workday
+    country: IT
+    workdays: [mon,tue,wed,thu,fri]
+    excludes: [sat,sun,holiday]
+    add_holidays:
+      - '2021-08-31'
+      - '2022-08-31'
+      - '2023-08-31'
+      - '2024-08-31'
+      - '2025-08-31'
+```
+
+#### [Sensor Time & Date][TimeDate]
 
 ```yaml
 sensor:
-#Classic sensor Last Alexa
-  # - platform: template
-  #   sensors:
-  #     last_alexa:
-  #       value_template: >
-  #         {{ states.media_player | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
+  - platform: time_date
+    display_options:
+      - 'time'
+      - 'date'
+      - 'date_time'
+      - 'date_time_utc'
+      - 'date_time_iso'
+      - 'time_date'
+      - 'time_utc'
+      - 'beat'
+```
 
-# Sensor Last Alexa by group
+#### [Sensor Last Alexa][LastAlexa]
+
+```yaml
+  # Old and Classic Last Alexa sensor
+  - platform: template
+    sensors:
+      last_alexa:
+        value_template: >
+          {{ states.media_player | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
+
+  # Sensor Last Alexa based on the group.media_player_alexa (see group below)
   - platform: template
     sensors:
       last_alexa:
         value_template: >
           {{ expand(states.group.media_player_alexa) | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
+```
 
+#### Sensor Home Assistant Start
+
+```yaml
+sensor:
+  - platform: command_line
+    name: HA Start
+    command: grep -m1 'Home Assistant initialized' home-assistant.log | awk '{ print $6, $7, $8, $9, $10 }'
+############################################################################
+## In order to use sensor.ha_start, set the info logs in this way
+############################################################################
+logger:
+  default: warn
+  logs:
+    homeassistant.bootstrap: info
+```
+
+#### Group media players Alexa
+
+```yaml
 group:
+  # Group media players alexa
   media_player_alexa:
     name: Gruppo Alexa
     entities:
@@ -440,3 +535,9 @@ MIT
 [AppDaemon]: <https://appdaemon.readthedocs.io/en/stable/index.html>
 [AmazonSounds]: <https://developer.amazon.com/it-IT/docs/alexa/custom-skills/ask-soundlibrary.html>
 [SSML]: <https://developer.amazon.com/it-IT/docs/alexa/custom-skills/speech-synthesis-markup-language-ssml-reference.html#about-ssml>
+
+[TimeDate]: <https://www.home-assistant.io/integrations/time_date/>
+[Workday]: <https://www.home-assistant.io/integrations/workday/>
+[LastAlexa]: <https://github.com/custom-components/alexa_media_player/wiki#creating-sensorlast_alexa>
+[DssVoip]: <https://github.com/sdesalve/hassio-addons/tree/master/dss_voip>
+[Callmebot]: <https://www.callmebot.com/telegram-call-api/>
