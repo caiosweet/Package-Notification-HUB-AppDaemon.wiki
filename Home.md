@@ -17,11 +17,13 @@ Welcome to the Package-Notification-HUB-AppDaemon wiki!
   - [HUB Alexa](#hub-alexa)
   - [HUB Google](#hub-google)
   - [Build Messages](#build-messages)
-- [Automations Examples](#automations-examples)
-- [Extra](#extra)
+  - [Secret (Configuration)](#secret)
+  - [Hub Extra](#hub-extra)
+- [Utility](#utility)
   - [Binary sensor People at Home](#binary-sensor-people-at-home)
   - [Group media players Alexa](#group-media-players-alexa)
   - [Sensor Home Assistant Start](#sensor-home-assistant-start)
+- [Automations Examples](#automations-examples)
 - [FAQ](#FAQ)
 
 
@@ -278,29 +280,262 @@ risparmiando inutili entities nel sistema.
 
 ## [Secret][Secret]
 
-Nel file secrets.yaml le liste possono essere scritte in uno dei seguenti modi:
+Come compilare il file secret per una corretta configurazione del package.
+Il file '**secrets.yaml**' va creato dentro la cartella 'packages'.
+Di seguito le voci corispondenti alle entità presenti nel package.
+
 <details>
 <summary>Examples - Click to expand</summary>
 
-```yaml
-# Modo 1
-notification_media_player_alexa_hub: [
-  "Sala",
-  "Studio",
-  "Gruppo Alexa",
-  "Last Alexa"
-]
+- ### Section 1
+  > In questa sezione ci sono le entità lette da Home Assistant
 
-# Modo 2
-notification_media_player_alexa_hub: 
-  - Sala
-  - Studio
-  - Gruppo Alexa
-  - Last Alexa
+  #### Gruppo `Device Tracker` or `Person`<br>
+  > Serve per escludere il tts quando si è fuori casa.<br>
+  > Inserisci i tuoi device_tracker o person con ENTITY_ID (Vedi note alla fine)<br>
+  > (Es. entity_id = device_tracker.caio # Es. entity_id = person.caio)<br>
+
+  ```yaml
+  # (Ref. group.location_tracker)
+  location_tracker_hub:
+    - person.caio
+    - device_tracker.caio
+  ```
+
+  #### Input Select `Google` Media Player<br>
+  > Media Player da usare come Default.<br>
+  > Inserisci i tuoi dispositivi 'media_player' e/o 'group' e/o Sensor con il 'friandly_name'<br>
+  > NB: Se non possiedi dispositivi Google, puoi eliminare il file hub_google.yaml ed il codice sottostante<br>
+
+  ```yaml
+  # (Ref. input_select.notification_media_player_google)
+  notification_media_player_google_hub:
+    - Red
+    - Black
+    - Black2
+    - Gruppo Casa
+    - Gruppo Google
+    - Gruppo Google Notte
+  ```
+
+  #### Input Select `Alexa` Media Player<br>
+  > Media Player Alexa da usare come Default.<br>
+  > Inserisci i tuoi dispositivi 'media_player' e/o 'group' e/o Sensor con il 'friandly_name'<br>
+  > NB: Se non possiedi dispositivi Alexa, puoi eliminare il file hub_alexa.yaml ed il codice sottostante
+
+  ```yaml
+  # (Ref. input_select.notification_media_player_alexa)
+  notification_media_player_alexa_hub: 
+    - Sala
+    - Studio
+    - Gruppo Alexa
+    - Last Alexa
+  ```
+
+  #### Input Select `Notify`<br>
+  > Per le notifiche testuali da usare come Default.<br>
+  > Inserisci i tuoi servizi di notifica testo con NOME_SERVIZO (`object_id` vedi note alla fine)
+  > Es. notify.nome_del_notificatore sarà "nome del notificatore" oppure "Nome del Notificatore"
+  >     notify.geronimo sarà "Geronimo", notify.famiglia sarà "Famiglia", notify.telegram sarà "Telegram"
+  >     motify.telegram_caio sarà "Telegram Caio" o "TELEGRAM CAIO" o "TELEGRAM Caio"...
+
+  ```yaml
+  # (Ref. input_select.text_notify)
+  text_notify_hub:
+    - Telegram
+    - News
+    - Pushover
+    - Android
+    - Pushbullet
+    - Test Nome NOTIFICA
+    - Mobile App Oneplus 5t
+    - Mobile App Oneplus A5010
+  ```
+
+- ### Section 2
+  > In questa sezione ci sono altri servizi letti dall'app Notifier
+  > NB: Queste opzioni possono essere commentate, cancellate o impostate con `Null` se non si usano
+
+  > I dati vanno inseriti con il seguente schema: <br>
+  > SERVIZIO: NOME_SERVIZO (`object_id` vedi note alla fine) o PARAMETRO SERVIZIO <br>
+  > Esempi: <br>
+  > il servizio "tts.google_say" sarà impostato così **`tts_google: google_say `**<br>
+  > il servizio "tts.google_translate_say" che è di default **`tts_google: tts.google_translate_say`**<br>
+  > Ogni servizio usa nomi e parametri differenti e in base alla tua configurazione in configuration.yaml<br>
+  > Controlla i tuoi servizi, per ognuno ho inserito anche il link per la configurazione e/o informazioni<br>
+  > [TTS Integration][TTS] - [Google Translate][GTranslate]
+
+  ```yaml
+  # Services 
+  tts_google: google_translate_say # or google_say dipende da come hai chiamato il servizio.
+  ```
+
+  [First Addon by @AndBobsYourUncle][GAssistant1] 
+  [Second Addon for amd64 machine by @marcelveldt][GAssistant2] 
+  [Third Addon by @Apipa169][GAssistant3] 
+
+  > ATTENZIONE, questo non è una notifica di testo!!! 
+  >             Anche se si usa notify, non fa parte dei servizi per notifiche testo
+
+  ```yaml
+  notify_google: google_assistant
+  ```
+
+  [Dss Voip Notifier by @sdesalve][DssVoip]
+  ```yaml
+  sip_server_name: fritz.box:5060
+  ```
+
+- ### Section 3 (Optional)
+  > In questa sezione ci sono altre entità lette da Home Assistant per Extra Feautures
+
+  ```yaml
+  # (Ref. group.media_player_alexa)
+  media_player_alexa:
+    - media_player.sala
+    - media_player.studio
+
+  # (Ref group.media_player_google)
+  media_player_google:
+    - media_player.red
+    - media_player.black
+    - media_player.black2
+    - media_player.vlc
+  ```
+
+- ### NOTE
+  > entity_id - domain - [object_id][StateObj] - friendly_name
+
+  > device_tracker.tizio  (entity_id per il tuo device tracker) <br>
+  > ```yaml
+  > device_tracker.tizio
+  > \____________/.\___/
+  >       ^          ^
+  >       |          |
+  >    domain + object_id = entity_id (device_tracker.tizio)
+  > ```
+
+  > (entity_id). Formato: `<domain>.<object_id>`. Esempio: light.cucina.
+  > Spesso si fa confusione con il "nome" dell'entità (`<object_id>`) e il nome descrittivo (friendly_name)
+  > Un nome descrittivo è qualcosa che un essere umano può facilmente leggere e ricordare ;O)
+  > al posto di un codice o di un indirizzo e/o identificatore numerico.
+  > Un entity_id che corrisponde a "light.cucina" può avere come nome descrittivo "Lampadario Cucina" 
+  > e come "nome" dell'entity (meglio noto come ID dell'oggetto) "cucina".
+  > l'entity_id va sempre scritto in minuscolo.
+
+  Le liste possono essere scritte in uno dei seguenti modi:
+  ```yaml
+  # Modo 1
+  notification_media_player_alexa_hub: [
+    "Sala",
+    "Studio",
+    "Gruppo Alexa",
+    "Last Alexa"
+  ]
+
+  # Modo 2
+  notification_media_player_alexa_hub: 
+    - Sala
+    - Studio
+    - Gruppo Alexa
+    - Last Alexa
+  ```
+  </details>
+
+## [Hub Extra][HubExtra] (Optional)
+
+Questo file contiene una raccolta di altri binary sensor, automazioni e gruppi che uso con il package.
+Ad esempio, un'automazione per regolare i volumi dei media player, il sensore HA start, 
+il sensore presenza di persone in casa... trovi tutto sotto la voce Utility.
+
+# Utility
+
+<details>
+<summary>Click to expand</summary>
+
+#### Binary sensor people at home
+
+```yaml
+binary_sensor:
+  # Binary sensor People at Home based on the group.location_tracker
+  - platform: template
+    sensors:
+      people_home:
+        friendly_name: Persone in casa # People at Home
+        device_class: presence
+        value_template: "{{is_state('group.location_tracker','home')}}"
+        icon_template: >-
+          {% set people = expand('group.location_tracker')|selectattr('state','eq','home')
+            |list|count+(1 if is_state('input_boolean.guest_mode','on') else 0) %}
+          {% set icon = {
+            0 :'mdi:account-off',
+            1 :'mdi:account',
+            2 :'mdi:account-multiple',
+            3 :'mdi:account-multiple-check'
+          } %}
+          {{icon[people] if people in icon else 'mdi:account-group'}}
+        attribute_templates:
+          number: >-
+            {% if is_state('group.location_tracker','home')%}
+            {{expand('group.location_tracker')|selectattr('state','eq','home')
+            |list|count+(1 if is_state('input_boolean.guest_mode','on') else 0)}}
+            {%endif%}
+          name: >-
+            {% if is_state('group.location_tracker','home')%}
+            {{expand('group.location_tracker')|selectattr('state','eq','home')
+            |join(', ',attribute='name')+(', Ospiti' if is_state('input_boolean.guest_mode','on') else '')}}
+            {%endif%}
+```
+
+#### [Sensor Last Alexa][LastAlexa]
+
+```yaml
+  # Old and Classic Last Alexa sensor
+  - platform: template
+    sensors:
+      last_alexa:
+        value_template: >
+          {{ states.media_player | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
+
+  # Sensor Last Alexa based on the group.media_player_alexa (see group below)
+  - platform: template
+    sensors:
+      last_alexa:
+        value_template: >
+          {{ expand(states.group.media_player_alexa) | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
+```
+
+#### Sensor Home Assistant Start
+
+```yaml
+sensor:
+  - platform: command_line
+    name: HA Start
+    command: grep -m1 'Home Assistant initialized' home-assistant.log | awk '{ print $6, $7, $8, $9, $10 }'
+############################################################################
+## In order to use sensor.ha_start, set the info logs in this way
+############################################################################
+logger:
+  default: warn
+  logs:
+    homeassistant.bootstrap: info
+```
+
+#### Group media players Alexa
+
+```yaml
+group:
+  # Group media players alexa
+  media_player_alexa:
+    name: Gruppo Alexa
+    entities:
+      - media_player.sala
+      - media_player.studio
 ```
 </details>
 
-### [Automations Examples][AutoEx]
+
+# [Automations Examples][AutoEx]
 
 <details>
 <summary>Click to expand</summary>
@@ -419,87 +654,6 @@ alexa:
 ```
 </details>
 
-# [Extra][Extra]
-
-#### Binary sensor people at home
-
-```yaml
-binary_sensor:
-  # Binary sensor People at Home based on the group.location_tracker
-  - platform: template
-    sensors:
-      people_home:
-        friendly_name: Persone in casa # People at Home ## chancge in attribute name, Ospiti to Guest
-        device_class: presence
-        value_template: "{{is_state('group.location_tracker','home')}}"
-        icon_template: >-
-          {% set people = expand('group.location_tracker')|selectattr('state','eq','home')
-            |list|count+(1 if is_state('input_boolean.guest_mode','on') else 0) %}
-          {% set icon = {
-            0 :'mdi:account-off',
-            1 :'mdi:account',
-            2 :'mdi:account-multiple',
-            3 :'mdi:account-multiple-check'
-          } %}
-          {{icon[people] if people in icon else 'mdi:account-group'}}
-        attribute_templates:
-          number: >-
-            {% if is_state('group.location_tracker','home')%}
-            {{expand('group.location_tracker')|selectattr('state','eq','home')
-            |list|count+(1 if is_state('input_boolean.guest_mode','on') else 0)}}
-            {%endif%}
-          name: >-
-            {% if is_state('group.location_tracker','home')%}
-            {{expand('group.location_tracker')|selectattr('state','eq','home')
-            |join(', ',attribute='name')+(', Ospiti' if is_state('input_boolean.guest_mode','on') else '')}}
-            {%endif%}
-```
-
-#### [Sensor Last Alexa][LastAlexa]
-
-```yaml
-  # Old and Classic Last Alexa sensor
-  - platform: template
-    sensors:
-      last_alexa:
-        value_template: >
-          {{ states.media_player | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
-
-  # Sensor Last Alexa based on the group.media_player_alexa (see group below)
-  - platform: template
-    sensors:
-      last_alexa:
-        value_template: >
-          {{ expand(states.group.media_player_alexa) | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
-```
-
-#### Sensor Home Assistant Start
-
-```yaml
-sensor:
-  - platform: command_line
-    name: HA Start
-    command: grep -m1 'Home Assistant initialized' home-assistant.log | awk '{ print $6, $7, $8, $9, $10 }'
-############################################################################
-## In order to use sensor.ha_start, set the info logs in this way
-############################################################################
-logger:
-  default: warn
-  logs:
-    homeassistant.bootstrap: info
-```
-
-#### Group media players Alexa
-
-```yaml
-group:
-  # Group media players alexa
-  media_player_alexa:
-    name: Gruppo Alexa
-    entities:
-      - media_player.sala
-      - media_player.studio
-```
 
 ### Todos
 
@@ -527,15 +681,23 @@ MIT
 [HubBuild]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_build_message.yml>
 [Secret]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/secrets.yaml>
 [AutoEx]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/examples/hub_automations.yaml>
-[Extra]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/extra>
+[HubExtra]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/extra>
 
 [AmazonSounds]: <https://developer.amazon.com/it-IT/docs/alexa/custom-skills/ask-soundlibrary.html>
 [SSML]: <https://developer.amazon.com/it-IT/docs/alexa/custom-skills/speech-synthesis-markup-language-ssml-reference.html#about-ssml>
 
+<!-- Home Assistant Reference -->
 [TimeDate]: <https://www.home-assistant.io/integrations/time_date/>
 [Workday]: <https://www.home-assistant.io/integrations/workday/>
 [LastAlexa]: <https://github.com/custom-components/alexa_media_player/wiki#creating-sensorlast_alexa>
-[DssVoip]: <https://github.com/sdesalve/hassio-addons/tree/master/dss_voip>
+[TTS]: <https://www.home-assistant.io/integrations/tts/>
+[GTranslate]: <https://www.home-assistant.io/integrations/google_translate/>
+[StateObj]: <https://www.home-assistant.io/docs/configuration/state_object/>
 [Callmebot]: <https://www.callmebot.com/telegram-call-api/>
 
 
+<!-- Addons -->
+[GAssistant1]: <https://github.com/AndBobsYourUncle/hassio-addons>
+[GAssistant2]: <https://github.com/marcelveldt/hassio-addons-repo/tree/master/google-assistant-webserver>
+[GAssistant3]: <https://github.com/Apipa169/Assistant-Relay-for-Hassio>
+[DssVoip]: <https://github.com/sdesalve/hassio-addons/tree/master/dss_voip>
