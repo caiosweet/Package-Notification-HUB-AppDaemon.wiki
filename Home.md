@@ -8,20 +8,19 @@ Welcome to the Package-Notification-HUB-AppDaemon wiki!
 - [What It Does](#what-it-does)
 - [How this works](#how-this-works)
 - [Requirements](#requirements)
-- [Variables](#variables)
+- [Variables Event Hub (script.my_notify)](#variables)
   - [Alexa](#alexa)
     - [Examples](#Examples-Alexa)
   - [Google](#google)
 - [File](#file)
+  - [Secret (Configuration)](#secret)
   - [HUB Main](#hub-main)
   - [HUB Alexa](#hub-alexa)
   - [HUB Google](#hub-google)
-  - [Build Messages](#build-messages)
-  - [Secret (Configuration)](#secret)
-  - [Hub Extra](#hub-extra)
+  - [HUB Build Message](#hub-build-message)
+  - [Hub Extra (optional)](#hub-extra-optional)
+- [Lovelace](#lovelace)
 - [Utility](#utility)
-  - [Binary sensor People at Home](#binary-sensor-people-at-home)
-  - [Group media players Alexa](#group-media-players-alexa)
   - [Sensor Home Assistant Start](#sensor-home-assistant-start)
 - [Automations Examples](#automations-examples)
 - [FAQ](#FAQ)
@@ -38,7 +37,12 @@ TTS Google e Alexa, notifiche VoIP a te e / o ai tuoi dispositivi come PC, smart
 
 # How this works
 
-How this works
+In sintesi, si inviano le notifiche con il servizio script (`script.my_notify`) tramite delle variabili.
+Lo script crea un evento in Home Assistant, con il nome "`HUB`" e con tutti i parametri impostati nelle variabili.
+L'applicazione Notifier di AppDaemon, in ascolto sull'evento HUB, al verificarsi di tale evento, 
+in base ai parametri preimpostati, distribuisce le notifiche di testo, audio e persistenti sui vari dispositivi.
+Il package va configurato con il file secret, indispensabile per ottenere le giuste informazioni ed evitare 
+continue modifiche in caso di aggiornamenti futuri.
 
 # Requirements
 
@@ -100,7 +104,7 @@ How this works
 | caption  | string | Optional | Message | Testo diverso da message |
 | file  | string | Optional | None | Link valido per invio di file. |
 | url  | string | Optional | None |  Link valido per l'invio di immagini. |
-| link  | string | Optional | None | Aggiunge il link nella notifica testuale https://hassiohelp.eu/. |
+| link  | string | Optional | None | Aggiunge il link nella notifica testuale [Esempio HassioHelp](https://hassiohelp.eu/). |
 | called_number  | int | Optional | input_text<br>phone_called_number | Numero telefonico [DssVoip][DssVoip]<br>username o number [CallMeBot][Callmebot]<br>se diverso dal default. |
 | priority  | bool | Optional | False | **1** / **True** / **On** / **Yes**<br>by-pass DND (do not disturb) e tutti gli switch. |
 | no_show  | bool | Optional | False | **1** / **True** / **On** / **Yes**<br>disabilita la notifica persistente. |
@@ -205,78 +209,9 @@ alexa:
 | media_content_type    | string      | Optional      | None | xxxxxxx |
 
 
-# File
+# [File][package]
 
-  To know all the package entities, use this jinja code in dev-tools templates
-  ```yaml
-  {% for state in states -%}
-  {% if 'centro notifiche' in state.attributes.package|lower %}
-  - {{ state.entity_id -}}
-  {% endif %}
-  {%- endfor %}
-  ```
-
-## [Hub Main][HubMain]
-
-Questo è il file principale, necessario per creare l'evento HUB tramite lo script my_notify.
-Contiene numerose entities, dai sensori per calcolare il periodo del giorno, 
-al sensore per il DND (Do Not Disturb), ai vari interruttori per controllare
-priorità dei messaggi, testo e tts, vacanze, giorni festivi etc ect
-e altro. 
-<details>
-<summary>Jinja code to show all HubMain entities - Click to expand</summary>
-
-```yaml
-{% for state in states -%}
-{% if 'centro notifiche' in state.attributes.package|lower 
-  and 'main' in state.attributes.version|lower %}
-- {{ state.entity_id -}}
-{% endif %}
-{%- endfor %}
-```
-</details>
-
-## [Hub Alexa][HubGoogle]
-Questo file contiene tutte le entities utilizzate per Alexa.
-Se non hai nessun dispositivo Amazon Alexa, puoi eliminarlo, 
-risparmiando inutili entities nel sistema.
-<details>
-<summary>Jinja code to show all HubAlexa entities - Click to expand</summary>
-
-```yaml
-{% for state in states -%}
-{% if 'centro notifiche' in state.attributes.package|lower 
-  and 'alexa' in state.attributes.version|lower %}
-- {{ state.entity_id -}}
-{% endif %}
-{%- endfor %}
-```
-</details>
-
-## [Hub Google][HubGoogle]
-Questo file contiene tutte le entities utilizzate per Google.
-Se non hai nessun dispositivo Google, puoi eliminarlo, 
-risparmiando inutili entities nel sistema.
-
-<details>
-<summary>Jinja code to show all HubGoogle entities - Click to expand</summary>
-
-```yaml
-{% for state in states -%}
-{% if 'centro notifiche' in state.attributes.package|lower 
-  and 'google' in state.attributes.version|lower %}
-- {{ state.entity_id -}}
-{% endif %}
-{%- endfor %}
-```
-</details>
-
-## [Build Messages][HubBuild]
-
-<details>
-<summary>Examples - Click to expand</summary>
-
-</details>
+Nella cartella package, trovi tutti i file che servono per il corretto funzionamento del Centro Notifiche.
 
 ## [Secret][Secret]
 
@@ -360,7 +295,7 @@ Di seguito le voci corispondenti alle entità presenti nel package.
   > SERVIZIO: NOME_SERVIZO (`object_id` vedi note alla fine) o PARAMETRO SERVIZIO <br>
   > Esempi: <br>
   > il servizio "tts.google_say" sarà impostato così **`tts_google: google_say `**<br>
-  > il servizio "tts.google_translate_say" che è di default **`tts_google: tts.google_translate_say`**<br>
+  > il servizio "tts.google_translate_say" (_default_) **`tts_google: tts.google_translate_say`**<br>
   > Ogni servizio usa nomi e parametri differenti e in base alla tua configurazione in configuration.yaml<br>
   > Controlla i tuoi servizi, per ognuno ho inserito anche il link per la configurazione e/o informazioni<br>
   > [TTS Integration][TTS] - [Google Translate][GTranslate]
@@ -370,9 +305,9 @@ Di seguito le voci corispondenti alle entità presenti nel package.
   tts_google: google_translate_say # or google_say dipende da come hai chiamato il servizio.
   ```
 
-  [First Addon by @AndBobsYourUncle][GAssistant1] 
-  [Second Addon for amd64 machine by @marcelveldt][GAssistant2] 
-  [Third Addon by @Apipa169][GAssistant3] 
+  [First Addon by @AndBobsYourUncle][GAssistant1] <br>
+  [Second Addon for amd64 machine by @marcelveldt][GAssistant2] <br>
+  [Third Addon by @Apipa169][GAssistant3] <br>
 
   > ATTENZIONE, questo non è una notifica di testo!!! 
   >             Anche se si usa notify, non fa parte dei servizi per notifiche testo
@@ -406,22 +341,22 @@ Di seguito le voci corispondenti alle entità presenti nel package.
 - ### NOTE
   > entity_id - domain - [object_id][StateObj] - friendly_name
 
-  > device_tracker.tizio  (entity_id per il tuo device tracker) <br>
+  > Ad esempio un device tracker del tipo `device_tracker.oneplus_a5010` è così suddiviso <br>
   > ```yaml
-  > device_tracker.tizio
-  > \____________/.\___/
-  >       ^          ^
-  >       |          |
-  >    domain + object_id = entity_id (device_tracker.tizio)
+  > device_tracker.oneplus_a5010
+  > \____________/.\___________/
+  >       ^       ^       ^
+  >       |       |       |
+  >    domain +  dot  + object_id = entity_id (device_tracker.oneplus_a5010)
   > ```
 
-  > (entity_id). Formato: `<domain>.<object_id>`. Esempio: light.cucina.
-  > Spesso si fa confusione con il "nome" dell'entità (`<object_id>`) e il nome descrittivo (friendly_name)
+  > Formato: `<domain>.<object_id>`. Esempio: light.cucina è un entity_id. Di norma il punto identifica un entity_id.
+  > Spesso si fa confusione con il "nome" dell'entità `<object_id>` e il nome descrittivo `friendly_name`
   > Un nome descrittivo è qualcosa che un essere umano può facilmente leggere e ricordare ;O)
   > al posto di un codice o di un indirizzo e/o identificatore numerico.
-  > Un entity_id che corrisponde a "light.cucina" può avere come nome descrittivo "Lampadario Cucina" 
-  > e come "nome" dell'entity (meglio noto come ID dell'oggetto) "cucina".
-  > l'entity_id va sempre scritto in minuscolo.
+  > Un entity_id che corrisponde a "`light.cucina`" può avere come nome descrittivo "`Lampadario Cucina`" 
+  > e come nome dell'entity_id (meglio noto come ID dell'oggetto) "`cucina`".
+  > l'entity_id va scritto sempre in minuscolo, con il sottotratto al posto dello spazio e il punto di divisione tra dominio e oggetto.
 
   Le liste possono essere scritte in uno dei seguenti modi:
   ```yaml
@@ -442,68 +377,95 @@ Di seguito le voci corispondenti alle entità presenti nel package.
   ```
   </details>
 
+## [Hub Main][HubMain]
+
+Questo è il file principale, necessario per creare l'evento HUB tramite lo script my_notify.
+Contiene numerose entities, dai sensori per calcolare il periodo del giorno, 
+al sensore per il DND (Do Not Disturb), ai vari interruttori per controllare
+priorità dei messaggi, testo e tts, vacanze, giorni festivi etc ect
+e altro. 
+
+<details>
+<summary>To know all the package entities, use this jinja code in dev-tools templates - Click to expand</summary>
+
+  ```yaml
+  {% for state in states -%}
+  {% if 'centro notifiche' in state.attributes.package|lower %}
+  - {{ state.entity_id -}}
+  {% endif %}
+  {%- endfor %}
+  ```
+</details>
+
+<details>
+<summary>Jinja code to show all HubMain entities - Click to expand</summary>
+
+```yaml
+{% for state in states -%}
+{% if 'centro notifiche' in state.attributes.package|lower 
+  and 'main' in state.attributes.version|lower %}
+- {{ state.entity_id -}}
+{% endif %}
+{%- endfor %}
+```
+</details>
+
+## [Hub Alexa][HubGoogle]
+Questo file contiene tutte le entities utilizzate per Alexa.
+Se non hai nessun dispositivo Amazon Alexa, puoi eliminarlo, 
+risparmiando inutili entities nel sistema.
+<details>
+<summary>Jinja code to show all HubAlexa entities - Click to expand</summary>
+
+```yaml
+{% for state in states -%}
+{% if 'centro notifiche' in state.attributes.package|lower 
+  and 'alexa' in state.attributes.version|lower %}
+- {{ state.entity_id -}}
+{% endif %}
+{%- endfor %}
+```
+</details>
+
+## [Hub Google][HubGoogle]
+Questo file contiene tutte le entities utilizzate per Google.
+Se non hai nessun dispositivo Google, puoi eliminarlo, 
+risparmiando inutili entities nel sistema.
+
+<details>
+<summary>Jinja code to show all HubGoogle entities - Click to expand</summary>
+
+```yaml
+{% for state in states -%}
+{% if 'centro notifiche' in state.attributes.package|lower 
+  and 'google' in state.attributes.version|lower %}
+- {{ state.entity_id -}}
+{% endif %}
+{%- endfor %}
+```
+</details>
+
+## [Hub Build Message][HubBuild]
+
+<details>
+<summary>Examples - Click to expand</summary>
+
+</details>
+
 ## [Hub Extra][HubExtra] (Optional)
 
 Questo file contiene una raccolta di altri binary sensor, automazioni e gruppi che uso con il package.
-Ad esempio, un'automazione per regolare i volumi dei media player, il sensore HA start, 
-il sensore presenza di persone in casa... trovi tutto sotto la voce Utility.
+Ad esempio, un'automazione per regolare i volumi dei media player Alexa e Google, i gruppi dei media players
+e il sensore presenza di persone in casa.
+
+# [Lovelace][lovelace]
 
 # Utility
 
+Qui trovi altri sensori non strettamente correlati con il package, me che utilizzo in alcune automazioni di esempio.
+
 <details>
 <summary>Click to expand</summary>
-
-#### Binary sensor people at home
-
-```yaml
-binary_sensor:
-  # Binary sensor People at Home based on the group.location_tracker
-  - platform: template
-    sensors:
-      people_home:
-        friendly_name: Persone in casa # People at Home
-        device_class: presence
-        value_template: "{{is_state('group.location_tracker','home')}}"
-        icon_template: >-
-          {% set people = expand('group.location_tracker')|selectattr('state','eq','home')
-            |list|count+(1 if is_state('input_boolean.guest_mode','on') else 0) %}
-          {% set icon = {
-            0 :'mdi:account-off',
-            1 :'mdi:account',
-            2 :'mdi:account-multiple',
-            3 :'mdi:account-multiple-check'
-          } %}
-          {{icon[people] if people in icon else 'mdi:account-group'}}
-        attribute_templates:
-          number: >-
-            {% if is_state('group.location_tracker','home')%}
-            {{expand('group.location_tracker')|selectattr('state','eq','home')
-            |list|count+(1 if is_state('input_boolean.guest_mode','on') else 0)}}
-            {%endif%}
-          name: >-
-            {% if is_state('group.location_tracker','home')%}
-            {{expand('group.location_tracker')|selectattr('state','eq','home')
-            |join(', ',attribute='name')+(', Ospiti' if is_state('input_boolean.guest_mode','on') else '')}}
-            {%endif%}
-```
-
-#### [Sensor Last Alexa][LastAlexa]
-
-```yaml
-  # Old and Classic Last Alexa sensor
-  - platform: template
-    sensors:
-      last_alexa:
-        value_template: >
-          {{ states.media_player | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
-
-  # Sensor Last Alexa based on the group.media_player_alexa (see group below)
-  - platform: template
-    sensors:
-      last_alexa:
-        value_template: >
-          {{ expand(states.group.media_player_alexa) | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
-```
 
 #### Sensor Home Assistant Start
 
@@ -521,16 +483,35 @@ logger:
     homeassistant.bootstrap: info
 ```
 
-#### Group media players Alexa
+#### Altro... hacs?
 
 ```yaml
-group:
-  # Group media players alexa
-  media_player_alexa:
-    name: Gruppo Alexa
-    entities:
-      - media_player.sala
-      - media_player.studio
+binary_sensor:
+  # Binary sensor People at Home based on the group.location_tracker
+```
+
+#### [Sensor Last Alexa][LastAlexa]
+
+```yaml
+  # Old and Classic Last Alexa sensor
+  - platform: template
+    sensors:
+      last_alexa:
+        value_template: >
+          {{ states.media_player | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
+
+  # Sensor Last Alexa based on the group.media_player_alexa (see hub extra)
+  - platform: template
+    sensors:
+      last_alexa:
+        value_template: >
+          {{ expand(states.group.media_player_alexa) | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
+```
+
+#### altro...
+
+```yaml
+test test
 ```
 </details>
 
@@ -655,12 +636,12 @@ alexa:
 </details>
 
 
-### Todos
+# Todos
 
  - Write MORE MORE AND MORE :O)
  - Add xx Mode
 
-### FAQ
+# FAQ
 
 License
 ----
@@ -675,13 +656,15 @@ MIT
 [AppDaemon]: <https://appdaemon.readthedocs.io/en/stable/index.html>
 [Addon-AD]: <https://github.com/hassio-addons/repository>
 
+[package]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages>
+[Secret]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/secrets.yaml>
 [HubMain]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_main.yaml>
 [HubAlexa]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_alexa.yaml>
 [HubGoogle]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_google.yaml>
 [HubBuild]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_build_message.yml>
-[Secret]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/secrets.yaml>
+[HubExtra]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_extra.yaml>
 [AutoEx]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/examples/hub_automations.yaml>
-[HubExtra]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/extra>
+[lovelace]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/lovelace>
 
 [AmazonSounds]: <https://developer.amazon.com/it-IT/docs/alexa/custom-skills/ask-soundlibrary.html>
 [SSML]: <https://developer.amazon.com/it-IT/docs/alexa/custom-skills/speech-synthesis-markup-language-ssml-reference.html#about-ssml>
