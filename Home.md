@@ -508,6 +508,20 @@ alexa:
 
 # [Lovelace][lovelace]
 
+#### Create a card Lovelace with the help of jinja in dev-tools (for example the card for Alexa)
+
+```yaml
+type: entities
+title: Alexa
+entities:
+{%- for state in states -%}
+{% if 'centro notifiche' in state.attributes.package|lower and 'alexa' in 
+state.attributes.version|lower%}
+  - entity: {{ state.entity_id -}}
+{% endif %}
+{%- endfor %}
+```
+
 # Utility
 
 Here you find other sensors that are not strictly related to the package, but which I use in some example automations.
@@ -548,6 +562,7 @@ logger:
         value_template: >
           {{ expand(states.group.media_player_alexa) | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
 ```
+</details>
 
 # [Automations Examples][Automation]
 
@@ -677,8 +692,25 @@ alexa:
 # FAQ
 
 1. How can I quickly try sending notifications?<br>
-    From dev tools see picture
-2. I get the messages, but Alexa or google don't work<br>
+    From the development tools select script.my_notify and enter the parameters.
+    ```yaml
+    notify: false
+    alexa:
+      whisper: true
+      push: true
+      message_tts: I want to tell you a secret.
+      volume: 0.5
+    ```
+
+2. I get the messages, but Alexa or Google don't work<br>
+    Please check first if Alexa and Google services work, sending a message from dev-tools
+    For Alexa, if the service works, try sending this message from dev-tools using scrript.my_notify
+    ```yaml
+    notify: false
+    alexa:
+      message: Were you planning on sending messages, here?
+      media_player: test
+    ```
 
 License
 ----
@@ -734,3 +766,8 @@ MIT
 [mf-social]: <https://github.com/mf-social/Home-Assistant/blob/master/homeassistant/packages/interactive/notifications.yaml>
 [3vasi0n89]: <https://github.com/3vasi0n89/home-assistant-config-files/blob/master/packages/notification_center.yaml>
 [happyleavesaoc]: <https://github.com/happyleavesaoc/my-home-automation/blob/master/homeassistant/packages/briefings.yaml>
+
+
+
+<!-- 
+[ interrogare alexa vocalmente su micro argomenti (alexa controlla le finestre, alexa controlla i riscaldamenti, etc...)](https://forum.hassiohelp.eu/showthread.php?tid=276&pid=1681#pid1681) -->
