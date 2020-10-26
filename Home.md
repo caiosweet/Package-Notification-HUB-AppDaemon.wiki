@@ -15,6 +15,7 @@ Welcome to the `Centro Notifiche` wiki! Please feel free to make any changes you
 - [Variables Event Hub (script.my_notify)](#variables)
   - [Alexa](#alexa)
     - [Examples](#examples-alexa)
+    - [Supported Language & Voice](#alexa-supported-language-and-voice)
   - [Google](#google)
     - [Examples](#examples-google)
 - [Lovelace](#lovelace)
@@ -402,7 +403,7 @@ and the presence sensor of people in the house.
 | wait_time             | float      | Optional      | input_number<br>tts_wait_time | Estimated time to end the message before moving on to the next.<br>Value expressed in seconds (e.g. -2 or 8) |
 | ssml_switch           | bool      | Optional      | input_boolean<br>alexa_ssml | **1** / **True** / **On** / **Yes**<br>By-pass switch SSML. Turn on or off ssml [SSML][SSML] mode|
 | audio                 | string      | Optional      | None | Audio file to play. [see below examples Alexa](#examples-alexa) |
-| language              | string      | Optional      | input_select<br>language | The format is xx-XX (e.g. en-GB) see supported language table |
+| language              | string      | Optional      | input_select<br>language | The format is xx-XX (e.g. en-GB) see [supported language](#alexa-supported-language-and-voice) table |
 | rate                  | float      | Optional      | input_number<br>alexa_prosody_rate | min value **20** max **200** |
 | pitch                 | float      | Optional      | input_number<br>alexa_prosody_pitch | min value **-33.3** max **50** |
 | ssml_volume           | float      | Optional      | input_number<br>alexa_prosody_volume | min value **-50** max **4.08** |
@@ -488,6 +489,29 @@ alexa:
   media_content_type: sequence
   notifier: alexa_media_sala
 ```
+</details>
+
+#### Alexa supported language and Voice
+<details>
+<summary>Table - Click to expand</summary>
+
+| Language              | Code   | Voice-id |
+| --------------------- | :----: | -------- |
+| Italian | `it-IT` | Carla, Giorgio, Bianca |
+| English US | `en-US` | Ivy, Joanna, Joey, Justin, Kendra, Kimberly, Matthew, Salli,
+| English Canada | `en-CA` | |
+| English Australia | `en-AU` | Nicole, Russell, |
+| English UK | `en-GB` |  Amy, Brian, Emma,|
+| English India | `en-IN` | Aditi, Raveena, |
+| French France | `fr-CA` | Chantal, |
+| French Canada | `fr-FR` | Celine, Lea, Mathieu, |
+| German | `de-DE` | Hans, Marlene, Vicki, |
+| Hindi | `hi-IN` | Aditi, |
+| Japanese | `ja-JP` | Mizuki, Takumi, |
+| Portuguese Brazilian | `pt-BR` | Vitoria, Camila, Ricardo, |
+| Spanish US | `es-US` | Penelope, Lupe, Miguel, |
+| Spanish Spain | `es-ES` | Conchita, Enrique, Lucia, |
+| Spanish Mexico | `es-MX` | Mia |
 </details>
 
 #### Google
@@ -694,8 +718,8 @@ logger:
   ### TTS 
   - > I get the messages, but Alexa or Google don't work
 
-      Please check first if Alexa and Google services work, sending a message from dev-tools.<br>
-      For Alexa, if the service works, try sending this message from dev-tools using scrript.my_notify
+      Please check first if Alexa and Google services works, sending a message from dev-tools.<br>
+      For Alexa, if the service work, try sending this message from dev-tools using scrript.my_notify
       ```yaml
       notify: false
       alexa:
