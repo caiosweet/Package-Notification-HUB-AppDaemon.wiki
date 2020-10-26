@@ -669,19 +669,6 @@ logger:
           google:
             message_tts: *tts_login
 ```
-```yaml
-notify: False
-alexa:
-  message: "Houston, we have a problem! "
-  language: en-US
-  voice: Matthew
-```
-```yaml
-alexa:
-  message: "Houston, we have a problem, here!"
-  language: en-US
-  voice: Joey 
-```
 </details>
 
 
@@ -691,26 +678,36 @@ alexa:
 
 # FAQ
 
-1. How can I quickly try sending notifications?<br>
-    From the development tools select script.my_notify and enter the parameters.
-    ```yaml
-    notify: false
-    alexa:
-      whisper: true
-      push: true
-      message_tts: I want to tell you a secret.
-      volume: 0.5
-    ```
+  ### Generic
+  - > How can I quickly try sending notifications?
 
-2. I get the messages, but Alexa or Google don't work<br>
-    Please check first if Alexa and Google services work, sending a message from dev-tools
-    For Alexa, if the service works, try sending this message from dev-tools using scrript.my_notify
-    ```yaml
-    notify: false
-    alexa:
-      message: Were you planning on sending messages, here?
-      media_player: test
-    ```
+      From the development tools select script.my_notify and enter the parameters.
+      ```yaml
+      notify: false
+      alexa:
+        whisper: true
+        push: true
+        message_tts: I want to tell you a secret.
+        volume: 0.5
+      ```
+
+  ### TTS 
+  - > I get the messages, but Alexa or Google don't work
+
+      Please check first if Alexa and Google services work, sending a message from dev-tools.<br>
+      For Alexa, if the service works, try sending this message from dev-tools using scrript.my_notify
+      ```yaml
+      notify: false
+      alexa:
+        message: Were you planning on sending messages, here?
+        media_player: test
+      ```
+
+  ### Phone Manager
+  - > When I try to forward a call with callmebot I get an error in the log: `Error in phone notification`
+
+      You need to authorize CallMeBot to contact you **[here](https://api2.callmebot.com/txt/auth.php)**. This is required to avoid spam.
+
 
 License
 ----
