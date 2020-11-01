@@ -14,8 +14,8 @@ Welcome to the `Centro Notifiche` wiki! Please feel free to make any changes you
   - [Hub Extra (optional)](#hub-extra-optional)
 - [Variables Event Hub (script.my_notify)](#variables)
   - [Alexa](#alexa)
-    - [Examples](#examples-alexa)
     - [Supported Language & Voice](#alexa-supported-language-and-voice)
+    - [Examples](#examples-alexa)
   - [Google](#google)
     - [Examples](#examples-google)
 - [Lovelace](#lovelace)
@@ -92,19 +92,31 @@ and configure integrations of HA, `Time & date` and `Workday`
     ```
     </details>
 
+  - [Packages Folder](https://www.home-assistant.io/docs/configuration/packages/#create-a-packages-folder)
+    <details>
+    <summary>Example configuration.yaml- Click to expand</summary>
+
+    ```yaml
+      homeassistant:
+        packages: !include_dir_named packages
+    ```
+    </details>
+
 # Installation
 
 Minimum Version: 3.0.0
 
-- Download the latest release from [here](https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/releases/latest).
-- Decompress zip file wherever you prefer.
-- Copy the package folder to the homeassistant configuration folder (usually config).
-- Compile the [secret][Secret] file with your data.
-- Restart HomeAssistant
+1. Download [the last release from the release page][Latest].
+   <br> Initialize the download by clicking on the "Source code(zip)" link at the bottom of the [page][Latest].
+2. Unzip the file you downloaded wherever you prefer.
+3. Copy the `packages` folder to the Home Assistant configuration folder (usually `/config/`).
+4. Compile the [secret][Secret] file with your data.
+5. Restart Home Assistant.
+6. Configure your [Lovelace](#lovelace) GUI. [Here][lovelace] some examples and [here][Extra] my configuration in yaml mode.
 
-- [Guida Installazione](https://hassiohelp.eu/2019/12/25/notifer/#Installazione)
++ [Guida Installazione](https://hassiohelp.eu/2019/12/25/notifer/#Installazione)
 
-# [File][package]
+# [File][Package]
 
 In the package folder, you will find all the files you need for the Notification Center to work properly.
 
@@ -396,7 +408,7 @@ and the presence sensor of people in the house.
 | alexa   | dict | Optional | None | [see below](#alexa) |
 | google  | dict | Optional | None | [see below](#google) |
 
-#### Alexa
+## Alexa
 
 | Options               | Type      | Requirement   | Default   | Description |
 | --------------------- | --------- | -----------   | -------   | ----------- |
@@ -420,6 +432,29 @@ and the presence sensor of people in the house.
 | notifier              | string      | Optional      | alexa_media | Alexa services |
 | media_content_id      | string      | Optional      | None | Es. amzn_sfx_doorbell_chime_01, Alexa.GoodMorning.Play |
 | media_content_type    | string      | Optional      | None | sound, sequence, image, TUNEIN, AMAZON_MUSIC, SPOTIFY, APPLE_MUSIC ... |
+
+### Alexa supported language and Voice
+<details>
+<summary>Table - Click to expand</summary>
+
+| Language              | Code   | Voice-id |
+| --------------------- | :----: | -------- |
+| Italian | `it-IT` | Carla, Giorgio, Bianca |
+| English US | `en-US` | Ivy, Joanna, Joey, Justin, Kendra, Kimberly, Matthew, Salli,
+| English Canada | `en-CA` | |
+| English Australia | `en-AU` | Nicole, Russell, |
+| English UK | `en-GB` |  Amy, Brian, Emma,|
+| English India | `en-IN` | Aditi, Raveena, |
+| French France | `fr-CA` | Chantal, |
+| French Canada | `fr-FR` | Celine, Lea, Mathieu, |
+| German | `de-DE` | Hans, Marlene, Vicki, |
+| Hindi | `hi-IN` | Aditi, |
+| Japanese | `ja-JP` | Mizuki, Takumi, |
+| Portuguese Brazilian | `pt-BR` | Vitoria, Camila, Ricardo, |
+| Spanish US | `es-US` | Penelope, Lupe, Miguel, |
+| Spanish Spain | `es-ES` | Conchita, Enrique, Lucia, |
+| Spanish Mexico | `es-MX` | Mia |
+</details>
 
 #### Examples Alexa
 <details>
@@ -499,30 +534,7 @@ alexa:
 ```
 </details>
 
-#### Alexa supported language and Voice
-<details>
-<summary>Table - Click to expand</summary>
-
-| Language              | Code   | Voice-id |
-| --------------------- | :----: | -------- |
-| Italian | `it-IT` | Carla, Giorgio, Bianca |
-| English US | `en-US` | Ivy, Joanna, Joey, Justin, Kendra, Kimberly, Matthew, Salli,
-| English Canada | `en-CA` | |
-| English Australia | `en-AU` | Nicole, Russell, |
-| English UK | `en-GB` |  Amy, Brian, Emma,|
-| English India | `en-IN` | Aditi, Raveena, |
-| French France | `fr-CA` | Chantal, |
-| French Canada | `fr-FR` | Celine, Lea, Mathieu, |
-| German | `de-DE` | Hans, Marlene, Vicki, |
-| Hindi | `hi-IN` | Aditi, |
-| Japanese | `ja-JP` | Mizuki, Takumi, |
-| Portuguese Brazilian | `pt-BR` | Vitoria, Camila, Ricardo, |
-| Spanish US | `es-US` | Penelope, Lupe, Miguel, |
-| Spanish Spain | `es-ES` | Conchita, Enrique, Lucia, |
-| Spanish Mexico | `es-MX` | Mia |
-</details>
-
-#### Google
+## Google
 
 | Options               | Type      | Requirement   | Default   | Description |
 | --------------------- | --------- | -----------   | -------   | ----------- |
@@ -756,7 +768,7 @@ MIT
 [Addon-AD]: <https://github.com/hassio-addons/repository>
 
 <!-- Centro Notifiche Reference -->
-[package]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/>
+[Package]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/>
 [Secret]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/secrets.yaml>
 [HubMain]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_main.yaml>
 [HubAlexa]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_alexa.yaml>
@@ -765,7 +777,8 @@ MIT
 [HubExtra]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_extra.yaml>
 [Automation]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/examples/hub_automations.yaml>
 [lovelace]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/lovelace/>
-
+[Extra]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/extra/>
+[Latest]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/releases/latest>
 <!-- Amazon Alexa Reference -->
 [AmazonSounds]: <https://developer.amazon.com/it-IT/docs/alexa/custom-skills/ask-soundlibrary.html>
 [SSML]: <https://developer.amazon.com/it-IT/docs/alexa/custom-skills/speech-synthesis-markup-language-ssml-reference.html#about-ssml>
