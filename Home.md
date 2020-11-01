@@ -94,7 +94,15 @@ and configure integrations of HA, `Time & date` and `Workday`
 
 # Installation
 
-[Guida Installazione](https://hassiohelp.eu/2019/12/25/notifer/#Installazione)
+Minimum Version: 3.0.0
+
+- Download the latest release from [here](https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/releases/latest).
+- Decompress zip file wherever you prefer.
+- Copy the package folder to the homeassistant configuration folder (usually config).
+- Compile the [secret][Secret] file with your data.
+- Restart HomeAssistant
+
+- [Guida Installazione](https://hassiohelp.eu/2019/12/25/notifer/#Installazione)
 
 # [File][package]
 
