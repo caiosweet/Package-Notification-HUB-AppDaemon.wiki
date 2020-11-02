@@ -51,10 +51,11 @@ essential to get the right information and avoid continuous changes in case of f
 # Requirements
 
 Before installing this package, you will need to install the `Notifier` app, 
-and configure integrations of HA, `Time & date` and `Workday`
+and configure integrations of HA, `Time & date` , `Workday` and `Packages`.
 
   - [AppDaemon][AppDaemon] - [Addon][Addon-AD]
-  - [Notifier][Notifier]
+  - [Notifier][Notifier] _([Guida HassioHelp][hh_appdaemon])_
+  - [Home Assistant Community Store][Hacs] _([Gudia HassioHelp][hh_hacs])_
   - [Sensor Time & Date][TimeDate]
     <details>
     <summary>Example - Click to expand</summary>
@@ -92,7 +93,7 @@ and configure integrations of HA, `Time & date` and `Workday`
     ```
     </details>
 
-  - [Packages Folder](https://www.home-assistant.io/docs/configuration/packages/#create-a-packages-folder)
+  - [Packages Folder][Packages] _([Guida HassioHelp][hh_packages])_
     <details>
     <summary>Example configuration.yaml- Click to expand</summary>
 
@@ -779,6 +780,12 @@ MIT
 [lovelace]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/lovelace/>
 [Extra]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/extra/>
 [Latest]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/releases/latest>
+
+<!-- HassioHElp Reference -->
+[hh_appdaemon]: <https://hassiohelp.eu/2019/12/23/appdaemon-automazioni-al-massimo/>
+[hh_hacs]: <https://hassiohelp.eu/2019/10/06/hacs-guida-allinstallazione/>
+[hh_packages]: <https://hassiohelp.eu/2018/11/30/package-configurazione/>
+
 <!-- Amazon Alexa Reference -->
 [AmazonSounds]: <https://developer.amazon.com/it-IT/docs/alexa/custom-skills/ask-soundlibrary.html>
 [SSML]: <https://developer.amazon.com/it-IT/docs/alexa/custom-skills/speech-synthesis-markup-language-ssml-reference.html#about-ssml>
@@ -789,6 +796,9 @@ MIT
 [TTS]: <https://www.home-assistant.io/integrations/tts/>
 [GTranslate]: <https://www.home-assistant.io/integrations/google_translate/>
 [StateObj]: <https://www.home-assistant.io/docs/configuration/state_object/>
+[Packages]:<https://www.home-assistant.io/docs/configuration/packages/#create-a-packages-folder>
+[Hacs]: <https://hacs.xyz/>
+
 
 <!-- Alexa Media Reference -->
 [LastAlexa]: <https://github.com/custom-components/alexa_media_player/wiki#creating-sensorlast_alexa>
@@ -811,5 +821,5 @@ MIT
 
 
 
-<!-- 
+<!--  ~~barrato~~
 [ interrogare alexa vocalmente su micro argomenti (alexa controlla le finestre, alexa controlla i riscaldamenti, etc...)](https://forum.hassiohelp.eu/showthread.php?tid=276&pid=1681#pid1681) -->
