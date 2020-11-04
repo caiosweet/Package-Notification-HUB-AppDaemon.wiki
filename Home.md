@@ -397,39 +397,38 @@ and the presence sensor of people in the house.
 | --------------------- | --------- | ------------- | --------- | ----------- |
 | message | string  | Required    | | Message to be sent. |
 | title   | string  | Optional    | None | Title for text notifications |
-| notify  | string<br>bool  | Optional    | input_select<br>text_notify | **0** / **False** / **Off** / **No** does not send the text notification.<br>**Nome del notify** sends notification to a device other than the default one.
+| notify  | string<br>bool  | Optional    | input_select<br>text_notify | **0**, **False**, **Off**, **No**<br>does not send the text notification.<br>**Notify name** send notification to a device other than the default one.
 | caption  | string | Optional | Message | Text other than `message` |
 | file  | string | Optional | None | Valid link for sending files. |
 | url  | string | Optional | None |  Valid link for sending images.|
 | link  | string | Optional | None | Add link in text notification [Example HassioHelp](https://hassiohelp.eu/). |
 | called_number  | int | Optional | input_text<br>phone_called_number | telephone number [DssVoip][DssVoip]<br>username o number [CallMeBot][Callmebot]<br>if different from default. |
-| priority  | bool | Optional | False | **1** / **True** / **On** / **Yes**<br>by-pass DND (do not disturb) and all switches or booleans. |
-| no_show  | bool | Optional | False | **1** / **True** / **On** / **Yes**<br>disables persistent notification. |
+| priority  | bool | Optional | False | **1**, **True**, **On**, **Yes**<br>by-pass DND (do not disturb) and all switches or booleans. |
+| no_show  | bool | Optional | False | **1**, **True**, **On**, **Yes**<br>disables persistent notification. |
 | location  | string | Optional | All | **home**: send notification only if at home. <br> **not_home**: send notification only if you are away from home.|
-| alexa   | dict | Optional | None | [see below](#alexa) |
-| google  | dict | Optional | None | [see below](#google) |
+| alexa   | bool/dict | Optional | False |  **1**, **True**, **On**, **Yes**<br>enable alexa and send the main message.<br>[Other parameters see below in dictionary mode](#alexa) |
+| google  | bool/dict | Optional | False |  **1**, **True**, **On**, **Yes**<br>enable google and send the main message.<br>[Other parameters see below in dictionary mode](#google) |
 
 ## Alexa
 
 | Options               | Type      | Requirement   | Default   | Description |
 | --------------------- | --------- | -----------   | -------   | ----------- |
-| mode                  | bool      | Required      | False  | **1** / **True** / **On** / **Yes**<br>Activate Alexa without additional parameters and if message is set.|
-| message_tts / message | string      | Optional      | message | For alexa you can also use message instead of message_tts<br>overwrites the main message anyway and does not pass to the build message template. |
+| message_tts / message | string      | Optional      | Main message | For alexa you can also use message instead of message_tts<br>overwrites the main message anyway and does not pass to the build message template. |
 | media_player          | string      | Optional      | input_select<br>notification_media_player_alexa | **Entity**, **friendly_name**  or both,<br>for media player, sensor or group.<br>(es. Last Alexa, Studio, media_player.sala) |
 | volume                | float      | Optional    | None | Set the volume to a value between 0 and 1 (e.g. 0.3) |
 | method                | string      | Optional      | input_select<br>default_alexa_method | all, speak |
 | type                  | string      | Optional      | input_select<br>default_alexa_type | tts, announce, push, dropin, dropin_notification |
 | title                 | string      | Optional      | None | Title for the push service (not valid for dropin notification)
-| push                  | bool      | Optional      | False | **1** / **True** / **On** / **Yes**<br>Send a push notification in addition to the tts message |
+| push                  | bool      | Optional      | False | **1**, **True**, **On**, **Yes**<br>Send a push notification in addition to the tts message |
 | wait_time             | float      | Optional      | input_number<br>tts_wait_time | Estimated time to end the message before moving on to the next.<br>Value expressed in seconds (e.g. -2 or 8) |
-| ssml_switch           | bool      | Optional      | input_boolean<br>alexa_ssml | **1** / **True** / **On** / **Yes**<br>By-pass switch SSML. Turn on or off ssml [SSML][SSML] mode|
+| ssml_switch           | bool      | Optional      | input_boolean<br>alexa_ssml | **1**, **True**, **On**, **Yes**<br>By-pass switch SSML. Turn on or off ssml [SSML][SSML] mode|
 | audio                 | string      | Optional      | None | Audio file to play. [see below examples Alexa](#examples-alexa) |
 | language              | string      | Optional      | input_select<br>language | The format is xx-XX (e.g. en-GB) see [supported language](#alexa-supported-language-and-voice) table |
 | rate                  | float      | Optional      | input_number<br>alexa_prosody_rate | min value **20** max **200** |
 | pitch                 | float      | Optional      | input_number<br>alexa_prosody_pitch | min value **-33.3** max **50** |
 | ssml_volume           | float      | Optional      | input_number<br>alexa_prosody_volume | min value **-50** max **4.08** |
 | voice                 | string      | Optional      | input_select<br>alexa_voice | See supported voice-id table |
-| whisper               | bool      | Optional      | False | **1** / **True** / **On** / **Yes**<br>whispers |
+| whisper               | bool      | Optional      | False | **1**, **True**, **On**, **Yes**<br>whispers |
 | notifier              | string      | Optional      | alexa_media | Alexa services |
 | media_content_id      | string      | Optional      | None | Es. amzn_sfx_doorbell_chime_01, Alexa.GoodMorning.Play |
 | media_content_type    | string      | Optional      | None | sound, sequence, image, TUNEIN, AMAZON_MUSIC, SPOTIFY, APPLE_MUSIC ... |
@@ -469,8 +468,7 @@ alexa:
 ##### Activate Alexa and send the same message as the text notifications.
 ```yaml
 message: Primary message for text notifications.
-alexa:
-  mode: True
+alexa: True
 ```
 ##### If there is a primary message for notifications or a custom message for Alexa, you don't need to use mode.
 ```yaml
@@ -488,7 +486,7 @@ alexa:
   message_tts: "Attenzione! Allerta Temporali"
   media_player: Last Alexa
   audio: >
-   <audio src="soundbank://soundlibrary/weather/thunder/thunder_01"/>
+    <audio src="soundbank://soundlibrary/weather/thunder/thunder_01"/>
 ```
 ##### Send tts and push message at the same time
 ```yaml
@@ -539,7 +537,6 @@ alexa:
 
 | Options               | Type      | Requirement   | Default   | Description |
 | --------------------- | --------- | -----------   | -------   | ----------- |
-| mode                  | bool      | Required      | Optional  | Activate Google without additional parameters and if message is set. |
 | message_tts           | string      | Optional      | Message | Alternative message to the main one |
 | volume                | float     | Optional      | None  | Volume with a value between 0 to 1 (e.g. 0.9) |
 | media_content_id      | float     | Optional      | None  | xxxxxxx |
@@ -615,75 +612,81 @@ logger:
 <summary>Click to expand</summary>
 
 ```yaml
+automation:
   #----------------------------------------------------------------------------------------------------#
   # Home Assistant Start/Final Write/Close/Stop/Restart
   #----------------------------------------------------------------------------------------------------#
   - alias: Home Assistant Start Stop Hub
-    description: 'Notification Home Assistant Start/Final Write/Close/Stop/Restart'
+    description: "Notification Home Assistant Start/Final Write/Close/Stop/Restart"
     initial_state: true
     mode: queued
     max_exceeded: silent
     trigger:
-    - platform: homeassistant
-      event: start
-    - platform: homeassistant
-      event: shutdown
-    - platform: event
-      event_type: homeassistant_final_write
-    - platform: event
-      event_type: homeassistant_close
-    - platform: event
-      event_type: call_service
-      event_data:
-        domain: homeassistant
-        service: restart
+      - platform: homeassistant
+        event: start
+      - platform: homeassistant
+        event: shutdown
+      - platform: event
+        event_type: homeassistant_final_write
+      - platform: event
+        event_type: homeassistant_close
+      - platform: event
+        event_type: call_service
+        event_data:
+          domain: homeassistant
+          service: restart
     variables:
       notification_service: "{{states('input_select.text_notify')|lower}}"
     action:
-    - variables:
-        title: '{{trigger.description|regex_replace(find="\W|_|event", replace=" ")|trim|capitalize}}'
-        time: "{{(now().time()|string)[:-4]}}"
-        icon: >
-          {% if 'stop' in title %}🛑
-          {% elif 'final' in title %}🛡️
-          {% elif 'close' in title %}⛔
-          {% elif 'start' in title %}👍
-          {% else %}📞
-          {% endif %}
-    - choose:
-      - conditions: "{{title is defined}}"
-        sequence:
+      - variables:
+          title: '{{trigger.description|regex_replace(find="\W|_|event", replace=" ")|trim|capitalize}}'
+          time: "{{(now().time()|string)[:-4]}}"
+          icon: >
+            {% if 'stop' in title %}🛑
+            {% elif 'final' in title %}🛡️
+            {% elif 'close' in title %}⛔
+            {% elif 'start' in title %}👍
+            {% else %}📞
+            {% endif %}
+      - choose:
+          - conditions: "{{title is defined}}"
+            sequence:
+              - service: "notify.{{notification_service}}"
+                data:
+                  title: "{{icon}} {{title}}"
+                  message: |
+                    ➡️ {{time}}
+              - choose:
+                  - conditions: "{{'start' in title}}"
+                    sequence:
+                      - service: homeassistant.update_entity
+                        entity_id: sensor.ha_start
+                      - wait_for_trigger:
+                          - platform: state
+                            entity_id: sensor.centro_notifiche
+                            to: "on"
+                        timeout: 60
+                        continue_on_timeout: true
+                      - service: script.my_notify
+                        data:
+                          title: "HomeAssistant Start!"
+                          notify: "{{notification_service}}"
+                          message: |
+                            Centro Notifiche operativo! 👍
+                            {{states('sensor.ha_start')}}
+                          alexa:
+                            message_tts: >-
+                              Il sistema è operativo!.
+                            voice: Giorgio
+                            type: tts
+                          google:
+                            media_content_id: https://actions.google.com/sounds/v1/human_voices/human_fart.ogg
+                            # media_content_type: sound
+                            ## Examples sound library https://developers.google.com/assistant/tools/sound-library
+        default:
           - service: "notify.{{notification_service}}"
             data:
-              title: "{{icon}} {{title}}"
-              message: |
-                ➡️ {{time}}
-          - choose:
-            - conditions: "{{'start' in title}}"
-              sequence:
-                - service: homeassistant.update_entity
-                  entity_id: sensor.ha_start
-                - wait_for_trigger:
-                    - platform: state
-                      entity_id: sensor.centro_notifiche
-                      to: 'on'
-                  timeout: 60
-                  continue_on_timeout: true
-                - service: script.my_notify
-                  data:
-                    title: "HomeAssistant Start!"
-                    notify: "{{notification_service}}"
-                    message: |
-                      Centro Notifiche operativo! 👍
-                      {{states('sensor.ha_start')}}
-                    alexa:
-                      message_tts: >-
-                        Il sistema è operativo!.
-                      voice: Giorgio
-                      type: tts
-                    google: 
-                      media_content_id: https://actions.google.com/sounds/v1/cartoon/cartoon_boing.ogg
-                      # Examples sound library https://developers.google.com/assistant/tools/sound-library
+              message: " DEFAULT: {{icon}} {{title}}"
 ```
 ```yaml
   #----------------------------------------------------------------------------------------------------#
@@ -823,3 +826,6 @@ MIT
 
 <!--  ~~barrato~~
 [ interrogare alexa vocalmente su micro argomenti (alexa controlla le finestre, alexa controlla i riscaldamenti, etc...)](https://forum.hassiohelp.eu/showthread.php?tid=276&pid=1681#pid1681) -->
+
+<!-- | mode                  | bool      | Required      | False  | **1**, **True**, **On**, **Yes**<br>Activate Alexa without additional parameters and if message is set.| -->
+<!-- | mode                  | bool      | Required      | Optional  | Activate Google without additional parameters and if message is set. | -->
