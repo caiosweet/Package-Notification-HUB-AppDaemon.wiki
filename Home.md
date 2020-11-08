@@ -26,9 +26,13 @@ Welcome to the `Centro Notifiche` wiki! Please feel free to make any changes you
 
 
 # New Features!
-  - Work in progress 3.0.0
-  - Added Automatic SSML for Alexa
-  - Added support for media content id and type.
+  - Alexa 
+      - Added automatic SSML.
+      - Ability to use entity_id, friendly_name or both for the media_player option.
+      - Mobile Push and Dropin notification (not work during dnd mode).
+  - Added support for multimedia content (used media_extractor component for Google).
+  - Added management of Whatsapp messages.
+  - Added HTML management in Telegram messages.
 
 # What This Is
 
@@ -414,7 +418,7 @@ and the presence sensor of people in the house.
 | Options               | Type      | Requirement   | Default   | Description |
 | --------------------- | --------- | -----------   | -------   | ----------- |
 | message_tts / message | string      | Optional      | Main message | For alexa you can also use message instead of message_tts<br>overwrites the main message anyway and does not pass to the build message template. |
-| media_player          | string      | Optional      | input_select<br>notification_media_player_alexa | **Entity**, **friendly_name**  or both,<br>for media player, sensor or group.<br>(es. Last Alexa, Studio, media_player.sala) |
+| media_player          | string      | Optional      | input_select<br>notification_media_player_alexa | **entity_id**, **friendly_name**  or both,<br>for media player, sensor or group.<br>(es. Last Alexa, Studio, media_player.sala) |
 | volume                | float      | Optional    | None | Set the volume to a value between 0 and 1 (e.g. 0.3) |
 | method                | string      | Optional      | input_select<br>default_alexa_method | all, speak |
 | type                  | string      | Optional      | input_select<br>default_alexa_type | tts, announce, push, dropin, dropin_notification |
@@ -538,6 +542,7 @@ alexa:
 | Options               | Type      | Requirement   | Default   | Description |
 | --------------------- | --------- | -----------   | -------   | ----------- |
 | message_tts           | string      | Optional      | Message | Alternative message to the main one |
+| media_player          | string      | Optional      | input_select<br>notification_media_player_google | **entity_id** (only a single entity).|
 | volume                | float     | Optional      | None  | Volume with a value between 0 to 1 (e.g. 0.9) |
 | media_content_id      | float     | Optional      | None  | xxxxxxx |
 | media_content_type    | string      | Optional      | None | xxxxxxx |
