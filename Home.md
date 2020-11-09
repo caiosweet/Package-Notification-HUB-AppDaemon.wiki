@@ -1,5 +1,7 @@
 Welcome to the `Centro Notifiche` wiki! Please feel free to make any changes you want and put it out.
 
+# Index
+
 - [What This Is](#what-this-is)
 - [What It Does](#what-it-does)
 - [How this works](#how-this-works)
@@ -146,7 +148,7 @@ Here are the entries related to the entities present in the package.
   # (Ref. group.location_tracker)
   location_tracker_hub:
     - person.caio
-    - device_tracker.caio
+    - device_tracker.tanja
   ```
 
   #### Input Select `Alexa` Media Player<br>
@@ -215,7 +217,7 @@ Here are the entries related to the entities present in the package.
 
   ```yaml
   # Services 
-  tts_google: google_translate_say # or google_say dipende da come hai chiamato il servizio.
+  tts_google: google_translate_say # or google_say or as you called the service.
   ```
 
   [First Addon by @AndBobsYourUncle][GAssistant1] <br>
@@ -469,15 +471,15 @@ and the presence sensor of people in the house.
 alexa:
   message_tts: Speak only Alexa
 ```
-##### Activate Alexa and send the same message as the text notifications.
+##### (Alexa Boolean option) Activate Alexa and send the same message as the text notifications.
 ```yaml
 message: Primary message for text notifications.
 alexa: True
 ```
-##### If there is a primary message for notifications or a custom message for Alexa, you don't need to use mode.
+##### You can use wait_time to increase the pause between messages.
 ```yaml
 alexa:
-  wait_time: 0
+  wait_time: 1
   push: true
   title: Segnale Orario
   message: >
@@ -542,7 +544,7 @@ alexa:
 | Options               | Type      | Requirement   | Default   | Description |
 | --------------------- | --------- | -----------   | -------   | ----------- |
 | message_tts           | string      | Optional      | Message | Alternative message to the main one |
-| media_player          | string      | Optional      | input_select<br>notification_media_player_google | **entity_id** (only a single entity).|
+| media_player          | string      | Optional      | input_select<br>notification_media_player_google | **entity_id** (comma separated list).|
 | volume                | float     | Optional      | None  | Volume with a value between 0 to 1 (e.g. 0.9) |
 | media_content_id      | float     | Optional      | None  | xxxxxxx |
 | media_content_type    | string      | Optional      | None | xxxxxxx |
@@ -723,11 +725,6 @@ automation:
             message_tts: *tts_login
 ```
 </details>
-
-
-# Todos
-
- - Write MORE MORE AND MORE :O)
 
 # FAQ
 
