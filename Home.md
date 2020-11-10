@@ -587,12 +587,11 @@ google:
   volume: 0.6
 ```
 
-<!-- ```yaml
+```yaml
 notify: 0
 message: Speek only Google.
 google: true
-
-``` -->
+```
 
 </details>
 
@@ -723,14 +722,12 @@ automation:
                             Centro Notifiche operativo! 👍
                             {{states('sensor.ha_start')}}
                           alexa:
-                            message_tts: >-
+                            message_tts: &tts_start >-
                               Il sistema è operativo!.
                             voice: Giorgio
                             type: tts
                           google:
-                            media_content_id: https://actions.google.com/sounds/v1/human_voices/human_fart.ogg
-                            # media_content_type: sound
-                            ## Examples sound library https://developers.google.com/assistant/tools/sound-library
+                            message_tts: *tts_start
         default:
           - service: "notify.{{notification_service}}"
             data:
@@ -738,8 +735,7 @@ automation:
 ```
 ```yaml
   #----------------------------------------------------------------------------------------------------#
-  # Accesso Fallito # Banned IP persistent_notification.ip_ban title: Banning IP address
-  # message: Too many login attempts from xxx.xxx.xxx.xxx
+  # Login attempts failed
   #----------------------------------------------------------------------------------------------------#
   - alias: "Accesso fallito"
     description: 'Notification Message Too many login attempts'
@@ -753,17 +749,16 @@ automation:
       - service: script.my_notify
         data:
           title: "⛔ Home Assistant Accesso Fallito. "
-          message_tts: &tts_login "Attenzione. Accesso Fallito"
           message: "Tentativo di accesso o richiesta con autenticazione non valida."
+          priority: 1
+          notify: alert
+          alexa:
+            message_tts: &tts_login "Attenzione. Home Assistant Accesso Fallito"
+          google:
+            message_tts: *tts_login
           link: >-
             {% set message = state_attr('persistent_notification.http_login','message') %}
             {{'http://www.ip-tracker.org/locator/ip-lookup.php?ip=' ~ message.split('from ')[1] if message }}
-          notify: alert
-          priority: 1
-          alexa:
-            message_tts: *tts_login
-          google:
-            message_tts: *tts_login
 ```
 </details>
 
