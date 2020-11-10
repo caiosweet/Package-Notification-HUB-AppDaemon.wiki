@@ -554,6 +554,35 @@ alexa:
 <details>
 <summary>How to use parameters - Click to expand</summary>
 
+
+```yaml
+message: Message for text and google
+google: true
+```
+
+```yaml
+google: 
+  message_tts: test more Google.
+  media_player: media_player.red,media_player.black2
+  volume: 0.5
+```
+
+```yaml
+notify: telegram
+message: Message only for telegram
+google: 
+  message_tts: Message only for Google.
+  media_player: media_player.red
+  volume: 0.6
+```
+
+```yaml
+notify: 0
+google: 
+  message_tts: Speek only Google.
+  volume: 0.6
+```
+
 </details>
 
 # [Lovelace][lovelace]
