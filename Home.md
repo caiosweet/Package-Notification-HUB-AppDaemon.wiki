@@ -152,23 +152,24 @@ Here are the entries related to the entities present in the package.
   ```
 
   #### Input Select `Alexa` Media Player<br>
-  > Media Player Google to use as Default.
-  > Enter your 'media_player' and/or 'group' and/or Sensor devices with the `friandly_name`
-  > NB: If you do not have Google devices, you can delete the file `hub_alexa.yaml` and the code below
+  > Media Player Alexa to use as Default.
+  > Enter your 'media_player' and/or 'group' and/or Sensor devices with `friandly_name`.
+  > NB: If you do not have Alexa devices, you can delete the file `hub_alexa.yaml` and the code below.
 
   ```yaml
   # (Ref. input_select.notification_media_player_alexa)
   notification_media_player_alexa_hub: 
     - Sala
     - Studio
+    - Echo Dot di Caio
     - Gruppo Alexa
     - Last Alexa
   ```
 
   #### Input Select `Google` Media Player<br>
   > Media Player Google to use as Default.
-  > Enter your 'media_player' and/or 'group' and/or Sensor devices with the `friandly_name`
-  > NB: If you do not have Google devices, you can delete the file `hub_google.yaml` and the code below
+  > Enter your 'media_player' and/or 'group' and/or Sensor devices with the `friandly_name`.
+  > NB: If you do not have Google devices, you can delete the file `hub_google.yaml` and the code below.
 
   ```yaml
   # (Ref. input_select.notification_media_player_google)
@@ -237,7 +238,7 @@ Here are the entries related to the entities present in the package.
   ```
 
 - ### Section 3 (Optional)
-  > In this section there are other entities read by Home Assistant for Extra Feautures
+  > In this section there are other entities read by Home Assistant for [Extra](#hub-extra-optional) Feautures.
 
   #### Group all media player Alexa
 
