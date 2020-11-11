@@ -24,6 +24,9 @@ Welcome to the `Centro Notifiche` wiki! Please feel free to make any changes you
 - [Utility](#utility)
   - [Sensor Home Assistant Start](#sensor-home-assistant-start)
 - [Automations Examples](#automations-examples)
+  - [Start, stop, restart](#start)
+  - [Login attempts failed](#login)
+  - [Google Auto Volume](#volume)
 - [FAQ](#FAQ)
 
 
@@ -56,12 +59,12 @@ essential to get the right information and avoid continuous changes in case of f
 
 # Requirements
 
-Before installing this package, you will need to install the `Notifier` app, 
-and configure integrations of HA, `Time & date` , `Workday` and `Packages`.
+Before installing this package, you must install the following requirements.
 
   - [AppDaemon][AppDaemon] - [Addon][Addon-AD]
   - [Notifier][Notifier] _([Guida HassioHelp][hh_appdaemon])_
   - [Home Assistant Community Store][Hacs] _([Gudia HassioHelp][hh_hacs])_
+  - [Person Integration](https://www.home-assistant.io/integrations/person/), [Device tracker platform](https://www.home-assistant.io/integrations/device_tracker/)
   - [Sensor Time & Date][TimeDate]
     <details>
     <summary>Example - Click to expand</summary>
@@ -117,7 +120,7 @@ Minimum Version: 3.0.0
    <br> Initialize the download by clicking on the "Source code(zip)" link at the bottom of the [page][Latest].
 2. Unzip the file you downloaded wherever you prefer.
 3. Copy the `packages` folder to the Home Assistant configuration folder (usually `/config/`).
-4. Compile the [secret][Secret] file with your data.
+4. Compile the [secret](#secret) file with your data.
 5. Restart Home Assistant.
 6. Configure your [Lovelace](#lovelace) GUI. [Here][lovelace] some examples and [here][Extra] my configuration in yaml mode.
 
@@ -129,69 +132,36 @@ In the package folder, you will find all the files you need for the Notification
 
 ## [Secret][Secret]
 
-How to compile the secret file for proper package configuration.
 The file '**secrets.yaml**' must be created in the folder 'packages'.
 Here are the entries related to the entities present in the package.
 
 <details>
-<summary>Examples - Click to expand</summary>
+<summary>How to compile the secret file - Click to expand</summary>
 
 - ### Section 1
-  > In this section there are entities read by Home Assistant
+  **In this section there are entities read by Home Assistant**
 
-  #### Gruppo `Device Tracker` or `Person`<br>
+  #### Gruppo `Device Tracker` or `Person` [Required]<br>
   > It’s to rule out TTS when you’re out of the house.<br>
-  > Enter your device_tracker or person with ENTITY_ID (See notes at the end)<br>
+  > Enter your device_tracker or person with ENTITY_ID ([See note](#NOTE))<br>
   > (I.e. entity_id = device_tracker.caio # E.g. entity_id = person.caio)<br>
 
   ```yaml
-  # (Ref. group.location_tracker)
+  # (Ref. `group.location_tracker` in `hub_main.yaml` file)
   location_tracker_hub:
     - person.caio
     - device_tracker.tanja
   ```
 
-  #### Input Select `Alexa` Media Player<br>
-  > Media Player Alexa to use as Default.
-  > Enter your 'media_player' and/or 'group' and/or Sensor devices with `friandly_name`.
-  > NB: If you do not have Alexa devices, you can delete the file `hub_alexa.yaml` and the code below.
-
-  ```yaml
-  # (Ref. input_select.notification_media_player_alexa)
-  notification_media_player_alexa_hub: 
-    - Sala
-    - Studio
-    - Echo Dot di Caio
-    - Gruppo Alexa
-    - Last Alexa
-  ```
-
-  #### Input Select `Google` Media Player<br>
-  > Media Player Google to use as Default.
-  > Enter your 'media_player' and/or 'group' and/or Sensor devices with the `friandly_name`.
-  > NB: If you do not have Google devices, you can delete the file `hub_google.yaml` and the code below.
-
-  ```yaml
-  # (Ref. input_select.notification_media_player_google)
-  notification_media_player_google_hub:
-    - Red
-    - Black
-    - Black2
-    - Gruppo Casa
-    - Gruppo Google
-    - Gruppo Google Notte
-  ```
-
-  #### Input Select `Notify`<br>
+  #### Input Select `Notify` [Required]<br>
   > For text notifications to use as Default.<br>
   > Enter your text notification services with SERVICE_NAME (`object_id` see notes at the end)
   > E.g. notify.nome_del_notificatore will be either "Name del notificatore" or "Name Del notificatore"
   > notify.geronimo will be "Geronimo", notify.family will be "Family", notify.telegram will be "Telegram"
   > motify.telegram_caio will be "Telegram Caio" or "TELEGRAM CAIO" or "TELEGRAM Caio" (case insensitive).
 
-
   ```yaml
-  # (Ref. input_select.text_notify)
+  # (Ref. `input_select.text_notify` in `hub_main.yaml` file)
   text_notify_hub:
     - Telegram
     - News
@@ -203,9 +173,40 @@ Here are the entries related to the entities present in the package.
     - Mobile App Oneplus A5010
   ```
 
-- ### Section 2
-  > In this section there are other services read by the Notifier app
-  > NB: These options can be commented, deleted or set with `Null` if not used
+  #### Input Select `Alexa` Media Player <br>
+  > Media Player Alexa to use as Default.
+  > Enter your 'media_player' and/or 'group' and/or Sensor devices with `friendly_name`.
+  > NB: If you do not have Alexa devices, you can delete the file `hub_alexa.yaml` and the code below.
+
+  ```yaml
+  # (Ref. `input_select.notification_media_player_alexa` in `hub_alexa.yaml`)
+  notification_media_player_alexa_hub: 
+    - Sala
+    - Studio
+    - Echo Dot di Caio
+    - Gruppo Alexa
+    - Last Alexa
+  ```
+
+  #### Input Select `Google` Media Player <br>
+  > Media Player Google to use as Default.
+  > Enter your 'media_player' and/or 'group' and/or Sensor devices with the `friendly_name`.
+  > NB: If you do not have Google devices, you can delete the file `hub_google.yaml` and the code below.
+
+  ```yaml
+  # (Ref. `input_select.notification_media_player_google` in `hub_google.yaml`)
+  notification_media_player_google_hub:
+    - Red
+    - Black
+    - Black2
+    - Gruppo Casa
+    - Gruppo Google
+    - Gruppo Google Notte
+  ```
+
+- ### Section 2 
+  **In this section there are other services read by the Notifier app**
+  **NB: These options can be commented, deleted or set with `Null` if not used**
 
   > Data should be entered in the following way: <br>
   > SERVICE: SERVICE_NAME (`object_id` see notes at the end) or SERVICE PARAMETER
@@ -213,7 +214,7 @@ Here are the entries related to the entities present in the package.
   > the service "`tts.google_say`" will be set thus **`tts_google: google_say `**<br>
   > the service "`tts.google_translate_say`" (_default_) **`tts_google: tts.google_translate_say`**
   > Each service uses different names and parameters and according to your configuration in configuration.yaml
-  > Check your services, for each I have also included the link for configuration and/ or information
+  > Check your services, for each I have also included the link for configuration and/or information
   > [TTS Integration][TTS] - [Google Translate][GTranslate]
 
   ```yaml
@@ -232,13 +233,13 @@ Here are the entries related to the entities present in the package.
   notify_google: google_assistant
   ```
 
-  [Dss Voip Notifier by @sdesalve][DssVoip]
+  [Dss Voip Notifier by @sdesalve][DssVoip] ([Gudia HassioHelp](https://hassiohelp.eu/2019/08/28/ricevere-chiamate-da-homeassistant-dss-voip-notifier/))
   ```yaml
   sip_server_name: fritz.box:5060
   ```
 
-- ### Section 3 (Optional)
-  > In this section there are other entities read by Home Assistant for [Extra](#hub-extra-optional) Feautures.
+- ### Section 3 [Optional]
+  **In this section there are other entities read by Home Assistant for [Extra](#hub-extra-optional) Feautures.**
 
   #### Group all media player Alexa
 
@@ -373,7 +374,7 @@ saving useless entities in the system.
 ## [Hub Build Message][HubBuild]
 
 <details>
-<summary>Examples - Click to expand</summary>
+<summary>Some Examples - Click to expand</summary>
 
 #### Credits for inspiration and mechanics
 
@@ -464,6 +465,7 @@ and the presence sensor of people in the house.
 </details>
 
 #### Examples Alexa
+
 <details>
 <summary>How to use parameters - Click to expand</summary>
 
@@ -655,6 +657,7 @@ logger:
 
 # [Automations Examples][Automation]
 
+##### Start
 <details>
 <summary>Click to expand</summary>
 
@@ -733,6 +736,12 @@ automation:
             data:
               message: " DEFAULT: {{icon}} {{title}}"
 ```
+</details>
+
+##### Login
+<details>
+<summary>Click to expand</summary>
+
 ```yaml
   #----------------------------------------------------------------------------------------------------#
   # Login attempts failed
@@ -759,6 +768,38 @@ automation:
           link: >-
             {% set message = state_attr('persistent_notification.http_login','message') %}
             {{'http://www.ip-tracker.org/locator/ip-lookup.php?ip=' ~ message.split('from ')[1] if message }}
+```
+</details>
+
+##### Volume
+<details>
+<summary>Click to expand</summary>
+
+```yaml
+  #----------------------------------------------------------------------------------------------------#
+  # Google Auto Volume
+  #----------------------------------------------------------------------------------------------------#
+  - alias: Auto Volume Hub
+    mode: queued
+    initial_state: true
+    trigger:
+      - platform: state
+        entity_id: sensor.period_of_day_volume
+      - platform: homeassistant
+        event: start
+    action:
+      - variables:
+          volume: "{{states('sensor.period_of_day_volume')|float}}"
+      - service: media_player.volume_set
+        data:
+          entity_id: all
+          volume_level: "{{(volume|round(2))/100}}"
+      - service: input_number.set_value
+        data:
+          entity_id:
+            - input_number.intercom_message_volume
+            - input_number.default_restore_volume
+          value: "{{volume}}"
 ```
 </details>
 
@@ -794,6 +835,14 @@ automation:
 
       You need to authorize CallMeBot to contact you **[here](https://api2.callmebot.com/txt/auth.php)**. This is required to avoid spam.
 
+  ### User Interface
+  - > Assistant name status unknown. I can’t write to the input_text.
+    
+      Click on the left icon, popup window will open, write the name here.
+      Alternative, go to the /developer-tools/state (in the left menu) search input_text.personal_assistant_name, 
+      write the name in state and then click Set State.
+
+
 
 License
 ----
@@ -811,7 +860,7 @@ MIT
 
 <!-- Centro Notifiche Reference -->
 [Package]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/>
-[Secret]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/secrets.yaml>
+[Secret]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/secrets.example>
 [HubMain]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_main.yaml>
 [HubAlexa]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_alexa.yaml>
 [HubGoogle]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_google.yaml>
@@ -835,6 +884,7 @@ MIT
 [TimeDate]: <https://www.home-assistant.io/integrations/time_date/>
 [Workday]: <https://www.home-assistant.io/integrations/workday/>
 [TTS]: <https://www.home-assistant.io/integrations/tts/>
+[TTSService]: <https://www.home-assistant.io/integrations/tts/#configuration-variables>
 [GTranslate]: <https://www.home-assistant.io/integrations/google_translate/>
 [StateObj]: <https://www.home-assistant.io/docs/configuration/state_object/>
 [Packages]:<https://www.home-assistant.io/docs/configuration/packages/#create-a-packages-folder>
