@@ -31,7 +31,7 @@ Welcome to the `Centro Notifiche` wiki! Please feel free to make any changes you
 
 
 # New Features!
-  - Alexa 
+  - Alexa
       - Added automatic SSML.
       - Ability to use entity_id, friendly_name or both for the media_player option.
       - Mobile Push and Dropin notification (not work during dnd mode).
@@ -110,6 +110,8 @@ Before installing this package, you must install the following requirements.
       homeassistant:
         packages: !include_dir_named packages
     ```
+  - Alexa Media Player [Custom Component][CustomAlexa]. Only for Alexa device ([wiki!][WikiAlexa])
+
     </details>
 
 # Installation
@@ -124,7 +126,7 @@ Minimum Version: 3.0.0
 5. Restart Home Assistant.
 6. Configure your [Lovelace](#lovelace) GUI. [Here][lovelace] some examples and [here][Extra] my configuration in yaml mode.
 
-+ [Guida Installazione](https://hassiohelp.eu/2019/12/25/notifer/#Installazione)
++ [Guida Installazione][Guida3] ([Altre info][Guida1])
 
 # [File][Package]
 
@@ -860,7 +862,7 @@ MIT
 
 <!-- Centro Notifiche Reference -->
 [Package]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/>
-[Secret]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/secrets.example>
+[Secret]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/secrets.yaml>
 [HubMain]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_main.yaml>
 [HubAlexa]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_alexa.yaml>
 [HubGoogle]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_google.yaml>
@@ -870,6 +872,10 @@ MIT
 [lovelace]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/lovelace/>
 [Extra]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/extra/>
 [Latest]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/releases/latest>
+
+[Guida1]: <https://hassiohelp.eu/2019/04/18/assistente-personale-e-centro-notifiche/>
+[Guida2]: <https://hassiohelp.eu/2019/12/25/notifer/>
+[Guida3]: <https://hassiohelp.eu/2020/11/09/centro-notifiche-3-0-appdaemon/>
 
 <!-- HassioHElp Reference -->
 [hh_appdaemon]: <https://hassiohelp.eu/2019/12/23/appdaemon-automazioni-al-massimo/>
@@ -892,6 +898,8 @@ MIT
 
 
 <!-- Alexa Media Reference -->
+[CustomAlexa]: <https://github.com/custom-components/alexa_media_player>
+[WikiAlexa]: <https://github.com/custom-components/alexa_media_player/wiki>
 [LastAlexa]: <https://github.com/custom-components/alexa_media_player/wiki#creating-sensorlast_alexa>
 
 <!-- Addons -->
