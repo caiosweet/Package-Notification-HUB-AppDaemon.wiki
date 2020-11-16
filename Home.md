@@ -27,6 +27,7 @@ Welcome to the `Centro Notifiche` wiki! Please feel free to make any changes you
   - [Start, stop, restart](#start)
   - [Login attempts failed](#login)
   - [Google Auto Volume](#volume)
+- [Configuration.yaml Examples](#configuration-yaml-examples)
 - [FAQ](#FAQ)
 
 
@@ -217,22 +218,26 @@ Here are the entries related to the entities present in the package.
   > the service "`tts.google_translate_say`" (_default_) **`tts_google: tts.google_translate_say`**
   > Each service uses different names and parameters and according to your configuration in configuration.yaml
   > Check your services, for each I have also included the link for configuration and/or information
-  > [TTS Integration][TTS] - [Google Translate][GTranslate]
-
+  
+  [TTS Integration][TTS] - [Google Translate][GTranslate]
   ```yaml
   # Services 
   tts_google: google_translate_say # or google_say or as you called the service.
   ```
 
-  [First Addon by @AndBobsYourUncle][GAssistant1] <br>
-  [Second Addon for amd64 machine by @marcelveldt][GAssistant2] <br>
-  [Third Addon by @Apipa169][GAssistant3] <br>
-
-  > WARNING, this is not a text notification!!! 
-  > Even if you use notify, it is not part of the text notification services
-
+  Google Assistant Addon - ([@AndBobsYourUncle][GAssistant1]) ~ ([@marcelveldt][GAssistant2]) ~ ([@Apipa169][GAssistant3])
   ```yaml
   notify_google: google_assistant
+  ```
+
+  [Google Cloud][GoogleCloud]
+  ```yaml
+  tts_google_cloud: google_cloud
+  ```
+
+  [ReversoTTS component for HomeAssistant][Reverso]
+  ```yaml
+  reverso_tts: reversotts_say
   ```
 
   [Dss Voip Notifier by @sdesalve][DssVoip] ([Gudia HassioHelp](https://hassiohelp.eu/2019/08/28/ricevere-chiamate-da-homeassistant-dss-voip-notifier/))
@@ -805,6 +810,95 @@ automation:
 ```
 </details>
 
+# Configuration yaml Examples
+<details>
+<summary>Click to expand</summary>
+
+### TTS
+
+```yaml
+tts:
+  - platform: google_translate
+    language: 'it'
+    cache: true
+    cache_dir: /config/www/tts
+    time_memory: 300
+    base_url: !secret internal_url #external_url
+
+  - platform: reversotts
+    language: "Fabiana-Italian"
+    bitrate: "128k"
+    pitch: "100"
+
+  - platform: reversotts
+      language: 'Chiara-Italian'
+      pitch: "100"
+      bitrate: "22k"
+
+  - platform: google_cloud
+    key_file: text-to-speech.json
+    voice: it-IT-Standard-B
+    encoding: linear16
+    speed: 0.9
+    pitch: -2.5
+    gain: 3.0
+    profiles:
+      - small-bluetooth-speaker-class-device
+```
+
+### NOTIFY
+
+```yaml
+notify:
+  ### PUSHBULLET
+  - name: pushbullet
+    platform: pushbullet
+    api_key: !secret pushbullet_api
+
+  ### PUSHOVER
+  - name: pushover
+    platform: pushover
+    api_key: !secret pushover_api
+    user_key: !secret pushover_user
+
+  ### TELEGRAM
+  - name: telegram
+    platform: telegram
+    chat_id: !secret telegram_chatid
+
+  - name: micasa
+    platform: telegram
+    chat_id: !secret telegram_micasa
+
+  - name: telegram_news
+    platform: telegram
+    chat_id: !secret telegram_news
+
+  - name: Test Nome NOTIFICA
+    platform: telegram
+    chat_id: !secret telegram_micasa
+
+  ### GRUPPO NOTIFICHE
+  - name: alert
+    platform: group
+    services:
+      - service: telegram
+      - service: pushover
+      - service: android
+      - service: pushbullet
+
+  ### GOOGLE ASSISTANT WEB SERVER
+  - name: Google Assistant
+    platform: rest
+    resource: http://192.168.1.3:5000/broadcast_message
+
+  - name: Google Assistant Command
+    platform: rest
+    resource: http://192.168.1.3:5000/command
+```
+
+</details>
+
 # FAQ
 
   ### Generic
@@ -824,6 +918,7 @@ automation:
   - > I get the messages, but Alexa or Google don't work
 
       Please check first if Alexa and Google services works, sending a message from dev-tools.<br>
+      Please! Check the secret file carefully and make sure the services are correct.<br>
       For Alexa, if the service work, try sending this message from dev-tools using scrript.my_notify
       ```yaml
       notify: false
@@ -895,7 +990,7 @@ MIT
 [StateObj]: <https://www.home-assistant.io/docs/configuration/state_object/>
 [Packages]:<https://www.home-assistant.io/docs/configuration/packages/#create-a-packages-folder>
 [Hacs]: <https://hacs.xyz/>
-
+[GoogleCloud]: <https://www.home-assistant.io/integrations/google_cloud/>
 
 <!-- Alexa Media Reference -->
 [CustomAlexa]: <https://github.com/custom-components/alexa_media_player>
@@ -908,8 +1003,9 @@ MIT
 [GAssistant3]: <https://github.com/Apipa169/Assistant-Relay-for-Hassio>
 [DssVoip]: <https://github.com/sdesalve/hassio-addons/tree/master/dss_voip>
 
-<!-- Others -->
+<!-- Others & Custom Components-->
 [Callmebot]: <https://www.callmebot.com/telegram-call-api/>
+[Reverso]: <https://github.com/rt400/ReversoTTS-HA>
 
 <!-- Template -->
 [Lentron]: <https://community.home-assistant.io/t/janet-the-good-place/38904>
