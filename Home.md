@@ -976,15 +976,15 @@ MIT
 [Addon-AD]: <https://github.com/hassio-addons/repository>
 
 <!-- Centro Notifiche Reference -->
-[Package]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/>
-[Secret]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/secrets.example>
-[HubMain]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_main.yaml>
-[HubAlexa]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_alexa.yaml>
-[HubGoogle]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_google.yaml>
-[HubBuild]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_build_message.yml>
-[HubExtra]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_extra.yaml>
-[Automation]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/examples/hub_automations.yaml>
-[lovelace]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/lovelace/>
+[Package]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/>
+[Secret]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/secrets.example>
+[HubMain]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/centro_notifiche/hub_main.yaml>
+[HubAlexa]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/centro_notifiche/hub_alexa.yaml>
+[HubGoogle]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/centro_notifiche/hub_google.yaml>
+[HubBuild]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/centro_notifiche/hub_build_message.yml>
+[HubExtra]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/centro_notifiche/hub_extra.yaml>
+[Automation]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/examples/hub_automations.yaml>
+[lovelace]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/lovelace/>
 [Extra]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/extra/>
 [assets]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/assets/>
 [Latest]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/releases/latest>
