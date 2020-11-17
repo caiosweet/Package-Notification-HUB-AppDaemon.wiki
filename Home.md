@@ -903,6 +903,18 @@ notify:
   - name: Google Assistant Command
     platform: rest
     resource: http://192.168.1.3:5000/command
+
+  ### ASSISTANT RELAY
+  - name: Google Assistant
+    platform: rest
+    resource: http://192.168.1.101:3000/assistant
+    headers:
+      Content-Type: application/json
+    method: POST_JSON
+    message_param_name: command
+    data:
+      user: USER
+      broadcast: true
 ```
 
 </details>
@@ -965,7 +977,7 @@ MIT
 
 <!-- Centro Notifiche Reference -->
 [Package]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/>
-[Secret]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/secrets.yaml>
+[Secret]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/secrets.example>
 [HubMain]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_main.yaml>
 [HubAlexa]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_alexa.yaml>
 [HubGoogle]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/packages/centro_notifiche/hub_google.yaml>
