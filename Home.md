@@ -496,6 +496,14 @@ alexa:
     Cucù! Sono le {{now().strftime("%H:%M")}},  accipicchia! 
   audio: soundbank://soundlibrary/foley/amzn_sfx_clock_ticking_01
 ```
+##### Send a sound from home assistant ([Note the following requirements and limitations][SSMLaudio])
+
+The file used for this test can be found in the [sounds folder][assets]
+```yaml
+alexa:
+  message: test
+  audio: https://YOURDOMAIN.duckdns.org/local/comic.mp3
+```
 ##### In this example, you need the [sensor.last_alexa](#Utility) and see [Amazon Sounds][AmazonSounds]
 ```yaml
 alexa: 
@@ -966,6 +974,7 @@ MIT
 [Automation]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/examples/hub_automations.yaml>
 [lovelace]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/master/lovelace/>
 [Extra]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/extra/>
+[assets]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/assets/>
 [Latest]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/releases/latest>
 
 [Guida1]: <https://hassiohelp.eu/2019/04/18/assistente-personale-e-centro-notifiche/>
@@ -980,6 +989,7 @@ MIT
 <!-- Amazon Alexa Reference -->
 [AmazonSounds]: <https://developer.amazon.com/it-IT/docs/alexa/custom-skills/ask-soundlibrary.html>
 [SSML]: <https://developer.amazon.com/it-IT/docs/alexa/custom-skills/speech-synthesis-markup-language-ssml-reference.html#about-ssml>
+[SSMLaudio]: <https://developer.amazon.com/it-IT/docs/alexa/custom-skills/speech-synthesis-markup-language-ssml-reference.html#audio>
 
 <!-- Home Assistant Reference -->
 [TimeDate]: <https://www.home-assistant.io/integrations/time_date/>
