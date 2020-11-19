@@ -27,6 +27,7 @@ Welcome to the `Centro Notifiche` wiki! Please feel free to make any changes you
   - [Start, stop, restart](#start)
   - [Login attempts failed](#login)
   - [Google Auto Volume](#volume)
+- [Scripts Examples](#scripts-examples)
 - [Configuration.yaml Examples](#configuration-yaml-examples)
 - [FAQ](#FAQ)
 
@@ -817,6 +818,28 @@ automation:
           value: "{{volume}}"
 ```
 </details>
+
+# Scripts Examples
+
+##### Alarm Control Panel
+```yaml
+script:
+  centro_notifiche_alexa_test:
+    alias: 'Centro Notifiche Alexa Test'
+    sequence:
+      - variables:
+          my_variable: >
+            {% if is_state('alarm_control_panel.home_alarm', 'triggered') 
+            and is_state('input_boolean.allarme_silenzioso', 'off')-%}
+            1 {% else -%} 0 {%- endif %}
+      - service: script.my_notify
+        data:
+          message: "Alert"
+          "{{'alexa' if my_variable else ''}}": 
+            message: "Houston, we have a problem! "
+            language: en-US
+            voice: Matthew
+```
 
 # Configuration yaml Examples
 <details>
