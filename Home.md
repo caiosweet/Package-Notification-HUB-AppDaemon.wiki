@@ -128,7 +128,9 @@ Minimum Version: 3.0.0
 5. Restart Home Assistant.
 6. Configure your [Lovelace](#lovelace) GUI. [Here][lovelace] some examples and [here][Extra] my configuration in yaml mode.
 
-+ [Guida Installazione][Guida3] ([Altre info][Guida1])
++ [Guida Installazione][Guida3] 
++ [Altre info][Guida1]
++ [Forum][Forum]
 
 # [File][Package]
 
@@ -1045,6 +1047,7 @@ MIT
 [hh_appdaemon]: <https://hassiohelp.eu/2019/12/23/appdaemon-automazioni-al-massimo/>
 [hh_hacs]: <https://hassiohelp.eu/2019/10/06/hacs-guida-allinstallazione/>
 [hh_packages]: <https://hassiohelp.eu/2018/11/30/package-configurazione/>
+[Forum]: <https://forum.hassiohelp.eu/d/481-centro-notifiche-appdaemon-notifier>
 
 <!-- Amazon Alexa Reference -->
 [AmazonSounds]: <https://developer.amazon.com/it-IT/docs/alexa/custom-skills/ask-soundlibrary.html>
