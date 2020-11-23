@@ -429,6 +429,7 @@ and the presence sensor of people in the house.
 
 | Options               | Type      | Requirement   | Default   | Description |
 | --------------------- | --------- | -----------   | -------   | ----------- |
+| mode                  | bool      | Optional      | False  | **1**, **True**, **On**, **Yes**<br>Useful to use as a [switch](#how-to-use-mode) with templates. |
 | message_tts / message | string      | Optional      | Main message | For alexa you can also use message instead of message_tts<br>overwrites the main message anyway and does not pass to the build message template. |
 | media_player          | string      | Optional      | input_select<br>notification_media_player_alexa | **entity_id**, **friendly_name**  or both,<br>for media player, sensor or group.<br>(es. Last Alexa, Studio, media_player.sala) |
 | volume                | float      | Optional    | None | Set the volume to a value between 0 and 1 (e.g. 0.3) |
@@ -563,6 +564,7 @@ alexa:
 
 | Options               | Type      | Requirement   | Default   | Description |
 | --------------------- | --------- | -----------   | -------   | ----------- |
+| mode                  | bool      | Optional      | Optional  | **1**, **True**, **On**, **Yes**<br>Useful to use as a [switch](#how-to-use-mode) with templates. |
 | message_tts           | string      | Optional      | Message | Alternative message to the main one |
 | media_player          | string      | Optional      | input_select<br>notification_media_player_google | **entity_id** (comma separated list).|
 | volume                | float     | Optional      | None  | Volume with a value between 0 to 1 (e.g. 0.9) |
@@ -841,6 +843,29 @@ script:
             voice: Matthew
 ```
 
+##### How to use `mode`
+```yaml
+script:
+  centro_notifiche_test:
+    alias: 'Centro Notifiche: Test'
+    sequence:
+      - variables:
+          vocale: >-
+            {{is_state('switch.shelly_shsw_25_c48c2b_2', 'on')}}
+      - service: script.my_notify
+        data:
+          call_no_annuncio: 1
+          title: test 2
+          message: >-
+            messaggio con audio condizionato
+          alexa:
+            mode: "{{vocale}}"
+            message_tts: >-
+              test 2 messaggio con audio condizionato
+            type: announce
+            media_player: last alexa
+```
+
 # Configuration yaml Examples
 <details>
 <summary>Click to expand</summary>
@@ -1063,6 +1088,3 @@ MIT
 
 <!--  ~~barrato~~
 [ interrogare alexa vocalmente su micro argomenti (alexa controlla le finestre, alexa controlla i riscaldamenti, etc...)](https://forum.hassiohelp.eu/showthread.php?tid=276&pid=1681#pid1681) -->
-
-<!-- | mode                  | bool      | Required      | False  | **1**, **True**, **On**, **Yes**<br>Activate Alexa without additional parameters and if message is set.| -->
-<!-- | mode                  | bool      | Required      | Optional  | Activate Google without additional parameters and if message is set. | -->
