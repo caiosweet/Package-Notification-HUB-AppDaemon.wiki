@@ -235,7 +235,7 @@ Here are the entries related to the entities present in the package.
 
   [Google Cloud][GoogleCloud]
   ```yaml
-  tts_google_cloud: google_cloud
+  tts_google_cloud: google_cloud_say
   ```
 
   [ReversoTTS component for HomeAssistant][Reverso]
