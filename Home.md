@@ -13,7 +13,6 @@ Welcome to the `Centro Notifiche` wiki! Please feel free to make any changes you
   - [HUB Alexa](#hub-alexa)
   - [HUB Google](#hub-google)
   - [HUB Build Message](#hub-build-message)
-  - [Hub Extra (optional)](#hub-extra-optional)
 - [Variables Event Hub (script.my_notify)](#variables)
   - [Alexa](#alexa)
     - [Supported Language & Voice](#alexa-supported-language-and-voice)
@@ -118,7 +117,7 @@ Before installing this package, you must install the following requirements.
 
 # Installation
 
-Minimum Version: 3.0.0
+Minimum Version: 3.2.0
 
 1. Download [the last release from the release page][Latest].
    <br> Initialize the download by clicking on the "Source code(zip)" link at the bottom of the [page][Latest].
@@ -146,18 +145,6 @@ Here are the entries related to the entities present in the package.
 
 - ### Section 1
   **In this section there are entities read by Home Assistant**
-
-  #### Gruppo `Device Tracker` or `Person` [Required]<br>
-  > It’s to rule out TTS when you’re out of the house.<br>
-  > Enter your device_tracker or person with ENTITY_ID ([See note](#NOTE))<br>
-  > (I.e. entity_id = device_tracker.caio # E.g. entity_id = person.caio)<br>
-
-  ```yaml
-  # (Ref. `group.location_tracker` in `hub_main.yaml` file)
-  location_tracker_hub:
-    - person.caio
-    - device_tracker.tanja
-  ```
 
   #### Input Select `Notify` [Required]<br>
   > For text notifications to use as Default.<br>
@@ -246,28 +233,6 @@ Here are the entries related to the entities present in the package.
   [Dss Voip Notifier by @sdesalve][DssVoip] ([Gudia HassioHelp](https://hassiohelp.eu/2019/08/28/ricevere-chiamate-da-homeassistant-dss-voip-notifier/))
   ```yaml
   sip_server_name: fritz.box:5060
-  ```
-
-- ### Section 3 [Optional]
-  **In this section there are other entities read by Home Assistant for [Extra](#hub-extra-optional) Feautures.**
-
-  #### Group all media player Alexa
-
-  ```yaml
-  # (Ref. group.media_player_alexa)
-  media_player_alexa:
-    - media_player.sala
-    - media_player.studio
-  ```
-  #### Group all media player Google
-
-  ```yaml
-  # (Ref group.media_player_google)
-  media_player_google:
-    - media_player.red
-    - media_player.black
-    - media_player.black2
-    - media_player.vlc
   ```
 
 - ### NOTE
@@ -395,13 +360,6 @@ saving useless entities in the system.
 [my-home-automation (@happyleavesaoc)][happyleavesaoc]<br>
 
 </details>
-
-
-## [Hub Extra][HubExtra] (Optional)
-
-This file contains a collection of other binary sensors, automations and groups that I use with the package.
-For example, automation to regulate the volumes of media players Alexa and Google, media players groups
-and the presence sensor of people in the house.
 
 # Variables
 
@@ -1032,7 +990,6 @@ MIT
 [HubAlexa]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/centro_notifiche/hub_alexa.yaml>
 [HubGoogle]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/centro_notifiche/hub_google.yaml>
 [HubBuild]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/centro_notifiche/hub_build_message.yml>
-[HubExtra]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/centro_notifiche/hub_extra.yaml>
 [Automation]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/examples/hub_automations.yaml>
 [lovelace]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/lovelace/>
 [Extra]: <https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/extra/>
