@@ -972,7 +972,7 @@ notify:
   ### Notify Telegram
   - > With the telegram service, I do not receive the images.
       
-      You did not put the telegram name in the notification service. Please look [here](https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/wiki#notify).
+      You did not put the telegram name in the notification service. Please look [here](#notify).
 
 
 License
