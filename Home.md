@@ -828,7 +828,7 @@ script:
 
 # Configuration yaml Examples
 <details>
-<summary>Click to expand</summary>
+<summary>Configuration.yaml - Click to expand</summary>
 
 ### TTS
 
@@ -864,6 +864,9 @@ tts:
 
 ### NOTIFY
 
+> In order to better manage the various notification services, it is recommended to use the service name and optionally a specific name.
+Why this? Because, for example, the service for sending an image can change from one notification service to another.
+
 ```yaml
 notify:
   ### PUSHBULLET
@@ -882,7 +885,7 @@ notify:
     platform: telegram
     chat_id: !secret telegram_chatid
 
-  - name: micasa
+  - name: telegram_micasa
     platform: telegram
     chat_id: !secret telegram_micasa
 
@@ -890,9 +893,9 @@ notify:
     platform: telegram
     chat_id: !secret telegram_news
 
-  - name: Test Nome NOTIFICA
+  - name: Telegram Test Nome NOTIFICA
     platform: telegram
-    chat_id: !secret telegram_micasa
+    chat_id: !secret telegram_test
 
   ### GRUPPO NOTIFICHE
   - name: alert
@@ -900,7 +903,6 @@ notify:
     services:
       - service: telegram
       - service: pushover
-      - service: android
       - service: pushbullet
 
   ### GOOGLE ASSISTANT WEB SERVER
@@ -967,6 +969,10 @@ notify:
       Alternative, go to the /developer-tools/state (in the left menu) search input_text.personal_assistant_name, 
       write the name in state and then click Set State.
 
+  ### Notify Telegram
+  - > With the telegram service, I do not receive the images.
+      
+      You did not put the telegram name in the notification service. Please look [here](https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/wiki#notify).
 
 
 License
