@@ -19,6 +19,10 @@ Welcome to the `Centro Notifiche` wiki! Please feel free to make any changes you
     - [Examples](#examples-alexa)
   - [Google](#google)
     - [Examples](#examples-google)
+  - [Mobile](#mobile)
+    - [Examples](#examples-mobile)
+  - [Notify](#notify)
+    - [Examples](#examples-notify)
 - [Lovelace](#lovelace)
 - [Utility](#utility)
   - [Sensor Home Assistant Start](#sensor-home-assistant-start)
@@ -147,9 +151,9 @@ Here are the entries related to the entities present in the package.
 
 - ### Section 1
 
-  **In this section there are entities read by Home Assistant**
+#### In this section there are entities read by Home Assistant
 
-  #### Input Select `Notify` [Required]<br>
+#### Input Select `Notify` [Required]
 
   > For text notifications to use as Default.<br>
   > Enter your text notification services with SERVICE_NAME (`object_id` see notes at the end)
@@ -170,7 +174,7 @@ Here are the entries related to the entities present in the package.
     - Mobile App Oneplus A5010
   ```
 
-  #### Input Select `Alexa` Media Player <br>
+#### Input Select `Alexa` Media Player
 
   > Media Player Alexa to use as Default.
   > Enter your 'media_player' and/or 'group' and/or Sensor devices with `friendly_name`.
@@ -186,7 +190,7 @@ Here are the entries related to the entities present in the package.
     - Last Alexa
   ```
 
-  #### Input Select `Google` Media Player <br>
+#### Input Select `Google` Media Player
 
   > Media Player Google to use as Default.
   > Enter your 'media_player' and/or 'group' and/or Sensor devices with the `friendly_name`.
@@ -250,7 +254,6 @@ Here are the entries related to the entities present in the package.
 - ### NOTE
 
   > entity_id - domain - [object_id][stateobj] - friendly_name
-
   > For example, a device tracker of the type `device_tracker.oneplus_a5010` is thus subdivided <br>
   >
   > ```yaml
@@ -260,7 +263,7 @@ Here are the entries related to the entities present in the package.
   > |       |       |
   > domain +  dot  + object_id = entity_id (device_tracker.oneplus_a5010)
   > ```
-
+  >
   > Format: `domain>. object_id>`. Example: light.kitchen is an entity_id. Normally the dot identifies an entity_id.
   > It is often confused with the "name" of the entity `object_id>` and the descriptive name `friendly_name`
   > A descriptive name is something that a human being can easily read and remember ;O)
@@ -390,7 +393,7 @@ saving useless entities in the system.
 | ------------- | -------------- | ----------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | message       | string         | Required    |                                   | Message to be sent.                                                                                                                                                                                          |
 | title         | string         | Optional    | None                              | Title for text notifications                                                                                                                                                                                 |
-| notify        | string<br>bool | Optional    | input_select<br>text_notify       | **0**, **False**, **Off**, **No**<br>does not send the text notification.<br>**Notify name or entity_id** send notification to a device other than the default one. Multiple notification service is allowed |
+| [Notify](#notify)        | string<br>bool | Optional    | input_select<br>text_notify       | **0**, **False**, **Off**, **No**<br>does not send the text notification.<br>**Notify name or entity_id** send notification to a device other than the default one. Multiple notification service is allowed |
 | caption       | string         | Optional    | Message                           | Text other than `message`                                                                                                                                                                                    |
 | file          | string         | Optional    | None                              | Valid link for sending files.                                                                                                                                                                                |
 | url           | string         | Optional    | None                              | Valid link for sending images.                                                                                                                                                                               |
@@ -399,9 +402,9 @@ saving useless entities in the system.
 | priority      | bool           | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>by-pass DND (do not disturb) and all switches or booleans.                                                                                                               |
 | no_show       | bool           | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>disables persistent notification.                                                                                                                                        |
 | location      | string         | Optional    | All                               | **home**: send notification only if at home. <br> **not_home**: send notification only if you are away from home.                                                                                            |
-| mobile        | dict           | Optional    | False                             | **Alll data under**<br>[Mobile App](https://companion.home-assistant.io/)                                                                                                                                    |
-| alexa         | bool/dict      | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>enable alexa and send the main message.<br>[Other parameters see below in dictionary mode](#alexa)                                                                       |
-| google        | bool/dict      | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>enable google and send the main message.<br>[Other parameters see below in dictionary mode](#google)                                                                     |
+| [Alexa](#alexa)         | bool/dict      | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>enable alexa and send the main message.<br>[Other parameters see below in dictionary mode](#alexa)                                                                       |
+| [Google](#google)        | bool/dict      | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>enable google and send the main message.<br>[Other parameters see below in dictionary mode](#google)                                                                     |
+| [Mobile](#mobile)        | dict           | Optional    | False                             | **Alll data under**<br>[Mobile App](https://companion.home-assistant.io/)                                                                                                                                    |
 
 # Alexa
 
@@ -428,7 +431,7 @@ saving useless entities in the system.
 | media_content_id      | string | Optional    | None                                            | Es. amzn_sfx_doorbell_chime_01, Alexa.GoodMorning.Play                                                                                           |
 | media_content_type    | string | Optional    | None                                            | sound, sequence, image, TUNEIN, AMAZON_MUSIC, SPOTIFY, APPLE_MUSIC ...                                                                           |
 
-### Alexa supported language and Voice
+## Alexa supported language and Voice
 
 <details>
 <summary>Table - Click to expand</summary>
@@ -453,26 +456,26 @@ saving useless entities in the system.
 
 </details>
 
-#### Examples Alexa
+## Examples Alexa
 
 <details>
 <summary>How to use parameters - Click to expand</summary>
 
-##### Activate alexa and send a custom message only for Alexa
+### Activate alexa and send a custom message only for Alexa
 
 ```yaml
 alexa:
   message_tts: Speak only Alexa
 ```
 
-##### (Alexa Boolean option) Activate Alexa and send the same message as the text notifications.
+### (Alexa Boolean option) Activate Alexa and send the same message as the text notifications.
 
 ```yaml
 message: Primary message for text notifications.
 alexa: True
 ```
 
-##### You can use wait_time to increase the pause between messages.
+### You can use wait_time to increase the pause between messages.
 
 ```yaml
 alexa:
@@ -484,7 +487,7 @@ alexa:
   audio: soundbank://soundlibrary/foley/amzn_sfx_clock_ticking_01
 ```
 
-##### Send a sound from home assistant ([Note the following requirements and limitations][ssmlaudio])
+### Send a sound from home assistant ([Note the following requirements and limitations][ssmlaudio])
 
 The file used for this test can be found in the [sounds folder][assets]
 
@@ -494,7 +497,7 @@ alexa:
   audio: https://YOURDOMAIN.duckdns.org/local/comic.mp3
 ```
 
-##### In this example, you need the [sensor.last_alexa](#Utility) and see [Amazon Sounds][amazonsounds]
+### In this example, you need the [sensor.last_alexa](#Utility) and see [Amazon Sounds][amazonsounds]
 
 ```yaml
 alexa:
@@ -504,7 +507,7 @@ alexa:
     <audio src="soundbank://soundlibrary/weather/thunder/thunder_01"/>
 ```
 
-##### Send tts and push message at the same time
+### Send tts and push message at the same time
 
 ```yaml
 alexa:
@@ -512,7 +515,7 @@ alexa:
   push: true
 ```
 
-##### How to use language and voice-id
+### How to use language and voice-id
 
 ```yaml
 alexa:
@@ -528,7 +531,7 @@ alexa:
   voice: Joey
 ```
 
-##### How to use prosody and whisper
+### How to use prosody and whisper
 
 ```yaml
 alexa:
@@ -541,7 +544,7 @@ alexa:
   volume: 0.4
 ```
 
-##### For now, the media content is out of the message queue. There is no way to know the duration or the end of the playback
+### For now, the media content is out of the message queue. There is no way to know the duration or the end of the playback
 
 ```yaml
 alexa:
@@ -615,6 +618,69 @@ google:
 notify: 0
 message: Speek only Google.
 google: true
+```
+
+</details>
+
+# Mobile
+
+## Examples Mobile
+
+<details>
+<summary>How to use parameters - Click to expand</summary>
+
+### Mobile notification with TTS
+
+```yaml
+service: script.my_notify
+data:
+  title: Attenzione casa a fuoco
+  message: 'TTS'
+  notify: mobile_app_XXX
+  call_no_annuncio: 1
+```
+
+### Mobile critical notification
+
+```yaml
+service: script.my_notify
+data:
+  title: Attenzione
+  message: 'Attenzione casa a fuoco'
+  notify: mobile_app_XXX
+  mobile:
+    ttl: 0
+    priority: high
+    channel: alarm_stream
+```
+
+</details>
+
+# Notify
+
+## Examples Notify
+
+<details>
+<summary>How to use parameters - Click to expand</summary>
+
+### Multiple notification (friendly name)
+
+```yaml
+service: script.my_notify
+data:
+  title: Attenzione
+  message: 'Attenzione casa a fuoco'
+  notify: mobile app mi 9, telegram
+```
+
+### Multiple notification (entity_id)
+
+```yaml
+service: script.my_notify
+data:
+  title: Attenzione
+  message: 'Attenzione casa a fuoco'
+  notify: notify.mobile_app_mi_9, notify.telegram
 ```
 
 </details>
