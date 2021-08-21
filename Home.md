@@ -1,59 +1,74 @@
 Welcome to the `Centro Notifiche` wiki! Please feel free to make any changes you want and put it out.
 
 # Index
+
 * [What This Is](#what-this-is)
 * [What It Does](#what-it-does)
 * [How this works](#how-this-works)
 * [Requirements](#requirements)
 * [How to install](#Installation)
 * [File](#file)
-  + [Secret (Configuration)](#secret)
-  + [HUB Main](#hub-main)
-  + [HUB Alexa](#hub-alexa)
-  + [HUB Google](#hub-google)
-  + [HUB Build Message](#hub-build-message)
+  * [Secret (Configuration)](#secret)
+  * [HUB Main](#hub-main)
+  * [HUB Alexa](#hub-alexa)
+  * [HUB Google](#hub-google)
+  * [HUB Build Message](#hub-build-message)
 * [Variables Event Hub (script.my_notify)](#variables)
-  + [Alexa](#alexa)
-    - [Supported Language & Voice](#alexa-supported-language-and-voice)
-    - [Examples](#examples-alexa)
-  + [Google](#google)
-    - [Examples](#examples-google)
-  + [Mobile](#mobile)
-    - [Examples](#examples-mobile)
-  + [Notify](#notify)
-    - [Examples](#examples-notify)
+  * [Alexa](#alexa)
+    * [Supported Language & Voice](#alexa-supported-language-and-voice)
+    * [Examples](#examples-alexa)
+  * [Google](#google)
+    * [Examples](#examples-google)
+  * [Mobile](#mobile)
+    * [Examples](#examples-mobile)
+  * [Notify](#notify)
+    * [Examples](#examples-notify)
 * [Lovelace](#lovelace)
 * [Utility](#utility)
-  + [Sensor Home Assistant Start](#sensor-home-assistant-start)
+  * [Sensor Home Assistant Start](#sensor-home-assistant-start)
 * [Automations Examples](#automations-examples)
-  + [Start, stop, restart](#start)
-  + [Login attempts failed](#login)
-  + [Google Auto Volume](#volume)
+  * [Start, stop, restart](#start)
+  * [Login attempts failed](#login)
+  * [Google Auto Volume](#volume)
 * [Scripts Examples](#scripts-examples)
 * [Configuration.yaml Examples](#configuration-yaml-examples)
 * [FAQ](#FAQ)
+
+&nbsp;
+&nbsp;
+
 # New Features
+
 * Alexa - Added automatic SSML. - Ability to use entity_id, friendly_name or both for the media_player option. - Mobile Push and Dropin notification (not work during dnd mode).
-  + Added support for multimedia content (used media_extractor component for Google).
-  + Added management of Whatsapp messages.
-  + Added HTML management in Telegram messages.
+  * Added support for multimedia content (used media_extractor component for Google).
+  * Added management of Whatsapp messages.
+  * Added HTML management in Telegram messages.
+
+&nbsp;
+
 # What This Is
 
 Notification Center is a package for Home Assistant, which works together with the [Notifier][notifier] App in [AppDaemon][appdaemon].
 
+&nbsp;
+
 # What It Does
 
-It is used to send text messages (Telegram, Push...), 
+It is used to send text messages (Telegram, Push...),
 TTS Google and Alexa, Voip notifications to you and/or your devices such as Pcs, smartphones, pads, etc.
+
+&nbsp;
 
 # How this works
 
 In summary, you send notifications with the script service ( `script.my_notify` ) via variables.
 The script creates an event in Home Assistant, with the name " `HUB` " and with all the data set in the variables.
-Appdaemon’s Notifier application, which listens to the HUB event, distributes text, audio, 
+Appdaemon’s Notifier application, which listens to the HUB event, distributes text, audio,
 and persistent notifications on the various devices based on the received data.
-The package must be configured with the secret file, 
+The package must be configured with the secret file,
 essential to get the right information and avoid continuous changes in case of future updates.
+
+&nbsp;
 
 # Requirements
 
@@ -82,7 +97,7 @@ Before installing this package, you must install the following requirements.
               - "beat"
   ```
 
-</details>
+  </details>
 
 * [Sensor Workday][workday]
   <details>
@@ -113,16 +128,18 @@ Before installing this package, you must install the following requirements.
       packages: !include_dir_named packages
   ```
 
-* Alexa Media Player [Custom Component][customalexa]. Only for Alexa device ([wiki!][wikialexa])
-
   </details>
+
+* [Alexa Media Player Custom Component][customalexa]. Only for Alexa device ([wiki!][wikialexa])
+
+&nbsp;
 
 # Installation
 
 Minimum Version: 3.2.0
 
 1. Download [the last release from the release page][latest].
-   - Initialize the download by clicking on the "Source code(zip)" link at the bottom of the [page][latest].
+   * Initialize the download by clicking on the "Source code(zip)" link at the bottom of the [page][latest].
 2. Unzip the file you downloaded wherever you prefer.
 3. Copy the `packages` folder to the Home Assistant configuration folder (usually `/config/`).
 4. Compile the [secret](#secret) file with your data.
@@ -132,6 +149,9 @@ Minimum Version: 3.2.0
 * [Guida Installazione][guida3]
 * [Altre info][guida1]
 * [Forum][forum]
+
+&nbsp;
+
 # [File][package]
 
 In the package folder, you will find all the files you need for the Notification Center to work properly.
@@ -156,8 +176,6 @@ Here are the entries related to the entities present in the package.
   > notify.geronimo will be "Geronimo", notify.family will be "Family", notify.telegram will be "Telegram"
   > motify.telegram_caio will be "Telegram Caio" or "TELEGRAM CAIO" or "TELEGRAM Caio" (case insensitive).
 
-  
-
 ```yaml
   # (Ref. `input_select.text_notify` in `hub_main.yaml` file)
   text_notify_hub:
@@ -177,8 +195,6 @@ Here are the entries related to the entities present in the package.
   > Enter your 'media_player' and/or 'group' and/or Sensor devices with `friendly_name` .
   > NB: If you do not have Alexa devices, you can delete the file `hub_alexa.yaml` and the code below.
 
-  
-
 ```yaml
   # (Ref. `input_select.notification_media_player_alexa` in `hub_alexa.yaml`)
   notification_media_player_alexa_hub:
@@ -194,8 +210,6 @@ Here are the entries related to the entities present in the package.
   > Media Player Google to use as Default.
   > Enter your 'media_player' and/or 'group' and/or Sensor devices with the `friendly_name` .
   > NB: If you do not have Google devices, you can delete the file `hub_google.yaml` and the code below.
-
-  
 
 ```yaml
   # (Ref. `input_select.notification_media_player_google` in `hub_google.yaml`)
@@ -216,14 +230,12 @@ Here are the entries related to the entities present in the package.
   > Data should be entered in the following way: <br>
   > SERVICE: SERVICE*NAME ( `object_id` see notes at the end) or SERVICE PARAMETER
   > Examples: <br>
-  > the service " `tts.google_say` " will be set thus **`tts_google: google_say `**<br>
+  > the service " `tts.google_say` " will be set thus **`tts_google: google_say`**<br>
   > the service " `tts.google_translate_say` " (\_default*) **`tts_google: tts.google_translate_say`**
   > Each service uses different names and parameters and according to your configuration in configuration.yaml
   > Check your services, for each I have also included the link for configuration and/or information
 
   [TTS Integration][tts] - [Google Translate][gtranslate]
-
-  
 
 ```yaml
   # Services
@@ -232,15 +244,11 @@ Here are the entries related to the entities present in the package.
 
   Google Assistant Addon - ([@AndBobsYourUncle][gassistant1]) ~ ([@marcelveldt][gassistant2]) ~ ([@Apipa169][gassistant3])
 
-  
-
 ```yaml
   notify_google: google_assistant
   ```
 
   [Google Cloud][googlecloud]
-
-  
 
 ```yaml
   tts_google_cloud: google_cloud_say
@@ -248,15 +256,11 @@ Here are the entries related to the entities present in the package.
 
   [ReversoTTS component for HomeAssistant][reverso]
 
-  
-
 ```yaml
   reverso_tts: reversotts_say
   ```
 
   [Dss Voip Notifier by @sdesalve][dssvoip] ([Gudia HassioHelp](https://hassiohelp.eu/2019/08/28/ricevere-chiamate-da-homeassistant-dss-voip-notifier/))
-
-  
 
 ```yaml
   sip_server_name: fritz.box:5060
@@ -265,9 +269,9 @@ Here are the entries related to the entities present in the package.
 * ### NOTE
 
   > entity_id - domain - [object_id][stateobj] - friendly_name
-  > For example, a device tracker of the type `device_tracker.oneplus_a5010` is thus subdivided <br>
+  > For example, a device tracker of the type `device_tracker.oneplus_a5010` is thus subdivided
   >
-  > 
+  >
 
 ```yaml
   > device_tracker.oneplus_a5010
@@ -313,7 +317,7 @@ Here are the entries related to the entities present in the package.
 ## [Hub Main][hubmain]
 
 This is the main file needed to create the HUB event via the my_notify script ( `script.my_notify` ).
-Contains numerous entities, from sensors to calculate the time of day, 
+Contains numerous entities, from sensors to calculate the time of day,
 to the sensor for DND (Do Not Disturb), to the various switches to control
 priority of messages, text, tts, holidays and more.
 
@@ -347,7 +351,7 @@ priority of messages, text, tts, holidays and more.
 ## [Hub Alexa][hubgoogle]
 
 This file contains all the entities used for Alexa.
-If you don’t have any Amazon Alexa devices, you can delete it, 
+If you don’t have any Amazon Alexa devices, you can delete it,
 saving useless entities in the system.
 
 <details>
@@ -367,7 +371,7 @@ saving useless entities in the system.
 ## [Hub Google][hubgoogle]
 
 This file contains all entities used for Google.
-If you don’t have any Google devices, you can delete it, 
+If you don’t have any Google devices, you can delete it,
 saving useless entities in the system.
 
 <details>
@@ -391,45 +395,53 @@ saving useless entities in the system.
 
 #### Credits for inspiration and mechanics
 
-[Janet (The Good Place) (@Lentron)][lentron]<br>
-[Speech Engine (@CCOSTAN)][ccostan]<br>
-[Notifications (@mf-social)][mf-social]<br>
-[Notification Center (@3vasi0n89)][3vasi0n89]<br>
-[my-home-automation (@happyleavesaoc)][happyleavesaoc]<br>
+[Janet (The Good Place) (@Lentron)][lentron]
+
+[Speech Engine (@CCOSTAN)][ccostan]
+
+[Notifications (@mf-social)][mf-social]
+
+[Notification Center (@3vasi0n89)][3vasi0n89]
+
+[my-home-automation (@happyleavesaoc)][happyleavesaoc]
 
 </details>
 
+&nbsp;
+
 # Variables
 
-> Always remember that these options override those set by default (UI)<br>
+> Always remember that these options override those set by default (UI)
+>
 > Below the `data:` we will enter all the parameters that relate to our notification, including the actual message, if we do not enter any
 > parameter but only the `message` the notification center will use all the default settings that we have set in the frontend. I'll leave you a list
 > Complete with the parameters and their operation
 
-| Options       | Type           | Requirement | Default                           | Description                                                                                                                                                                                                  |
-| ------------- | -------------- | ----------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| message       | string         | Required    |                                   | Message to be sent.                                                                                                                                                                                          |
-| title         | string         | Optional    | None                              | Title for text notifications                                                                                                                                                                                 |
-| [Notify](#notify)        | string<br>bool | Optional    | input_select<br>text_notify       | **0**, **False**, **Off**, **No**<br>does not send the text notification.<br>**Notify name or entity_id** send notification to a device other than the default one. Multiple notification service is allowed |
+| Options       | Type           | Requirement | Default                           | Description |
+| ------------- | -------------- | ----------- | --------------------------------- | ----------- |
+| message       | string         | Required    |                                   | Message to be sent. |
+| title         | string         | Optional    | None                              | Title for text notifications |
+| [Notify](#notify) | string<br>bool | Optional    | input_select<br>text_notify       | **0**, **False**, **Off**, **No**<br>does not send the text notification.<br>**Notify name or entity_id** <br> send notification to a device other than the default one. <br> Multiple notification service is allowed |
 | caption       | string         | Optional    | Message                           | Text other than `message` |
-| file          | string         | Optional    | None                              | Valid link for sending files.                                                                                                                                                                                |
-| url           | string         | Optional    | None                              | Valid link for sending images.                                                                                                                                                                               |
-| link          | string         | Optional    | None                              | Add link in text notification [Example HassioHelp](https://hassiohelp.eu/).                                                                                                                                  |
-| called_number | int            | Optional    | input_text<br>phone_called_number | telephone number [DssVoip][dssvoip]<br>username o number [CallMeBot][callmebot]<br>if different from default.                                                                                                |
-| priority      | bool           | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>by-pass DND (do not disturb) and all switches or booleans.                                                                                                               |
-| no_show       | bool           | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>disables persistent notification.                                                                                                                                        |
-| location      | string         | Optional    | All                               | **home**: send notification only if at home. <br> **not_home**: send notification only if you are away from home.                                                                                            |
-| [Alexa](#alexa)         | bool/dict      | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>enable alexa and send the main message.<br>[Other parameters see below in dictionary mode](#alexa)                                                                       |
-| [Google](#google)        | bool/dict      | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>enable google and send the main message.<br>[Other parameters see below in dictionary mode](#google)                                                                     |
-| [Mobile](#mobile)        | dict           | Optional    | False                             | **Alll data under**<br>[Mobile App](https://companion.home-assistant.io/)                                                                                                                                    |
+| file          | string         | Optional    | None                              | Valid link for sending files. |
+| url           | string         | Optional    | None                              | Valid link for sending images. |
+| link          | string         | Optional    | None                              | Add link in text notification [Example HassioHelp](https://hassiohelp.eu/). |
+| called_number | int            | Optional    | input_text<br>phone_called_number | telephone number [DssVoip][dssvoip]<br>username o number [CallMeBot][callmebot]<br>if different from default. |
+| priority      | bool           | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>by-pass DND (do not disturb) and all switches or booleans. |
+| no_show       | bool           | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>disables persistent notification. |
+| location      | string         | Optional    | All                               | **home**: send notification only if at home. <br> **not_home**: send notification only if you are away from home. |
+| [Alexa](#alexa)         | bool/dict      | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>enable alexa and send the main message.<br>[Other parameters see below in dictionary mode](#alexa) |
+| [Google](#google)        | bool/dict      | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>enable google and send the main message.<br>[Other parameters see below in dictionary mode](#google) |
+| [Mobile](#mobile)        | dict           | Optional    | False                             | **Alll data under**<br>[Mobile App](https://companion.home-assistant.io/) |
+&nbsp;
 
-# Alexa
+# [Alexa](#alexa)
 
-| Options               | Type   | Requirement | Default                                         | Description                                                                                                                                      |
-| --------------------- | ------ | ----------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| mode                  | bool   | Optional    | False                                           | **1**, **True**, **On**, **Yes**<br>Useful to use as a [switch](#how-to-use-mode) with templates.                                                |
+| Options               | Type   | Requirement | Default                                         | Description |
+| --------------------- | ------ | ----------- | ----------------------------------------------- | ----------- |
+| mode                  | bool   | Optional    | False                                           | **1**, **True**, **On**, **Yes**<br>Useful to use as a [switch](#how-to-use-mode) with templates. |
 | message_tts / message | string | Optional    | Main message                                    | For alexa you can also use message instead of message_tts<br>overwrites the main message anyway and does not pass to the build message template. |
-| media_player          | string | Optional    | input_select<br>notification_media_player_alexa | **entity_id**, **friendly_name** or both, <br>for media player, sensor or group.<br>(es. Last Alexa, Studio, media_player.sala)                   |
+| media_player          | string | Optional    | input_select<br>notification_media_player_alexa | **entity_id**,**friendly_name** or both, <br>for media player, sensor or group.<br>(es. Last Alexa, Studio, media_player.sala)                   |
 | volume                | float  | Optional    | None                                            | Set the volume to a value between 0 and 1 (e.g. 0.3)                                                                                             |
 | method                | string | Optional    | input_select<br>default_alexa_method            | all, speak                                                                                                                                       |
 | type                  | string | Optional    | input_select<br>default_alexa_type              | tts, announce, push, dropin, dropin_notification                                                                                                 |
@@ -458,17 +470,17 @@ saving useless entities in the system.
 | Italian              | `it-IT` | Carla, Giorgio, Bianca                                       |
 | English US           | `en-US` | Ivy, Joanna, Joey, Justin, Kendra, Kimberly, Matthew, Salli, |
 | English Canada       | `en-CA` |                                                              |
-| English Australia    | `en-AU` | Nicole, Russell, |
-| English UK           | `en-GB` | Amy, Brian, Emma, |
-| English India        | `en-IN` | Aditi, Raveena, |
-| French France        | `fr-CA` | Chantal, |
-| French Canada        | `fr-FR` | Celine, Lea, Mathieu, |
-| German               | `de-DE` | Hans, Marlene, Vicki, |
-| Hindi                | `hi-IN` | Aditi, |
-| Japanese             | `ja-JP` | Mizuki, Takumi, |
-| Portuguese Brazilian | `pt-BR` | Vitoria, Camila, Ricardo, |
-| Spanish US           | `es-US` | Penelope, Lupe, Miguel, |
-| Spanish Spain        | `es-ES` | Conchita, Enrique, Lucia, |
+| English Australia    | `en-AU` | Nicole, Russell,                                             |
+| English UK           | `en-GB` | Amy, Brian, Emma,                                            |
+| English India        | `en-IN` | Aditi, Raveena,                                              |
+| French France        | `fr-CA` | Chantal,                                                     |
+| French Canada        | `fr-FR` | Celine, Lea, Mathieu,                                        |
+| German               | `de-DE` | Hans, Marlene, Vicki,                                        |
+| Hindi                | `hi-IN` | Aditi,                                                       |
+| Japanese             | `ja-JP` | Mizuki, Takumi,                                              |
+| Portuguese Brazilian | `pt-BR` | Vitoria, Camila, Ricardo,                                    |
+| Spanish US           | `es-US` | Penelope, Lupe, Miguel,                                      |
+| Spanish Spain        | `es-ES` | Conchita, Enrique, Lucia,                                    |
 | Spanish Mexico       | `es-MX` | Mia                                                          |
 
 </details>
@@ -487,7 +499,7 @@ data:
     message_tts: Speak only Alexa
 ```
 
-### (Alexa Boolean option) Activate Alexa and send the same message as the text notifications.
+### (Alexa Boolean option) Activate Alexa and send the same message as the text notifications
 
 ```yaml
 service: script.my_notify
@@ -496,7 +508,7 @@ data:
   alexa: True
 ```
 
-### You can use wait_time to increase the pause between messages.
+### You can use wait_time to increase the pause between messages
 
 ```yaml
 service: script.my_notify
@@ -601,7 +613,9 @@ data:
 
 </details>
 
-# Google
+&nbsp;
+
+# [Google](#google)
 
 | Options            | Type   | Requirement | Default                                          | Description                                                                                       |
 | ------------------ | ------ | ----------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
@@ -617,7 +631,7 @@ data:
 <details>
 <summary>How to use parameters - Click to expand</summary>
 
-### (Google Boolean option) Activate `google:` TTS and send the same message as the text notifications.
+### (Google Boolean option) Activate `google:` TTS and send the same message as the text notifications
 
 ```yaml
 service: script.my_notify
@@ -626,7 +640,7 @@ data:
   google: true
 ```
 
-### (Google Dictonary options) Send a custom message for multiple Google player and set volume.
+### (Google Dictonary options) Send a custom message for multiple Google player and set volume
 
 ```yaml
 service: script.my_notify
@@ -637,7 +651,7 @@ data:
     volume: 0.5
 ```
 
-### Send separate messages for TTS and Text notifications.
+### Send separate messages for TTS and Text notifications
 
 ```yaml
 service: script.my_notify
@@ -650,7 +664,7 @@ data:
     volume: 0.6
 ```
 
-### Activate `google:` and send a custom message only for Google.
+### Activate `google:` and send a custom message only for Google
 
 ```yaml
 service: script.my_notify
@@ -671,7 +685,9 @@ data:
 
 </details>
 
-# Mobile
+&nbsp;
+
+# [Mobile](#mobile)
 
 ## Examples Mobile
 
@@ -705,7 +721,9 @@ data:
 
 </details>
 
-# Notify
+&nbsp;
+
+# [Notify](#notify)
 
 ## Examples Notify
 
@@ -734,6 +752,8 @@ data:
 
 </details>
 
+&nbsp;
+
 # [Lovelace][lovelace]
 
 ## Create a card Lovelace with the help of jinja in dev-tools (for example the card for Alexa)
@@ -749,6 +769,8 @@ state.attributes.version|lower%}
 {% endif %}
 {%- endfor %}
 ```
+
+&nbsp;
 
 # Utility
 
@@ -794,6 +816,8 @@ logger:
 ```
 
 </details>
+
+&nbsp;
 
 # [Automations Examples][automation]
 
@@ -951,6 +975,8 @@ automation:
 
 </details>
 
+&nbsp;
+
 # Scripts Examples
 
 ## Alarm Control Panel
@@ -997,6 +1023,8 @@ script:
             type: announce
             media_player: last alexa
 ```
+
+&nbsp;
 
 # Configuration yaml Examples
 
@@ -1102,6 +1130,8 @@ notify:
 
 </details>
 
+&nbsp;
+
 # FAQ
 
 ## Generic
@@ -1125,8 +1155,10 @@ data:
 
 * > I get the messages, but Alexa or Google don't work
 
-  Please check first if Alexa and Google services works, sending a message from dev-tools.<br>
-  Please! Check the secret file carefully and make sure the services are correct.<br>
+  Please check first if Alexa and Google services works, sending a message from dev-tools.
+
+  Please! Check the secret file carefully and make sure the services are correct.
+
   For Alexa, if the service work, try sending this message from dev-tools using scrript.my_notify
 
 ```yaml
@@ -1149,13 +1181,15 @@ data:
 * > Assistant name status unknown. I can’t write to the input_text.
 
   Click on the left icon, popup window will open, write the name here.
-  Alternative, go to the /developer-tools/state (in the left menu) search input_text.personal_assistant_name, 
+  Alternative, go to the /developer-tools/state (in the left menu) search input_text.personal_assistant_name,
   write the name in state and then click Set State.
 
 ## Notify Telegram
 
 * > With the telegram service, I do not receive the images.
   > You did not put the telegram name in the notification service. Please look [Configuration.yaml Examples](#configuration-yaml-examples).
+
+&nbsp;
 
 # License
 
