@@ -1,78 +1,76 @@
 Welcome to the `Centro Notifiche` wiki! Please feel free to make any changes you want and put it out.
 
 # Index
-
-- [What This Is](#what-this-is)
-- [What It Does](#what-it-does)
-- [How this works](#how-this-works)
-- [Requirements](#requirements)
-- [How to install](#Installation)
-- [File](#file)
-  - [Secret (Configuration)](#secret)
-  - [HUB Main](#hub-main)
-  - [HUB Alexa](#hub-alexa)
-  - [HUB Google](#hub-google)
-  - [HUB Build Message](#hub-build-message)
-- [Variables Event Hub (script.my_notify)](#variables)
-  - [Alexa](#alexa)
+* [What This Is](#what-this-is)
+* [What It Does](#what-it-does)
+* [How this works](#how-this-works)
+* [Requirements](#requirements)
+* [How to install](#Installation)
+* [File](#file)
+  + [Secret (Configuration)](#secret)
+  + [HUB Main](#hub-main)
+  + [HUB Alexa](#hub-alexa)
+  + [HUB Google](#hub-google)
+  + [HUB Build Message](#hub-build-message)
+* [Variables Event Hub (script.my_notify)](#variables)
+  + [Alexa](#alexa)
     - [Supported Language & Voice](#alexa-supported-language-and-voice)
     - [Examples](#examples-alexa)
-  - [Google](#google)
+  + [Google](#google)
     - [Examples](#examples-google)
-  - [Mobile](#mobile)
+  + [Mobile](#mobile)
     - [Examples](#examples-mobile)
-  - [Notify](#notify)
+  + [Notify](#notify)
     - [Examples](#examples-notify)
-- [Lovelace](#lovelace)
-- [Utility](#utility)
-  - [Sensor Home Assistant Start](#sensor-home-assistant-start)
-- [Automations Examples](#automations-examples)
-  - [Start, stop, restart](#start)
-  - [Login attempts failed](#login)
-  - [Google Auto Volume](#volume)
-- [Scripts Examples](#scripts-examples)
-- [Configuration.yaml Examples](#configuration-yaml-examples)
-- [FAQ](#FAQ)
-
+* [Lovelace](#lovelace)
+* [Utility](#utility)
+  + [Sensor Home Assistant Start](#sensor-home-assistant-start)
+* [Automations Examples](#automations-examples)
+  + [Start, stop, restart](#start)
+  + [Login attempts failed](#login)
+  + [Google Auto Volume](#volume)
+* [Scripts Examples](#scripts-examples)
+* [Configuration.yaml Examples](#configuration-yaml-examples)
+* [FAQ](#FAQ)
 # New Features
-
-- Alexa - Added automatic SSML. - Ability to use entity_id, friendly_name or both for the media_player option. - Mobile Push and Dropin notification (not work during dnd mode).
-  - Added support for multimedia content (used media_extractor component for Google).
-  - Added management of Whatsapp messages.
-  - Added HTML management in Telegram messages.
-
+* Alexa - Added automatic SSML. - Ability to use entity_id, friendly_name or both for the media_player option. - Mobile Push and Dropin notification (not work during dnd mode).
+  + Added support for multimedia content (used media_extractor component for Google).
+  + Added management of Whatsapp messages.
+  + Added HTML management in Telegram messages.
 # What This Is
 
 Notification Center is a package for Home Assistant, which works together with the [Notifier][notifier] App in [AppDaemon][appdaemon].
 
 # What It Does
 
-It is used to send text messages (Telegram, Push...),
+It is used to send text messages (Telegram, Push...), 
 TTS Google and Alexa, Voip notifications to you and/or your devices such as Pcs, smartphones, pads, etc.
 
 # How this works
 
-In summary, you send notifications with the script service (`script.my_notify`) via variables.
-The script creates an event in Home Assistant, with the name "`HUB`" and with all the data set in the variables.
-Appdaemon’s Notifier application, which listens to the HUB event, distributes text, audio,
+In summary, you send notifications with the script service ( `script.my_notify` ) via variables.
+The script creates an event in Home Assistant, with the name " `HUB` " and with all the data set in the variables.
+Appdaemon’s Notifier application, which listens to the HUB event, distributes text, audio, 
 and persistent notifications on the various devices based on the received data.
-The package must be configured with the secret file,
+The package must be configured with the secret file, 
 essential to get the right information and avoid continuous changes in case of future updates.
 
 # Requirements
 
 Before installing this package, you must install the following requirements.
 
-- [AppDaemon][appdaemon] - [Addon][addon-ad]
-- [Notifier][notifier] _([Guida HassioHelp][hh_appdaemon])_
-- [Home Assistant Community Store][hacs] _([Gudia HassioHelp][hh_hacs])_
-- [Person Integration](https://www.home-assistant.io/integrations/person/), [Device tracker platform](https://www.home-assistant.io/integrations/device_tracker/)
-- [Sensor Time & Date][timedate]
+* [AppDaemon][appdaemon] - [Addon][addon-ad]
+* [Notifier][notifier] _([Guida HassioHelp][hh_appdaemon])_
+* [Home Assistant Community Store][hacs] _([Gudia HassioHelp][hh_hacs])_
+* [Person Integration](https://www.home-assistant.io/integrations/person/), [Device tracker platform](https://www.home-assistant.io/integrations/device_tracker/)
+* [Sensor Time & Date][timedate]
 
   <details>
   <summary>Example - Click to expand</summary>
 
-  ```yaml
+  
+
+```yaml
   sensor:
     - platform: time_date
       display_options:
@@ -88,11 +86,13 @@ Before installing this package, you must install the following requirements.
 
   </details>
 
-- [Sensor Workday][workday]
+* [Sensor Workday][workday]
   <details>
   <summary>Example - Click to expand</summary>
 
-  ```yaml
+  
+
+```yaml
   binary_sensor:
     - platform: workday
       country: IT
@@ -108,16 +108,18 @@ Before installing this package, you must install the following requirements.
 
   </details>
 
-- [Packages Folder][packages] _([Guida HassioHelp][hh_packages])_
+* [Packages Folder][packages] _([Guida HassioHelp][hh_packages])_
   <details>
   <summary>Example configuration.yaml- Click to expand</summary>
 
-  ```yaml
+  
+
+```yaml
   homeassistant:
     packages: !include_dir_named packages
   ```
 
-- Alexa Media Player [Custom Component][customalexa]. Only for Alexa device ([wiki!][wikialexa])
+* Alexa Media Player [Custom Component][customalexa]. Only for Alexa device ([wiki!][wikialexa])
 
   </details>
 
@@ -133,10 +135,9 @@ Minimum Version: 3.2.0
 5. Restart Home Assistant.
 6. Configure your [Lovelace](#lovelace) GUI. [Here][lovelace] some examples and [here][extra] my configuration in yaml mode.
 
-- [Guida Installazione][guida3]
-- [Altre info][guida1]
-- [Forum][forum]
-
+* [Guida Installazione][guida3]
+* [Altre info][guida1]
+* [Forum][forum]
 # [File][package]
 
 In the package folder, you will find all the files you need for the Notification Center to work properly.
@@ -149,19 +150,21 @@ Here are the entries related to the entities present in the package.
 <details>
 <summary>How to compile the secret file - Click to expand</summary>
 
-- ### Section 1
+* ### Section 1
 
 #### In this section there are entities read by Home Assistant
 
 #### Input Select `Notify` [Required]
 
   > For text notifications to use as Default.<br>
-  > Enter your text notification services with SERVICE_NAME (`object_id` see notes at the end)
+  > Enter your text notification services with SERVICE_NAME ( `object_id` see notes at the end)
   > E.g. notify.nome_del_notificatore will be either "Name del notificatore" or "Name Del notificatore"
   > notify.geronimo will be "Geronimo", notify.family will be "Family", notify.telegram will be "Telegram"
   > motify.telegram_caio will be "Telegram Caio" or "TELEGRAM CAIO" or "TELEGRAM Caio" (case insensitive).
 
-  ```yaml
+  
+
+```yaml
   # (Ref. `input_select.text_notify` in `hub_main.yaml` file)
   text_notify_hub:
     - Telegram
@@ -177,10 +180,12 @@ Here are the entries related to the entities present in the package.
 #### Input Select `Alexa` Media Player
 
   > Media Player Alexa to use as Default.
-  > Enter your 'media_player' and/or 'group' and/or Sensor devices with `friendly_name`.
+  > Enter your 'media_player' and/or 'group' and/or Sensor devices with `friendly_name` .
   > NB: If you do not have Alexa devices, you can delete the file `hub_alexa.yaml` and the code below.
 
-  ```yaml
+  
+
+```yaml
   # (Ref. `input_select.notification_media_player_alexa` in `hub_alexa.yaml`)
   notification_media_player_alexa_hub:
     - Sala
@@ -193,10 +198,12 @@ Here are the entries related to the entities present in the package.
 #### Input Select `Google` Media Player
 
   > Media Player Google to use as Default.
-  > Enter your 'media_player' and/or 'group' and/or Sensor devices with the `friendly_name`.
+  > Enter your 'media_player' and/or 'group' and/or Sensor devices with the `friendly_name` .
   > NB: If you do not have Google devices, you can delete the file `hub_google.yaml` and the code below.
 
-  ```yaml
+  
+
+```yaml
   # (Ref. `input_select.notification_media_player_google` in `hub_google.yaml`)
   notification_media_player_google_hub:
     - Red
@@ -207,74 +214,90 @@ Here are the entries related to the entities present in the package.
     - Gruppo Google Notte
   ```
 
-- ### Section 2
+* ### Section 2
 
   **In this section there are other services read by the Notifier app**
   **NB: These options can be commented, deleted or set with `Null` if not used**
 
   > Data should be entered in the following way: <br>
-  > SERVICE: SERVICE*NAME (`object_id` see notes at the end) or SERVICE PARAMETER
+  > SERVICE: SERVICE*NAME ( `object_id` see notes at the end) or SERVICE PARAMETER
   > Examples: <br>
-  > the service "`tts.google_say`" will be set thus **`tts_google: google_say `**<br>
-  > the service "`tts.google_translate_say`" (\_default*) **`tts_google: tts.google_translate_say`**
+  > the service " `tts.google_say` " will be set thus **`tts_google: google_say `**<br>
+  > the service " `tts.google_translate_say` " (\_default*) **`tts_google: tts.google_translate_say`**
   > Each service uses different names and parameters and according to your configuration in configuration.yaml
   > Check your services, for each I have also included the link for configuration and/or information
 
   [TTS Integration][tts] - [Google Translate][gtranslate]
 
-  ```yaml
+  
+
+```yaml
   # Services
   tts_google: google_translate_say # or google_say or as you called the service.
   ```
 
   Google Assistant Addon - ([@AndBobsYourUncle][gassistant1]) ~ ([@marcelveldt][gassistant2]) ~ ([@Apipa169][gassistant3])
 
-  ```yaml
+  
+
+```yaml
   notify_google: google_assistant
   ```
 
   [Google Cloud][googlecloud]
 
-  ```yaml
+  
+
+```yaml
   tts_google_cloud: google_cloud_say
   ```
 
   [ReversoTTS component for HomeAssistant][reverso]
 
-  ```yaml
+  
+
+```yaml
   reverso_tts: reversotts_say
   ```
 
   [Dss Voip Notifier by @sdesalve][dssvoip] ([Gudia HassioHelp](https://hassiohelp.eu/2019/08/28/ricevere-chiamate-da-homeassistant-dss-voip-notifier/))
 
-  ```yaml
+  
+
+```yaml
   sip_server_name: fritz.box:5060
   ```
 
-- ### NOTE
+* ### NOTE
 
   > entity_id - domain - [object_id][stateobj] - friendly_name
   > For example, a device tracker of the type `device_tracker.oneplus_a5010` is thus subdivided <br>
   >
-  > ```yaml
+  > 
+
+```yaml
   > device_tracker.oneplus_a5010
   > \____________/.\___________/
   > ^       ^       ^
   > |       |       |
   > domain +  dot  + object_id = entity_id (device_tracker.oneplus_a5010)
   > ```
+
   >
-  > Format: `domain>. object_id>`. Example: light.kitchen is an entity_id. Normally the dot identifies an entity_id.
+  > Format: `domain>. object_id>` . Example: light.kitchen is an entity_id. Normally the dot identifies an entity_id.
   > It is often confused with the "name" of the entity `object_id>` and the descriptive name `friendly_name`
-  > A descriptive name is something that a human being can easily read and remember ;O)
+
+  > A descriptive name is something that a human being can easily read and remember ; O)
   > instead of a numerical code or address and/or identifier.
-  > An entity_id that corresponds to "`light.kitchen`" may have as its descriptive name "`Chandelier Kitchen`"
-  > and as the name of the entity_id (better known as the object ID) "`kitchen`".
+  > An entity_id that corresponds to " `light.kitchen` " may have as its descriptive name " `Chandelier Kitchen` "
+  > and as the name of the entity_id (better known as the object ID) " `kitchen` ".
   > entity_id must always be written in lowercase, with the underscore instead of space and the point of division between domain and object.
 
   Lists can be written in one of the following ways:
 
-  ```yaml
+  
+
+```yaml
   # Modo 1
   notification_media_player_alexa_hub: [
     "Sala",
@@ -295,8 +318,8 @@ Here are the entries related to the entities present in the package.
 
 ## [Hub Main][hubmain]
 
-This is the main file needed to create the HUB event via the my_notify script (`script.my_notify`).
-Contains numerous entities, from sensors to calculate the time of day,
+This is the main file needed to create the HUB event via the my_notify script ( `script.my_notify` ).
+Contains numerous entities, from sensors to calculate the time of day, 
 to the sensor for DND (Do Not Disturb), to the various switches to control
 priority of messages, text, tts, holidays and more.
 
@@ -330,7 +353,7 @@ priority of messages, text, tts, holidays and more.
 ## [Hub Alexa][hubgoogle]
 
 This file contains all the entities used for Alexa.
-If you don’t have any Amazon Alexa devices, you can delete it,
+If you don’t have any Amazon Alexa devices, you can delete it, 
 saving useless entities in the system.
 
 <details>
@@ -350,7 +373,7 @@ saving useless entities in the system.
 ## [Hub Google][hubgoogle]
 
 This file contains all entities used for Google.
-If you don’t have any Google devices, you can delete it,
+If you don’t have any Google devices, you can delete it, 
 saving useless entities in the system.
 
 <details>
@@ -394,7 +417,7 @@ saving useless entities in the system.
 | message       | string         | Required    |                                   | Message to be sent.                                                                                                                                                                                          |
 | title         | string         | Optional    | None                              | Title for text notifications                                                                                                                                                                                 |
 | [Notify](#notify)        | string<br>bool | Optional    | input_select<br>text_notify       | **0**, **False**, **Off**, **No**<br>does not send the text notification.<br>**Notify name or entity_id** send notification to a device other than the default one. Multiple notification service is allowed |
-| caption       | string         | Optional    | Message                           | Text other than `message`                                                                                                                                                                                    |
+| caption       | string         | Optional    | Message                           | Text other than `message` |
 | file          | string         | Optional    | None                              | Valid link for sending files.                                                                                                                                                                                |
 | url           | string         | Optional    | None                              | Valid link for sending images.                                                                                                                                                                               |
 | link          | string         | Optional    | None                              | Add link in text notification [Example HassioHelp](https://hassiohelp.eu/).                                                                                                                                  |
@@ -412,7 +435,7 @@ saving useless entities in the system.
 | --------------------- | ------ | ----------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | mode                  | bool   | Optional    | False                                           | **1**, **True**, **On**, **Yes**<br>Useful to use as a [switch](#how-to-use-mode) with templates.                                                |
 | message_tts / message | string | Optional    | Main message                                    | For alexa you can also use message instead of message_tts<br>overwrites the main message anyway and does not pass to the build message template. |
-| media_player          | string | Optional    | input_select<br>notification_media_player_alexa | **entity_id**, **friendly_name** or both,<br>for media player, sensor or group.<br>(es. Last Alexa, Studio, media_player.sala)                   |
+| media_player          | string | Optional    | input_select<br>notification_media_player_alexa | **entity_id**, **friendly_name** or both, <br>for media player, sensor or group.<br>(es. Last Alexa, Studio, media_player.sala)                   |
 | volume                | float  | Optional    | None                                            | Set the volume to a value between 0 and 1 (e.g. 0.3)                                                                                             |
 | method                | string | Optional    | input_select<br>default_alexa_method            | all, speak                                                                                                                                       |
 | type                  | string | Optional    | input_select<br>default_alexa_type              | tts, announce, push, dropin, dropin_notification                                                                                                 |
@@ -428,7 +451,7 @@ saving useless entities in the system.
 | voice                 | string | Optional    | input_select<br>alexa_voice                     | See supported voice-id table                                                                                                                     |
 | whisper               | bool   | Optional    | False                                           | **1**, **True**, **On**, **Yes**<br>whispers                                                                                                     |
 | notifier              | string | Optional    | alexa_media                                     | Alexa services                                                                                                                                   |
-| media_content_id      | string | Optional    | None                                            | Es. amzn_sfx_doorbell_chime_01, Alexa.GoodMorning.Play                                                                                           |
+| media_content_id      | string | Optional    | None                                            | Es. amzn_sfx_doorbell_chime_01, Alexa. GoodMorning. Play                                                                                           |
 | media_content_type    | string | Optional    | None                                            | sound, sequence, image, TUNEIN, AMAZON_MUSIC, SPOTIFY, APPLE_MUSIC ...                                                                           |
 
 ## Alexa supported language and Voice
@@ -441,17 +464,17 @@ saving useless entities in the system.
 | Italian              | `it-IT` | Carla, Giorgio, Bianca                                       |
 | English US           | `en-US` | Ivy, Joanna, Joey, Justin, Kendra, Kimberly, Matthew, Salli, |
 | English Canada       | `en-CA` |                                                              |
-| English Australia    | `en-AU` | Nicole, Russell,                                             |
-| English UK           | `en-GB` | Amy, Brian, Emma,                                            |
-| English India        | `en-IN` | Aditi, Raveena,                                              |
-| French France        | `fr-CA` | Chantal,                                                     |
-| French Canada        | `fr-FR` | Celine, Lea, Mathieu,                                        |
-| German               | `de-DE` | Hans, Marlene, Vicki,                                        |
-| Hindi                | `hi-IN` | Aditi,                                                       |
-| Japanese             | `ja-JP` | Mizuki, Takumi,                                              |
-| Portuguese Brazilian | `pt-BR` | Vitoria, Camila, Ricardo,                                    |
-| Spanish US           | `es-US` | Penelope, Lupe, Miguel,                                      |
-| Spanish Spain        | `es-ES` | Conchita, Enrique, Lucia,                                    |
+| English Australia    | `en-AU` | Nicole, Russell, |
+| English UK           | `en-GB` | Amy, Brian, Emma, |
+| English India        | `en-IN` | Aditi, Raveena, |
+| French France        | `fr-CA` | Chantal, |
+| French Canada        | `fr-FR` | Celine, Lea, Mathieu, |
+| German               | `de-DE` | Hans, Marlene, Vicki, |
+| Hindi                | `hi-IN` | Aditi, |
+| Japanese             | `ja-JP` | Mizuki, Takumi, |
+| Portuguese Brazilian | `pt-BR` | Vitoria, Camila, Ricardo, |
+| Spanish US           | `es-US` | Penelope, Lupe, Miguel, |
+| Spanish Spain        | `es-ES` | Conchita, Enrique, Lucia, |
 | Spanish Mexico       | `es-MX` | Mia                                                          |
 
 </details>
@@ -464,27 +487,33 @@ saving useless entities in the system.
 ### Activate alexa and send a custom message only for Alexa
 
 ```yaml
-alexa:
-  message_tts: Speak only Alexa
+service: script.my_notify
+data:
+  alexa:
+    message_tts: Speak only Alexa
 ```
 
 ### (Alexa Boolean option) Activate Alexa and send the same message as the text notifications.
 
 ```yaml
-message: Primary message for text notifications.
-alexa: True
+service: script.my_notify
+data:
+  message: Primary message for text notifications.
+  alexa: True
 ```
 
 ### You can use wait_time to increase the pause between messages.
 
 ```yaml
-alexa:
-  wait_time: 1
-  push: true
-  title: Segnale Orario
-  message: >
-    Cucù! Sono le {{now().strftime("%H:%M")}},  accipicchia!
-  audio: soundbank://soundlibrary/foley/amzn_sfx_clock_ticking_01
+service: script.my_notify
+data:
+  alexa:
+    wait_time: 1
+    push: true
+    title: Segnale Orario
+    message: >
+      Cucù! Sono le {{now().strftime("%H:%M")}},  accipicchia!
+    audio: soundbank://soundlibrary/foley/amzn_sfx_clock_ticking_01
 ```
 
 ### Send a sound from home assistant ([Note the following requirements and limitations][ssmlaudio])
@@ -492,72 +521,88 @@ alexa:
 The file used for this test can be found in the [sounds folder][assets]
 
 ```yaml
-alexa:
-  message: test
-  audio: https://YOURDOMAIN.duckdns.org/local/comic.mp3
+service: script.my_notify
+data:
+  alexa:
+    message: test
+    audio: https://YOURDOMAIN.duckdns.org/local/comic.mp3
 ```
 
 ### In this example, you need the [sensor.last_alexa](#Utility) and see [Amazon Sounds][amazonsounds]
 
 ```yaml
-alexa:
-  message_tts: "Attenzione! Allerta Temporali"
-  media_player: Last Alexa
-  audio: >
-    <audio src="soundbank://soundlibrary/weather/thunder/thunder_01"/>
+service: script.my_notify
+data:
+  alexa:
+    message_tts: "Attenzione! Allerta Temporali"
+    media_player: Last Alexa
+    audio: >
+      <audio src="soundbank://soundlibrary/weather/thunder/thunder_01"/>
 ```
 
 ### Send tts and push message at the same time
 
 ```yaml
-alexa:
-  message_tts: Alpha one-two, this is X-ray two-three, ROGER, OUT
-  push: true
+service: script.my_notify
+data:
+  alexa:
+    message_tts: Alpha one-two, this is X-ray two-three, ROGER, OUT
+    push: true
 ```
 
 ### How to use language and voice-id
 
 ```yaml
-alexa:
-  message: "Houston, we have a problem! "
-  language: en-US
-  voice: Matthew
+service: script.my_notify
+data:
+  alexa:
+    message: "Houston, we have a problem! "
+    language: en-US
+    voice: Matthew
 ```
 
 ```yaml
-alexa:
-  message: "Houston, we have a problem, here!"
-  language: en-US
-  voice: Joey
+service: script.my_notify
+data:
+  alexa:
+    message: "Houston, we have a problem, here!"
+    language: en-US
+    voice: Joey
 ```
 
 ### How to use prosody and whisper
 
 ```yaml
-alexa:
-  message: >
-    Parlo piano e a bassa voce. Sono le 11 Buonanotte e sogni d'oro!
-  whisper: true
-  rate: 80
-  ssml_volume: 4.1
-  type: tts
-  volume: 0.4
+service: script.my_notify
+data:
+  alexa:
+    message: >
+      Parlo piano e a bassa voce. Sono le 11 Buonanotte e sogni d'oro!
+    whisper: true
+    rate: 80
+    ssml_volume: 4.1
+    type: tts
+    volume: 0.4
 ```
 
 ### For now, the media content is out of the message queue. There is no way to know the duration or the end of the playback
 
 ```yaml
-alexa:
-  media_content_id: Alexa.GoodMorning.Play
-  media_content_type: sequence
-  media_player: studio, last alexa
+service: script.my_notify
+data:
+  alexa:
+    media_content_id: Alexa.GoodMorning.Play
+    media_content_type: sequence
+    media_player: studio, last alexa
 ```
 
 ```yaml
-alexa:
-  media_content_id: Alexa.FlashBriefing.Play
-  media_content_type: sequence
-  notifier: alexa_media_sala
+service: script.my_notify
+data:
+  alexa:
+    media_content_id: Alexa.FlashBriefing.Play
+    media_content_type: sequence
+    notifier: alexa_media_sala
 ```
 
 </details>
@@ -581,43 +626,53 @@ alexa:
 ### (Google Boolean option) Activate `google:` TTS and send the same message as the text notifications.
 
 ```yaml
-message: Message for text and google
-google: true
+service: script.my_notify
+data:
+  message: Message for text and google
+  google: true
 ```
 
 ### (Google Dictonary options) Send a custom message for multiple Google player and set volume.
 
 ```yaml
-google:
-  message_tts: test more Google.
-  media_player: media_player.red,media_player.black2
-  volume: 0.5
+service: script.my_notify
+data:
+  google:
+    message_tts: test more Google.
+    media_player: media_player.red,media_player.black2
+    volume: 0.5
 ```
 
 ### Send separate messages for TTS and Text notifications.
 
 ```yaml
-notify: telegram
-message: Message only for telegram
-google:
-  message_tts: Message only for Google.
-  media_player: media_player.red
-  volume: 0.6
+service: script.my_notify
+data:
+  notify: telegram
+  message: Message only for telegram
+  google:
+    message_tts: Message only for Google.
+    media_player: media_player.red
+    volume: 0.6
 ```
 
 ### Activate `google:` and send a custom message only for Google.
 
 ```yaml
-notify: 0
-google:
-  message_tts: Speek only Google.
-  volume: 0.6
+service: script.my_notify
+data:
+  notify: 0
+  google:
+    message_tts: Speek only Google.
+    volume: 0.6
 ```
 
 ```yaml
-notify: 0
-message: Speek only Google.
-google: true
+service: script.my_notify
+data:
+  notify: 0
+  message: Speek only Google.
+  google: true
 ```
 
 </details>
@@ -716,7 +771,9 @@ sensor:
     name: HA Start
     command: grep -m1 'Home Assistant initialized' home-assistant.log | awk '{ print $6, $7, $8, $9, $10 }'
 ############################################################################
+
 ## In order to use sensor.ha_start, set the info logs in this way
+
 ############################################################################
 logger:
   default: warn
@@ -1055,51 +1112,55 @@ notify:
 
 ## Generic
 
-- > How can I quickly try sending notifications?
+* > How can I quickly try sending notifications?
 
   From the development tools select script.my_notify and enter the parameters.
 
-  ```yaml
+```yaml
+service: script.my_notify
+data:
   notify: false
   alexa:
     whisper: true
     push: true
     message_tts: I want to tell you a secret.
     volume: 0.5
-  ```
+```
 
 ## TTS
 
-- > I get the messages, but Alexa or Google don't work
+* > I get the messages, but Alexa or Google don't work
 
   Please check first if Alexa and Google services works, sending a message from dev-tools.<br>
   Please! Check the secret file carefully and make sure the services are correct.<br>
   For Alexa, if the service work, try sending this message from dev-tools using scrript.my_notify
 
-  ```yaml
+```yaml
+service: script.my_notify
+data:
   notify: false
   alexa:
     message: Were you planning on sending messages, here?
     media_player: test
-  ```
+```
 
 ## Phone Manager
 
-- > When I try to forward a call with callmebot I get an error in the log: `Error in phone notification`
+* > When I try to forward a call with callmebot I get an error in the log: `Error in phone notification`
 
   You need to authorize CallMeBot to contact you **[here](https://api2.callmebot.com/txt/auth.php)**. This is required to avoid spam.
 
 ## User Interface
 
-- > Assistant name status unknown. I can’t write to the input_text.
+* > Assistant name status unknown. I can’t write to the input_text.
 
   Click on the left icon, popup window will open, write the name here.
-  Alternative, go to the /developer-tools/state (in the left menu) search input_text.personal_assistant_name,
+  Alternative, go to the /developer-tools/state (in the left menu) search input_text.personal_assistant_name, 
   write the name in state and then click Set State.
 
 ## Notify Telegram
 
-- > With the telegram service, I do not receive the images.
+* > With the telegram service, I do not receive the images.
   > You did not put the telegram name in the notification service. Please look [Configuration.yaml Examples](#configuration-yaml-examples).
 
 # License
