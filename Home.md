@@ -68,42 +68,38 @@ Before installing this package, you must install the following requirements.
   <details>
   <summary>Example - Click to expand</summary>
 
-  
-
-```yaml
-  sensor:
-    - platform: time_date
-      display_options:
-        - "time"
-        - "date"
-        - "date_time"
-        - "date_time_utc"
-        - "date_time_iso"
-        - "time_date"
-        - "time_utc"
-        - "beat"
+  ```yaml
+        sensor:
+          - platform: time_date
+            display_options:
+              - "time"
+              - "date"
+              - "date_time"
+              - "date_time_utc"
+              - "date_time_iso"
+              - "time_date"
+              - "time_utc"
+              - "beat"
   ```
 
-  </details>
+</details>
 
 * [Sensor Workday][workday]
   <details>
   <summary>Example - Click to expand</summary>
 
-  
-
-```yaml
-  binary_sensor:
-    - platform: workday
-      country: IT
-      workdays: [mon, tue, wed, thu, fri]
-      excludes: [sat, sun, holiday]
-      add_holidays:
-        - "2021-08-31"
-        - "2022-08-31"
-        - "2023-08-31"
-        - "2024-08-31"
-        - "2025-08-31"
+  ```yaml
+    binary_sensor:
+      - platform: workday
+        country: IT
+        workdays: [mon, tue, wed, thu, fri]
+        excludes: [sat, sun, holiday]
+        add_holidays:
+          - "2021-08-31"
+          - "2022-08-31"
+          - "2023-08-31"
+          - "2024-08-31"
+          - "2025-08-31"
   ```
 
   </details>
@@ -112,11 +108,9 @@ Before installing this package, you must install the following requirements.
   <details>
   <summary>Example configuration.yaml- Click to expand</summary>
 
-  
-
-```yaml
-  homeassistant:
-    packages: !include_dir_named packages
+  ```yaml
+    homeassistant:
+      packages: !include_dir_named packages
   ```
 
 * Alexa Media Player [Custom Component][customalexa]. Only for Alexa device ([wiki!][wikialexa])
