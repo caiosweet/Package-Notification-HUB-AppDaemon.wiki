@@ -1,6 +1,6 @@
 Welcome to the `Centro Notifiche` wiki! Please feel free to make any changes you want and put it out.
 
-# [[Index|index]]
+# Index
 
 * [What This Is](#what-this-is)
 * [What It Does](#what-it-does)
