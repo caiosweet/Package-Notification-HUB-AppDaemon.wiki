@@ -709,9 +709,14 @@ data:
 service: script.my_notify
 data:
   title: Attenzione casa a fuoco
-  message: 'TTS'
-  notify: mobile_app_XXX
+  message: Prova tts App
+  notify: mobile_app_claudio # CHANGE ME
   call_no_annuncio: 1
+  mobile:
+    tts: true
+    ttl: 0
+    priority: high
+    channel: alarm_stream
 ```
 
 ### Mobile critical notification
@@ -721,7 +726,7 @@ service: script.my_notify
 data:
   title: Attenzione
   message: 'Attenzione casa a fuoco'
-  notify: mobile_app_XXX
+  notify: mobile_app_XXX # CHANGE ME
   mobile:
     ttl: 0
     priority: high
@@ -750,7 +755,7 @@ service: script.my_notify
 data:
   title: Attenzione
   message: 'Attenzione casa a fuoco'
-  notify: mobile app mi 9, telegram
+  notify: mobile app mi 9, telegram # CHANGE ME
 ```
 
 ### Multiple notification (entity_id)
@@ -760,7 +765,20 @@ service: script.my_notify
 data:
   title: Attenzione
   message: 'Attenzione casa a fuoco'
-  notify: notify.mobile_app_mi_9, notify.telegram
+  notify: notify.mobile_app_mi_9, notify.telegram # CHANGE ME
+```
+
+### Image + Multiple notification
+
+```yaml
+service: script.my_notify
+data:
+  title: Test Data
+  message: 'Invio immagine'
+  notify: notify.mobile_app_claudio, telegram # CHANGE ME
+  call_no_annuncio: 1
+  image: >-
+    https://hassiohelp.eu/wp-content/uploads/2020/11/Notifer-3.0-00-2-2048x1451.jpg
 ```
 
 </details>
