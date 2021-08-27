@@ -143,8 +143,6 @@ Before installing this package, you must install the following requirements.
 
 # Installation
 
-Minimum Version: 3.2.0
-
 1. Download [the last release from the release page][latest].
    * Initialize the download by clicking on the "Source code(zip)" link at the bottom of the [page][latest].
 2. Unzip the file you downloaded wherever you prefer.
