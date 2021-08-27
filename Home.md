@@ -21,6 +21,7 @@ Welcome to the `Centro Notifiche` wiki! Please feel free to make any changes you
     * [Examples](#examples-google)
   * [Mobile](#mobile)
     * [Examples](#examples-mobile)
+  * [Discord](#discord)
   * [Notify](#notify)
     * [Examples](#examples-notify)
 * [Lovelace](#lovelace)
@@ -40,9 +41,15 @@ Welcome to the `Centro Notifiche` wiki! Please feel free to make any changes you
 # New Features
 
 * Alexa - Added automatic SSML. - Ability to use entity_id, friendly_name or both for the media_player option. - Mobile Push and Dropin notification (not work during dnd mode).
-  * Added support for multimedia content (used media_extractor component for Google).
-  * Added management of Whatsapp messages.
-  * Added HTML management in Telegram messages.
+* Added support for multimedia content (used media_extractor component for Google).
+* Added management of Whatsapp messages. ([How to configure it](https://www.callmebot.com/blog/free-api-whatsapp-messages/))
+* Added HTML management in Telegram messages.
+
+* Improvments in menagement of companion app messages: it's possible to send images, TTS messages and more
+* Added management of Email, Pushover and Pushbullet messages
+* Initial support of Discord messages
+* Google Home: added "beta" resume stream function after TTS
+* Messages to multiple notification service
 
 &nbsp;
 
@@ -432,7 +439,9 @@ saving useless entities in the system.
 | location      | string         | Optional    | All                               | **home**: send notification only if at home. <br> **not_home**: send notification only if you are away from home. |
 | [Alexa](#alexa)         | bool/dict      | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>enable alexa and send the main message.<br>[Other parameters see below in dictionary mode](#alexa) |
 | [Google](#google)        | bool/dict      | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>enable google and send the main message.<br>[Other parameters see below in dictionary mode](#google) |
-| [Mobile](#mobile)        | dict           | Optional    | False                             | **Alll data under**<br>[Mobile App](https://companion.home-assistant.io/) |
+| [Mobile](#mobile)        | dict           | Optional    | False                             | **All data under**<br>[Mobile App](https://companion.home-assistant.io/) |
+| [Discord](#discord)        | dict           | Optional    | False                             | **All data under**<br>[Discord](https://www.home-assistant.io/integrations/discord/) |
+
 &nbsp;
 
 # [Alexa](#alexa)
@@ -720,6 +729,10 @@ data:
 ```
 
 </details>
+
+&nbsp;
+
+# [Discord](#discord)
 
 &nbsp;
 
@@ -1126,6 +1139,15 @@ notify:
     data:
       user: USER
       broadcast: true
+
+  ### WHATSAPP
+  - name: WhatsApp
+    platform: rest
+    resource: https://api.callmebot.com/whatsapp.php
+    data:
+      source: HA
+      phone: !secret whatsapp_phone
+      apikey: !secret whatsapp_apikey
 ```
 
 </details>
