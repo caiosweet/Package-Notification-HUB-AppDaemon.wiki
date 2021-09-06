@@ -428,9 +428,8 @@ saving useless entities in the system.
 | title         | string         | Optional    | None                              | Title for text notifications |
 | [Notify](#notify) | string<br>bool | Optional    | input_select<br>text_notify       | **0**, **False**, **Off**, **No**<br>does not send the text notification.<br>**Notify name or entity_id** <br> send notification to a device other than the default one. <br> Multiple notification service is allowed |
 | caption       | string         | Optional    | Message                           | Text other than `message` |
-| file          | string         | Optional    | None                              | Valid link for sending files. |
-| url           | string         | Optional    | None                              | Valid link for sending images. |
-| link          | string         | Optional    | None                              | Add link in text notification [Example HassioHelp](https://hassiohelp.eu/). |
+| image          | string         | Optional    | None                              | The file to attach to message or remote path to an image. |
+| link          | string         | Optional    |                               | Add link in text notification [Example HassioHelp](https://hassiohelp.eu/). |
 | called_number | int            | Optional    | input_text<br>phone_called_number | telephone number [DssVoip][dssvoip]<br>username o number [CallMeBot][callmebot]<br>if different from default. |
 | priority      | bool           | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>by-pass DND (do not disturb) and all switches or booleans. |
 | no_show       | bool           | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>disables persistent notification. |
