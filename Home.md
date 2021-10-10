@@ -879,7 +879,7 @@ automation:
           domain: homeassistant
           service: restart
     variables:
-      notification_service: "{{states('input_select.text_notify')|lower}}"
+      notification_service: "{{states('input_select.text_notify')|replace(' ','_')|lower}}"
     action:
       - variables:
           title: '{{trigger.description|regex_replace(find="\W|_|event", replace=" ")|trim|capitalize}}'
