@@ -1194,6 +1194,28 @@ data:
 
   Please check first if Alexa and Google services works, sending a message from dev-tools.
 
+```yaml
+# Alexa service
+service: notify.alexa_media
+data:
+  # replace 'echo' with your own media player
+  target: media_player.echo
+  data:
+    type: tts
+  message: >
+    I think send messages is the best. This is my mind.
+```
+
+```yaml
+# Google service
+service: tts.google_translate_say
+data:
+  # replace 'red' with your own media player
+  entity_id: media_player.red
+  message: I think send messages is the best. This is my mind.
+
+```
+
   Please! Check the secret file carefully and make sure the services are correct.
 
   For Alexa, if the service work, try sending this message from dev-tools using scrript.my_notify
