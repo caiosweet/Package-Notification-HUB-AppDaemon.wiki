@@ -330,7 +330,7 @@ priority of messages, text, tts, holidays and more.
 <summary>To know all the package entities, use this jinja code in dev-tools templates - Click to expand</summary>
 
 ```yaml
-{% for state in states -%}
+{% for state in states if 'package' in state.attributes -%}
 {% if 'centro notifiche' in state.attributes.package|lower %}
 - {{ state.entity_id -}}
 {% endif %}
@@ -343,7 +343,7 @@ priority of messages, text, tts, holidays and more.
 <summary>Jinja code to show all HubMain entities - Click to expand</summary>
 
 ```yaml
-{% for state in states -%}
+{% for state in states if 'package' in state.attributes -%}
 {% if 'centro notifiche' in state.attributes.package|lower
   and 'main' in state.attributes.version|lower %}
 - {{ state.entity_id -}}
@@ -363,7 +363,7 @@ saving useless entities in the system.
 <summary>Jinja code to show all HubAlexa entities - Click to expand</summary>
 
 ```yaml
-{% for state in states -%}
+{% for state in states if 'package' in state.attributes -%}
 {% if 'centro notifiche' in state.attributes.package|lower
   and 'alexa' in state.attributes.version|lower %}
 - {{ state.entity_id -}}
@@ -383,7 +383,7 @@ saving useless entities in the system.
 <summary>Jinja code to show all HubGoogle entities - Click to expand</summary>
 
 ```yaml
-{% for state in states -%}
+{% for state in states if 'package' in state.attributes -%}
 {% if 'centro notifiche' in state.attributes.package|lower
   and 'google' in state.attributes.version|lower %}
 - {{ state.entity_id -}}
