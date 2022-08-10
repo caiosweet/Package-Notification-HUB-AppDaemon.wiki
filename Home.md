@@ -49,6 +49,7 @@ Welcome to the `Centro Notifiche` wiki! Please feel free to make any changes you
 * Added management of Email, Pushover and Pushbullet messages
 * Initial support of Discord messages
 * Google Home: added "beta" resume stream function after TTS
+* Actionable Notifications with Companion app and Telegram (BETA)
 * Messages to multiple notification service
 
 &nbsp;
