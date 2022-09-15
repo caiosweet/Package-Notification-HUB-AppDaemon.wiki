@@ -731,7 +731,7 @@ data:
     channel: alarm_stream
 ```
 
-### Mobile actionable Notifications
+### Mobile actionable notifications
 
 ```yaml
 service: script.my_notify
