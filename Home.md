@@ -731,6 +731,20 @@ data:
     channel: alarm_stream
 ```
 
+### Mobile actionable Notifications
+
+```yaml
+service: script.my_notify
+data:
+  title: Attenzione
+  message: 'Attenzione casa a fuoco'
+  notify: mobile_app_XXX # CHANGE ME
+  mobile:
+    actions:
+      - action: "ALARM" # The key you are sending for the event
+        title: "Sound Alarm" # The button title
+```
+
 </details>
 
 &nbsp;
