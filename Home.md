@@ -1,12 +1,14 @@
-Welcome to the `Centro Notifiche` wiki! Please feel free to make any changes you want and put it out.
+# Welcome to the `Centro Notifiche` wiki
 
-# Index
+Please feel free to make any changes you want and put it out.
+
+## Index
 
 * [What This Is](#what-this-is)
 * [What It Does](#what-it-does)
 * [How this works](#how-this-works)
 * [Requirements](#requirements)
-* [How to install](#Installation)
+* [How to install](#installation)
 * [File](#file)
   * [Secret (Configuration)](#secret)
   * [HUB Main](#hub-main)
@@ -33,12 +35,12 @@ Welcome to the `Centro Notifiche` wiki! Please feel free to make any changes you
   * [Google Auto Volume](#volume)
 * [Scripts Examples](#scripts-examples)
 * [Configuration.yaml Examples](#configuration-yaml-examples)
-* [FAQ](#FAQ)
+* [FAQ](#faq)
 
 &nbsp;
 &nbsp;
 
-# New Features
+## New Features
 
 * Alexa - Added automatic SSML. - Ability to use entity_id, friendly_name or both for the media_player option. - Mobile Push and Dropin notification (not work during dnd mode).
 * Added support for multimedia content (used media_extractor component for Google).
@@ -54,20 +56,20 @@ Welcome to the `Centro Notifiche` wiki! Please feel free to make any changes you
 
 &nbsp;
 
-# What This Is
+## What This Is
 
 Notification Center is a package for Home Assistant, which works together with the [Notifier][notifier] App in [AppDaemon][appdaemon].
 
 &nbsp;
 
-# What It Does
+## What It Does
 
 It is used to send text messages (Telegram, Push...),
 TTS Google and Alexa, Voip notifications to you and/or your devices such as Pcs, smartphones, pads, etc.
 
 &nbsp;
 
-# How this works
+## How this works
 
 In summary, you send notifications with the script service ( `script.my_notify` ) via variables.
 The script creates an event in Home Assistant, with the name " `HUB` " and with all the data set in the variables.
@@ -78,7 +80,7 @@ essential to get the right information and avoid continuous changes in case of f
 
 &nbsp;
 
-# Requirements
+## Requirements
 
 Before installing this package, you must install the following requirements.
 
@@ -142,7 +144,7 @@ Before installing this package, you must install the following requirements.
 
 &nbsp;
 
-# Installation
+## Installation
 
 1. Download [the last release from the release page][latest].
    * Initialize the download by clicking on the "Source code(zip)" link at the bottom of the [page][latest].
@@ -158,7 +160,7 @@ Before installing this package, you must install the following requirements.
 
 &nbsp;
 
-# [File][package]
+## [File][package]
 
 In the package folder, you will find all the files you need for the Notification Center to work properly.
 
@@ -234,7 +236,7 @@ Here are the entries related to the entities present in the package.
   **NB: These options can be commented, deleted or set with `Null` if not used**
 
   > Data should be entered in the following way: <br>
-  > SERVICE: SERVICE*NAME ( `object_id` see notes at the end) or SERVICE PARAMETER
+  > SERVICE: SERVICE-NAME ( `object_id` see notes at the end) or SERVICE PARAMETER
   > Examples: <br>
   > the service " `tts.google_say` " will be set thus **`tts_google: google_say`**<br>
   > the service " `tts.google_translate_say` " (\_default*) **`tts_google: tts.google_translate_say`**
@@ -270,6 +272,12 @@ Here are the entries related to the entities present in the package.
 
 ```yaml
   sip_server_name: fritz.box:5060
+  ```
+
+  [alexa-actions][alexaactions]
+
+```yaml
+  notifier_alexa_actionable_skill_id: "" # amzn1.ask.skill.a12a1a1a-123a-1234-a123-12345678a00a
   ```
 
 * ### NOTE
@@ -415,7 +423,7 @@ saving useless entities in the system.
 
 &nbsp;
 
-# Variables
+## Variables
 
 > Always remember that these options override those set by default (UI)
 >
@@ -442,7 +450,7 @@ saving useless entities in the system.
 
 &nbsp;
 
-# [Alexa](#alexa)
+## [Alexa](#alexa)
 
 | Options               | Type   | Requirement | Default                                         | Description |
 | --------------------- | ------ | ----------- | ----------------------------------------------- | ----------- |
@@ -455,7 +463,7 @@ saving useless entities in the system.
 | title                 | string | Optional    | None                                            | Title for the push service (not valid for dropin notification)                                                                                   |
 | push                  | bool   | Optional    | False                                           | **1**, **True**, **On**, **Yes**<br>Send a push notification in addition to the tts message                                                      |
 | wait_time             | float  | Optional    | input_number<br>tts_wait_time                   | Estimated time to end the message before moving on to the next.<br>Value expressed in seconds (e.g. -2 or 8)                                     |
-| ssml_switch           | bool   | Optional    | input_boolean<br>alexa_ssml                     | **1**, **True**, **On**, **Yes**<br>By-pass switch SSML. Turn on or off ssml [SSML][ssml] mode                                                   |
+| ssml                  | bool   | Optional    | input_boolean<br>alexa_ssml                     | **1**, **True**, **On**, **Yes**<br>By-pass switch SSML. Turn on or off ssml [SSML][ssml] mode                                                   |
 | audio                 | string | Optional    | None                                            | Audio file to play. [see below examples Alexa](#examples-alexa)                                                                                  |
 | language              | string | Optional    | input_select<br>language                        | The format is xx-XX (e.g. en-GB) see [supported language](#alexa-supported-language-and-voice) table                                             |
 | rate                  | float  | Optional    | input_number<br>alexa_prosody_rate              | min value **20** max **200**                                                                                                                     |
@@ -622,7 +630,7 @@ data:
 
 &nbsp;
 
-# [Google](#google)
+## [Google](#google)
 
 | Options            | Type   | Requirement | Default                                          | Description                                                                                       |
 | ------------------ | ------ | ----------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
@@ -694,7 +702,7 @@ data:
 
 &nbsp;
 
-# [Mobile](#mobile)
+## [Mobile](#mobile)
 
 ## Examples Mobile
 
@@ -765,11 +773,11 @@ data:
 
 &nbsp;
 
-# [Discord](#discord)
+## [Discord](#discord)
 
 &nbsp;
 
-# [Notify](#notify)
+## [Notify](#notify)
 
 ## Examples Notify
 
@@ -813,7 +821,7 @@ data:
 
 &nbsp;
 
-# [Lovelace][lovelace]
+## [Lovelace][lovelace]
 
 ## Create a card Lovelace with the help of jinja in dev-tools (for example the card for Alexa)
 
@@ -831,7 +839,7 @@ state.attributes.version|lower%}
 
 &nbsp;
 
-# Utility
+## Utility
 
 Here you find other sensors that are not strictly related to the package, but which I use in some example automations.
 
@@ -878,7 +886,7 @@ logger:
 
 &nbsp;
 
-# [Automations Examples][automation]
+## [Automations Examples][automation]
 
 ## Start
 
@@ -1036,7 +1044,7 @@ automation:
 
 &nbsp;
 
-# Scripts Examples
+## Scripts Examples
 
 ## Alarm Control Panel
 
@@ -1085,12 +1093,12 @@ script:
 
 &nbsp;
 
-# Configuration yaml Examples
+## Configuration yaml Examples
 
 <details>
 <summary>Configuration.yaml - Click to expand</summary>
 
-## TTS
+### TTS
 
 ```yaml
 tts:
@@ -1200,7 +1208,7 @@ notify:
 
 &nbsp;
 
-# FAQ
+## FAQ
 
 ## Generic
 
@@ -1219,7 +1227,7 @@ data:
     volume: 0.5
 ```
 
-## TTS
+### TTS Alexa-Google
 
 * > I get the messages, but Alexa or Google don't work
 
@@ -1281,7 +1289,7 @@ data:
 
 &nbsp;
 
-# License
+## License
 
 MIT
 
@@ -1298,7 +1306,6 @@ MIT
 [package]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/
 [secret]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/secrets.example
 [hubmain]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/centro_notifiche/hub_main.yaml
-[hubalexa]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/centro_notifiche/hub_alexa.yaml
 [hubgoogle]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/centro_notifiche/hub_google.yaml
 [hubbuild]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/centro_notifiche/hub_build_message.yml
 [automation]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/examples/hub_automations.yaml
@@ -1307,7 +1314,6 @@ MIT
 [assets]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/assets/
 [latest]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/releases/latest
 [guida1]: https://hassiohelp.eu/2019/04/18/assistente-personale-e-centro-notifiche/
-[guida2]: https://hassiohelp.eu/2019/12/25/notifer/
 [guida3]: https://hassiohelp.eu/2020/11/09/centro-notifiche-3-0-appdaemon/
 
 <!-- HassioHElp Reference -->
@@ -1328,7 +1334,6 @@ MIT
 [timedate]: https://www.home-assistant.io/integrations/time_date/
 [workday]: https://www.home-assistant.io/integrations/workday/
 [tts]: https://www.home-assistant.io/integrations/tts/
-[ttsservice]: https://www.home-assistant.io/integrations/tts/#configuration-variables
 [gtranslate]: https://www.home-assistant.io/integrations/google_translate/
 [stateobj]: https://www.home-assistant.io/docs/configuration/state_object/
 [packages]: https://www.home-assistant.io/docs/configuration/packages/#create-a-packages-folder
@@ -1340,6 +1345,7 @@ MIT
 [customalexa]: https://github.com/custom-components/alexa_media_player
 [wikialexa]: https://github.com/custom-components/alexa_media_player/wiki
 [lastalexa]: https://github.com/custom-components/alexa_media_player/wiki#creating-sensorlast_alexa
+[alexaactions]: https://github.com/keatontaylor/alexa-actions
 
 <!-- Addons -->
 
