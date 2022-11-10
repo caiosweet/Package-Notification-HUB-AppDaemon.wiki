@@ -6,4 +6,5 @@
     * [Alexa](./Examples-Alexa)
     * [Google](./Examples-Google)
     * [Mobile](./Examples-Mobile)
+    * [Other](./Examples-Other)
 * [FAQ](./FAQ)
