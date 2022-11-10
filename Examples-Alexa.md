@@ -44,7 +44,7 @@ data:
     audio: https://YOURDOMAIN.duckdns.org/local/comic.mp3
 ```
 
-### In this example, you need the [sensor.last_alexa](#Utility) and see [Amazon Sounds][amazonsounds]
+### In this example, you need the [sensor.last_alexa](./Utility#sensor-last-alexa) and see [Amazon Sounds][amazonsounds]
 
 ```yaml
 service: script.my_notify
