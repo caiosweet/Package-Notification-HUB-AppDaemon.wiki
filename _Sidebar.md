@@ -1,3 +1,4 @@
+# Wiki
 
 - [Home](./)
 - [How to install](./#Installation)
