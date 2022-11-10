@@ -4,4 +4,6 @@
 * [Lovelace test card](./Lovelace-test-cards)
 * Examples:
     * [Alexa](./Examples-Alexa)
+    * [Google](./Examples-Google)
+    * [Mobile](./Examples-Mobile)
 * [FAQ](./FAQ)
