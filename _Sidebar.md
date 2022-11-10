@@ -7,4 +7,5 @@
     * [Google](./Examples-Google)
     * [Mobile](./Examples-Mobile)
     * [Other](./Examples-Other)
+* [Utility](./Utility)
 * [FAQ](./FAQ)
