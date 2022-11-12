@@ -419,12 +419,9 @@ MIT
 
 [timedate]: https://www.home-assistant.io/integrations/time_date/
 [workday]: https://www.home-assistant.io/integrations/workday/
-[tts]: https://www.home-assistant.io/integrations/tts/
-[gtranslate]: https://www.home-assistant.io/integrations/google_translate/
-[stateobj]: https://www.home-assistant.io/docs/configuration/state_object/
+
 [packages]: https://www.home-assistant.io/docs/configuration/packages/#create-a-packages-folder
 [hacs]: https://hacs.xyz/
-[googlecloud]: https://www.home-assistant.io/integrations/google_cloud/
 
 <!-- Alexa Media Reference -->
 
@@ -435,15 +432,12 @@ MIT
 
 <!-- Addons -->
 
-[gassistant1]: https://github.com/AndBobsYourUncle/hassio-addons
-[gassistant2]: https://github.com/marcelveldt/hassio-addons-repo/tree/master/google-assistant-webserver
-[gassistant3]: https://github.com/Apipa169/Assistant-Relay-for-Hassio
 [dssvoip]: https://github.com/sdesalve/hassio-addons/tree/master/dss_voip
 
 <!-- Others & Custom Components-->
 
 [callmebot]: https://www.callmebot.com/telegram-call-api/
-[reverso]: https://github.com/rt400/ReversoTTS-HA
+
 
 <!-- Template -->
 

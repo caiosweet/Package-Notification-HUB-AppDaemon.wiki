@@ -122,3 +122,20 @@ sip_server_name: fritz.box:5060
 ```yaml
 notifier_alexa_actionable_skill_id: "" # amzn1.ask.skill.a12a1a1a-123a-1234-a123-12345678a00a
 ```
+
+<!-- Addons -->
+
+[gassistant1]: https://github.com/AndBobsYourUncle/hassio-addons
+[gassistant2]: https://github.com/marcelveldt/hassio-addons-repo/tree/master/google-assistant-webserver
+[gassistant3]: https://github.com/Apipa169/Assistant-Relay-for-Hassio
+[dssvoip]: https://github.com/sdesalve/hassio-addons/tree/master/dss_voip
+
+<!-- Home Assistant Reference -->
+
+[googlecloud]: https://www.home-assistant.io/integrations/google_cloud/
+[gtranslate]: https://www.home-assistant.io/integrations/google_translate/
+[stateobj]: https://www.home-assistant.io/docs/configuration/state_object/
+[tts]: https://www.home-assistant.io/integrations/tts/
+
+[alexaactions]: https://github.com/keatontaylor/alexa-actions
+[reverso]: https://github.com/rt400/ReversoTTS-HA
