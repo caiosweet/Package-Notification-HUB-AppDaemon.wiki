@@ -1,30 +1,39 @@
-# Welcome to the `Centro Notifiche` wiki
+Welcome to the `Centro Notifiche` wiki. Please feel free to make any changes you want and put it out.
 
-Please feel free to make any changes you want and put it out.
+# Index
 
-## Index
-
-* [What This Is](#what-this-is)
-* [What It Does](#what-it-does)
-* [How this works](#how-this-works)
-* [Requirements](#requirements)
-* [How to install](#installation)
-* [File](#file)
-  * [Secret (Configuration)](#secret)
-  * [HUB Main](#hub-main)
-  * [HUB Alexa](#hub-alexa)
-  * [HUB Google](#hub-google)
-  * [HUB Build Message](#hub-build-message)
-* [Variables Event Hub (script.my_notify)](#variables)
-  * [Alexa](#alexa)
-    * [Supported Language & Voice](#alexa-supported-language-and-voice)
-  * [Google](#google)
-  * [Mobile](#mobile)
-  * [Discord](#discord)
-  * [Notify](#notify)
-* [Configuration.yaml Examples](#configuration-yaml-examples)
+- [Index](#index)
+  - [New Features](#new-features)
+  - [What This Is](#what-this-is)
+  - [What It Does](#what-it-does)
+  - [How this works](#how-this-works)
+  - [Requirements](#requirements)
+  - [Installation](#installation)
+  - [File](#file)
+  - [Secret](#secret)
+    - [Section 1](#section-1)
+    - [Section 2](#section-2)
+  - [Hub Main](#hub-main)
+  - [Hub Alexa](#hub-alexa)
+  - [Hub Google](#hub-google)
+  - [Hub Build Message](#hub-build-message)
+      - [Credits for inspiration and mechanism](#credits-for-inspiration-and-mechanism)
+  - [Variables](#variables)
+  - [Alexa](#alexa)
+  - [Alexa supported language and Voice](#alexa-supported-language-and-voice)
+  - [Google](#google)
+  - [Mobile](#mobile)
+  - [Discord](#discord)
+  - [Notify](#notify)
+  - [Configuration yaml Examples](#configuration-yaml-examples)
+    - [TTS](#tts)
+    - [NOTIFY](#notify-1)
+  - [License](#license)
 
 &nbsp;
+
+- [AppDaemon: automazioni al massimo (IT)](https://hassiohelp.eu/2019/12/23/appdaemon-automazioni-al-massimo/)
+- [Nuovo Centro notifiche (IT)](https://hassiohelp.eu/2019/12/25/notifer/)
 
 ## New Features
 
@@ -50,7 +59,7 @@ Notification Center is a package for Home Assistant, which works together with t
 
 ## What It Does
 
-It is used to send text messages (Telegram, Push...),
+It is used to send, in one place, text messages (Telegram, Push...),
 TTS Google and Alexa, Voip notifications to you and/or your devices such as Pcs, smartphones, pads, etc.
 
 &nbsp;
@@ -58,8 +67,8 @@ TTS Google and Alexa, Voip notifications to you and/or your devices such as Pcs,
 ## How this works
 
 In summary, you send notifications with the script service ( `script.my_notify` ) via variables.
-The script creates an event in Home Assistant, with the name " `HUB` " and with all the data set in the variables.
-Appdaemon’s Notifier application, which listens to the HUB event, distributes text, audio,
+The script creates an event in Home Assistant, with the name " `notifier` " and with all the data set in the variables.
+Appdaemon’s Notifier application, which listens to the `notifier` event, distributes text, audio,
 and persistent notifications on the various devices based on the received data.
 The package must be configured with the secret file,
 essential to get the right information and avoid continuous changes in case of future updates.
@@ -158,11 +167,11 @@ Here are the entries related to the entities present in the package.
 <details>
 <summary>How to compile the secret file - Click to expand</summary>
 
-* ### Section 1
+### Section 1
 
-#### In this section there are entities read by Home Assistant
+In this section there are entities read by Home Assistant
 
-#### Input Select `Notify` [Required]
+Input Select `Notify` [Required]
 
   > For text notifications to use as Default.<br>
   > Enter your text notification services with SERVICE_NAME ( `object_id` see notes at the end)
@@ -171,152 +180,123 @@ Here are the entries related to the entities present in the package.
   > motify.telegram_caio will be "Telegram Caio" or "TELEGRAM CAIO" or "TELEGRAM Caio" (case insensitive).
 
 ```yaml
-  # (Ref. `input_select.text_notify` in `hub_main.yaml` file)
-  text_notify_hub:
-    - Telegram
-    - News
-    - Pushover
-    - Android
-    - Pushbullet
-    - Test Nome NOTIFICA
-    - Mobile App Oneplus 5t
-    - Mobile App Oneplus A5010
-  ```
+# (Ref. `input_select.text_notify` in `hub_main.yaml` file)
+text_notify_hub:
+  - Telegram
+  - News
+  - News Telegram
+  - Pushover
+  - Discord
+  - WhatsApp
+  - Pushbullet
+  - Test Nome NOTIFICA
+  - Mobile App Oneplus A5010
+  - Mobile App Macbook pro di Claudio
+  - Pushover, Telegram, Mobile App Oneplus A5010
+  - Mobile App Oneplus A5010, Telegram
+  - Telegram, Discord
+```
 
-#### Input Select `Alexa` Media Player
-
-  > Media Player Alexa to use as Default.
-  > Enter your 'media_player' and/or 'group' and/or Sensor devices with `friendly_name` .
-  > NB: If you do not have Alexa devices, you can delete the file `hub_alexa.yaml` and the code below.
-
-```yaml
-  # (Ref. `input_select.notification_media_player_alexa` in `hub_alexa.yaml`)
-  notification_media_player_alexa_hub:
-    - Sala
-    - Studio
-    - Echo Dot di Caio
-    - Gruppo Alexa
-    - Last Alexa
-  ```
-
-#### Input Select `Google` Media Player
-
-  > Media Player Google to use as Default.
-  > Enter your 'media_player' and/or 'group' and/or Sensor devices with the `friendly_name` .
-  > NB: If you do not have Google devices, you can delete the file `hub_google.yaml` and the code below.
-
-```yaml
-  # (Ref. `input_select.notification_media_player_google` in `hub_google.yaml`)
-  notification_media_player_google_hub:
-    - Red
-    - Black
-    - Black2
-    - Gruppo Casa
-    - Gruppo Google
-    - Gruppo Google Notte
-  ```
-
-* ### Section 2
+### Section 2
 
   **In this section there are other services read by the Notifier app**
   **NB: These options can be commented, deleted or set with `Null` if not used**
 
-  > Data should be entered in the following way: <br>
-  > SERVICE: SERVICE-NAME ( `object_id` see notes at the end) or SERVICE PARAMETER
-  > Examples: <br>
-  > the service " `tts.google_say` " will be set thus **`tts_google: google_say`**<br>
-  > the service " `tts.google_translate_say` " (\_default*) **`tts_google: tts.google_translate_say`**
-  > Each service uses different names and parameters and according to your configuration in configuration.yaml
-  > Check your services, for each I have also included the link for configuration and/or information
+> Data should be entered in the following way: <br>
+> SERVICE: SERVICE-NAME ( `object_id` see notes at the end) or SERVICE PARAMETER
+> Examples: <br>
+> the service " `tts.google_say` " will be set thus **`tts_google: google_say`**<br>
+> the service " `tts.google_translate_say` " (\_default*) **`tts_google: tts.google_translate_say`**
+> Each service uses different names and parameters and according to your configuration in configuration.yaml
+> Check your services, for each I have also included the link for configuration and/or information
 
-  [TTS Integration][tts] - [Google Translate][gtranslate]
-
-```yaml
-  # Services
-  tts_google: google_translate_say # or google_say or as you called the service.
-  ```
-
-  Google Assistant Addon - ([@AndBobsYourUncle][gassistant1]) ~ ([@marcelveldt][gassistant2]) ~ ([@Apipa169][gassistant3])
+[TTS Integration][tts] - [Google Translate][gtranslate]
 
 ```yaml
-  notify_google: google_assistant
-  ```
+# Services
+tts_google: google_translate_say # or google_say or as you called the service.
+```
 
-  [Google Cloud][googlecloud]
-
-```yaml
-  tts_google_cloud: google_cloud_say
-  ```
-
-  [ReversoTTS component for HomeAssistant][reverso]
+Google Assistant Addon - ([@AndBobsYourUncle][gassistant1]) ~ ([@marcelveldt][gassistant2]) ~ ([@Apipa169][gassistant3])
 
 ```yaml
-  reverso_tts: reversotts_say
-  ```
+notify_google: google_assistant
+```
 
-  [Dss Voip Notifier by @sdesalve][dssvoip] ([Gudia HassioHelp](https://hassiohelp.eu/2019/08/28/ricevere-chiamate-da-homeassistant-dss-voip-notifier/))
-
-```yaml
-  sip_server_name: fritz.box:5060
-  ```
-
-  [alexa-actions][alexaactions]
+[Google Cloud][googlecloud]
 
 ```yaml
-  notifier_alexa_actionable_skill_id: "" # amzn1.ask.skill.a12a1a1a-123a-1234-a123-12345678a00a
-  ```
+tts_google_cloud: google_cloud_say
+```
+
+[ReversoTTS component for HomeAssistant][reverso]
+
+```yaml
+reverso_tts: reversotts_say
+```
+
+[Dss Voip Notifier by @sdesalve][dssvoip] ([Gudia HassioHelp](https://hassiohelp.eu/2019/08/28/ricevere-chiamate-da-homeassistant-dss-voip-notifier/))
+
+```yaml
+sip_server_name: fritz.box:5060
+```
+
+[Alexa Actions][alexaactions] ([Wiki](https://github.com/keatontaylor/alexa-actions/wiki))
+
+```yaml
+notifier_alexa_actionable_skill_id: "" # amzn1.ask.skill.a12a1a1a-123a-1234-a123-12345678a00a
+```
 
 * ### NOTE
 
-  > entity_id - domain - [object_id][stateobj] - friendly_name
-  > For example, a device tracker of the type `device_tracker.oneplus_a5010` is thus subdivided
-  >
-  >
+> entity_id - domain - [object_id][stateobj] - friendly_name
+> For example, a device tracker of the type `device_tracker.oneplus_a5010` is thus subdivided
+>
+
+```
+device_tracker.oneplus_a5010
+\____________/.\___________/
+      ^       ^       ^
+      |       |       |
+   domain +  dot  + object_id = entity_id (device_tracker.oneplus_a5010)
+```
+
+>
+> Format: `<domain>.<object_id>` . Example: light.kitchen is an entity_id. Normally the dot identifies an entity_id.
+> It is often confused with the "name" of the entity `object_id>` and the descriptive name `friendly_name`
+
+> A descriptive name is something that a human being can easily read and remember ; O)
+> instead of a numerical code or address and/or identifier.
+> An entity_id that corresponds to " `light.kitchen` " may have as its descriptive name " `Chandelier Kitchen` "
+> and as the name of the entity_id (better known as the object ID) " `kitchen` ".
+> entity_id must always be written in lowercase, with the underscore instead of space and the point of division between domain and object.
+
+
+
+Lists can be written in one of the following ways:
 
 ```yaml
-  > device_tracker.oneplus_a5010
-  > \____________/.\___________/
-  > ^       ^       ^
-  > |       |       |
-  > domain +  dot  + object_id = entity_id (device_tracker.oneplus_a5010)
-  > ```
+# Modo 1
+notification_media_player_alexa_hub: [
+  "Sala",
+  "Studio",
+  "Gruppo Alexa",
+  "Last Alexa"
+]
 
-  >
-  > Format: `domain>. object_id>` . Example: light.kitchen is an entity_id. Normally the dot identifies an entity_id.
-  > It is often confused with the "name" of the entity `object_id>` and the descriptive name `friendly_name`
-
-  > A descriptive name is something that a human being can easily read and remember ; O)
-  > instead of a numerical code or address and/or identifier.
-  > An entity_id that corresponds to " `light.kitchen` " may have as its descriptive name " `Chandelier Kitchen` "
-  > and as the name of the entity_id (better known as the object ID) " `kitchen` ".
-  > entity_id must always be written in lowercase, with the underscore instead of space and the point of division between domain and object.
-
-  Lists can be written in one of the following ways:
-
-  
-
-```yaml
-  # Modo 1
-  notification_media_player_alexa_hub: [
-    "Sala",
-    "Studio",
-    "Gruppo Alexa",
-    "Last Alexa"
-  ]
-
-  # Modo 2
-  notification_media_player_alexa_hub:
-    - Sala
-    - Studio
-    - Gruppo Alexa
-    - Last Alexa
+# Modo 2
+notification_media_player_alexa_hub:
+  - Sala
+  - Studio
+  - Gruppo Alexa
+  - Last Alexa
   ```
 
   </details>
 
 ## [Hub Main][hubmain]
 
-This is the main file needed to create the HUB event via the my_notify script ( `script.my_notify` ).
+This is the main file needed to create the `notifier` event via the my_notify script ( `script.my_notify` ).
 Contains numerous entities, from sensors to calculate the time of day,
 to the sensor for DND (Do Not Disturb), to the various switches to control
 priority of messages, text, tts, holidays and more.
@@ -393,7 +373,7 @@ saving useless entities in the system.
 <details>
 <summary>Some Examples - Click to expand</summary>
 
-#### Credits for inspiration and mechanics
+#### Credits for inspiration and mechanism
 
 [Janet (The Good Place) (@Lentron)][lentron]
 
@@ -417,49 +397,49 @@ saving useless entities in the system.
 > parameter but only the `message` the notification center will use all the default settings that we have set in the frontend. I'll leave you a list
 > Complete with the parameters and their operation
 
-| Options       | Type           | Requirement | Default                           | Description |
-| ------------- | -------------- | ----------- | --------------------------------- | ----------- |
-| message       | string         | Required    |                                   | Message to be sent. |
-| title         | string         | Optional    | None                              | Title for text notifications |
-| [Notify](#notify) | string<br>bool | Optional    | input_select<br>text_notify       | **0**, **False**, **Off**, **No**<br>does not send the text notification.<br>**Notify name or entity_id** <br> send notification to a device other than the default one. <br> Multiple notification service is allowed |
-| caption       | string         | Optional    | Message                           | Text other than `message` |
-| image         | string         | Optional    |                               | The file to attach to message or remote path to an image. |
-| link          | string         | Optional    |                               | Add link in text notification [Example HassioHelp](https://hassiohelp.eu/). |
-| called_number | int            | Optional    | input_text<br>phone_called_number | telephone number [DssVoip][dssvoip]<br>username o number [CallMeBot][callmebot]<br>if different from default. |
-| priority      | bool           | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>by-pass DND (do not disturb) and all switches or booleans. |
-| no_show       | bool           | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>disables persistent notification. |
-| location      | string         | Optional    | All                               | **home**: send notification only if at home. <br> **not_home**: send notification only if you are away from home. |
-| [Alexa](#alexa)         | bool/dict      | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>enable alexa and send the main message.<br>[Other parameters see below in dictionary mode](#alexa) |
-| [Google](#google)        | bool/dict      | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>enable google and send the main message.<br>[Other parameters see below in dictionary mode](#google) |
-| [Mobile](#mobile)        | dict           | Optional    | False                             | **All data under**<br>[Mobile App](https://companion.home-assistant.io/) |
-| [Discord](#discord)        | dict           | Optional    | False                             | **All data under**<br>[Discord](https://www.home-assistant.io/integrations/discord/) |
+| Options             | Type           | Requirement | Default                           | Description                                                                                                                                                                                                            |
+| ------------------- | -------------- | ----------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| message             | string         | Required    |                                   | Message to be sent.                                                                                                                                                                                                    |
+| title               | string         | Optional    | None                              | Title for text notifications                                                                                                                                                                                           |
+| [Notify](#notify)   | string<br>bool | Optional    | input_select<br>text_notify       | **0**, **False**, **Off**, **No**<br>does not send the text notification.<br>**Notify name or entity_id** <br> send notification to a device other than the default one. <br> Multiple notification service is allowed |
+| caption             | string         | Optional    | Message                           | Text other than `message`                                                                                                                                                                                              |
+| image               | string         | Optional    |                                   | The file to attach to message or remote path to an image.                                                                                                                                                              |
+| link                | string         | Optional    |                                   | Add link in text notification [Example HassioHelp](https://hassiohelp.eu/).                                                                                                                                            |
+| called_number       | int            | Optional    | input_text<br>phone_called_number | telephone number [DssVoip][dssvoip]<br>username o number [CallMeBot][callmebot]<br>if different from default.                                                                                                          |
+| priority            | bool           | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>by-pass DND (do not disturb) and all switches or booleans.                                                                                                                         |
+| no_show             | bool           | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>disables persistent notification.                                                                                                                                                  |
+| location            | string         | Optional    | All                               | **home**: send notification only if at home. <br> **not_home**: send notification only if you are away from home.                                                                                                      |
+| [Alexa](#alexa)     | bool/dict      | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>enable alexa and send the main message.<br>[Other parameters see below in dictionary mode](#alexa)                                                                                 |
+| [Google](#google)   | bool/dict      | Optional    | False                             | **1**, **True**, **On**, **Yes**<br>enable google and send the main message.<br>[Other parameters see below in dictionary mode](#google)                                                                               |
+| [Mobile](#mobile)   | dict           | Optional    | False                             | **All data under**<br>[Mobile App](https://companion.home-assistant.io/)                                                                                                                                               |
+| [Discord](#discord) | dict           | Optional    | False                             | **All data under**<br>[Discord](https://www.home-assistant.io/integrations/discord/)                                                                                                                                   |
 
 &nbsp;
 
 ## [Alexa](#alexa)
 
-| Options               | Type   | Requirement | Default                                         | Description |
-| --------------------- | ------ | ----------- | ----------------------------------------------- | ----------- |
-| mode                  | bool   | Optional    | False                                           | **1**, **True**, **On**, **Yes**<br>Useful to use as a [switch](#how-to-use-mode) with templates. |
-| message_tts / message | string | Optional    | Main message                                    | For alexa you can also use message instead of message_tts<br>overwrites the main message anyway and does not pass to the build message template. |
-| media_player          | string | Optional    | input_select<br>notification_media_player_alexa | **entity_id**,**friendly_name** or both, <br>for media player, sensor or group.<br>(es. Last Alexa, Studio, media_player.sala)                   |
-| volume                | float  | Optional    | None                                            | Set the volume to a value between 0 and 1 (e.g. 0.3)                                                                                             |
-| method                | string | Optional    | input_select<br>default_alexa_method            | all, speak                                                                                                                                       |
-| type                  | string | Optional    | input_select<br>default_alexa_type              | tts, announce, push, dropin, dropin_notification                                                                                                 |
-| title                 | string | Optional    | None                                            | Title for the push service (not valid for dropin notification)                                                                                   |
-| push                  | bool   | Optional    | False                                           | **1**, **True**, **On**, **Yes**<br>Send a push notification in addition to the tts message                                                      |
-| wait_time             | float  | Optional    | input_number<br>tts_wait_time                   | Estimated time to end the message before moving on to the next.<br>Value expressed in seconds (e.g. -2 or 8)                                     |
-| ssml                  | bool   | Optional    | input_boolean<br>alexa_ssml                     | **1**, **True**, **On**, **Yes**<br>By-pass switch SSML. Turn on or off ssml [SSML][ssml] mode                                                   |
-| audio                 | string | Optional    | None                                            | Audio file to play. [see below examples Alexa](#examples-alexa)                                                                                  |
-| language              | string | Optional    | input_select<br>language                        | The format is xx-XX (e.g. en-GB) see [supported language](#alexa-supported-language-and-voice) table                                             |
-| rate                  | float  | Optional    | input_number<br>alexa_prosody_rate              | min value **20** max **200**                                                                                                                     |
-| pitch                 | float  | Optional    | input_number<br>alexa_prosody_pitch             | min value **-33.3** max **50**                                                                                                                   |
-| ssml_volume           | float  | Optional    | input_number<br>alexa_prosody_volume            | min value **-50** max **4.08**                                                                                                                   |
-| voice                 | string | Optional    | input_select<br>alexa_voice                     | See supported voice-id table                                                                                                                     |
-| whisper               | bool   | Optional    | False                                           | **1**, **True**, **On**, **Yes**<br>whispers                                                                                                     |
-| notifier              | string | Optional    | alexa_media                                     | Alexa services                                                                                                                                   |
-| media_content_id      | string | Optional    | None                                            | Es. amzn_sfx_doorbell_chime_01, Alexa. GoodMorning. Play                                                                                           |
-| media_content_type    | string | Optional    | None                                            | sound, sequence, image, TUNEIN, AMAZON_MUSIC, SPOTIFY, APPLE_MUSIC ...                                                                           |
+| Options               | Type        | Requirement | Default      | Description                                                                                                                  |
+| --------------------- | ----------- | ----------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| mode                  | bool        | Optional    | False        | Useful to use as a switch with templates.                                                                                    |
+| message_tts / message | string      | Optional    | Main message | For alexa you can also use message, overwrites the main message anyway and does not pass to the build message template.      |
+| media_player          | string/list | Optional    | selected     | **entity_id**, **friendly_name** or **both**, for media player, sensor or group. (es. Last Alexa, Studio, media_player.sala) |
+| volume                | float       | Optional    | 0.1          | Set the volume to a value between 0 and 1 (e.g. 0.3)                                                                         |
+| method                | string      | Optional    | all          | all, speak                                                                                                                   |
+| type                  | string      | Optional    | tts          | tts, announce, push, dropin_notification or dropin                                                                           |
+| title                 | string      | Optional    | Main title   | Title for the push service (not valid for dropin notification)                                                               |
+| push                  | bool        | Optional    | False        | Send a push notification in addition to the tts message                                                                      |
+| wait_time             | float       | Optional    | 0            | Estimated time to end the message before moving on to the next.<br>Value expressed in seconds (e.g. -2 or 8)                 |
+| ssml                  | bool        | Optional    | off          | By-pass switch SSML. Turn on or off ssml [SSML][ssml] mode                                                                   |
+| audio                 | string      | Optional    | None         | Audio file to play.                                                                                                          |
+| language              | string      | Optional    | it-IT        | The format is xx-XX (e.g. en-GB) see [supported language](#alexa-supported-language-and-voice) table                         |
+| rate                  | float       | Optional    | 100            | min value **20** max **200**                                                                                                 |
+| pitch                 | float       | Optional    | 0            | min value **-33.3** max **50**                                                                                               |
+| ssml_volume           | float       | Optional    | 0            | min value **-50** max **4.08**                                                                                               |
+| voice                 | string      | Optional    | Alexa        | See supported voice-id table                                                                                                 |
+| whisper               | bool        | Optional    | False        | whispers                                                                                                                     |
+| notifier              | string      | Optional    | alexa_media  | Alexa services                                                                                                               |
+| media_content_id      | string      | Optional    | None         | Es. amzn_sfx_doorbell_chime_01, Alexa. GoodMorning. Play                                                                     |
+| media_content_type    | string      | Optional    | None         | sound, sequence, image, TUNEIN, AMAZON_MUSIC, SPOTIFY, APPLE_MUSIC ...                                                       |
 
 ## Alexa supported language and Voice
 
@@ -488,14 +468,14 @@ saving useless entities in the system.
 
 ## [Google](#google)
 
-| Options            | Type   | Requirement | Default                                          | Description                                                                                       |
-| ------------------ | ------ | ----------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
-| mode               | bool   | Optional    | Optional                                         | **1**, **True**, **On**, **Yes**<br>Useful to use as a [switch](#how-to-use-mode) with templates. |
-| message_tts        | string | Optional    | Message                                          | Alternative message to the main one                                                               |
-| media_player       | string | Optional    | input_select<br>notification_media_player_google | **entity_id** (comma separated list).                                                             |
-| volume             | float  | Optional    | None                                             | Volume with a value between 0 to 1 (e.g. 0.9)                                                     |
-| media_content_id   | float  | Optional    | None                                             | xxxxxxx                                                                                           |
-| media_content_type | string | Optional    | None                                             | xxxxxxx                                                                                           |
+| Options            | Type   | Requirement | Default      | Description                                   |
+| ------------------ | ------ | ----------- | ------------ | --------------------------------------------- |
+| mode               | bool   | Optional    | Optional     | Useful to use as a switch with templates.     |
+| message            | string | Optional    | Main Message | Alternative message to the main one           |
+| media_player       | string | Optional    | -            | **entity_id** (comma separated list).         |
+| volume             | float  | Optional    | None         | Volume with a value between 0 to 1 (e.g. 0.9) |
+| media_content_id   | float  | Optional    | None         | xxxxxxx                                       |
+| media_content_type | string | Optional    | None         | xxxxxxx                                       |
 
 &nbsp;
 
@@ -548,7 +528,7 @@ tts:
       - small-bluetooth-speaker-class-device
 ```
 
-## NOTIFY
+### NOTIFY
 
 > In order to better manage the various notification services, it is recommended to use the service name and optionally a specific name.
 > Why this? Because, for example, the service for sending an image can change from one notification service to another.
