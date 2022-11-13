@@ -3,12 +3,12 @@
 - [Home](./)
 - [Requirements](./#requirements)
 - [How to install](./#Installation)
+- [New Features](./New-Features)
 - File:
   - [Secret](./Secret)
   - [Hub Main](./Hub-Main)
   - [Hub Alexa](./Hub-Alexa)
   - [Hub Google](./Hub-Google)
-  - [New Features](./New-Features)
 - Examples:
   - [Alexa](./Examples-Alexa)
   - [Google](./Examples-Google)
