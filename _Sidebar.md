@@ -1,9 +1,14 @@
 # Wiki
 
 - [Home](./)
+- [Requirements](./#requirements)
 - [How to install](./#Installation)
-- [Secret](./Secret)
-- [New Features](./New-Features)
+- File:
+  - [Secret](./Secret)
+  - [Hub Main](./Hub-Main)
+  - [Hub Alexa](./Hub-Alexa)
+  - [Hub Google](./Hub-Google)
+  - [New Features](./New-Features)
 - Examples:
   - [Alexa](./Examples-Alexa)
   - [Google](./Examples-Google)
@@ -12,6 +17,6 @@
   - [Automation](./Examples-Automation)
   - [Script](./Examples-Script)
   - [Integration](./Examples-Integration)
-- [[Utility]]
+- [Utility](./Utility)
   - [Lovelace test card](./Lovelace-test-cards)
 - [[FAQ]]

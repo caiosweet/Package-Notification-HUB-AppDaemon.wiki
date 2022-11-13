@@ -23,9 +23,6 @@ Welcome to the `Centro Notifiche` wiki. Please feel free to make any changes you
 
 &nbsp;
 
-- [AppDaemon: automazioni al massimo (IT)](https://hassiohelp.eu/2019/12/23/appdaemon-automazioni-al-massimo/)
-- [Nuovo Centro notifiche (IT)](https://hassiohelp.eu/2019/12/25/notifer/)
-
 ## What This Is
 
 Notification Center is a package for Home Assistant, which works together with the [Notifier][notifier] App in [AppDaemon][appdaemon].
@@ -280,27 +277,27 @@ data:
 
 **N.B.** Valid boolean value can be **1**, **True**, **On**, **Yes** or **0**, **False**, **Off**, **No**, even in lowercase letters.
 
-| Name          | Type        | Default  | Description                                                                                                                      |
-| ------------- | ----------- | -------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| title         | string      | None     | Title for text notifications                                                                                                     |
-| message       | string      | Greeting | Message to be sent. Including build message template.                                                                            |
-| target        | -           | None     | Not yet implemented :-/                                                                                                          |
-| called_number | string      | default  | Telephone number for [DssVoip][dssvoip] or username/number for [CallMeBot][callmebot].                                           |
-| caption       | string      | Message  | Comment accompanying an image. If missing, `message` is used.                                                                    |
-| html          | bool        | False    | True, format text in HTML instead of markdown.                                                                                   |
-| image         | string      | None     | The local path of an image to attach to the notification or a url.                                                               |
-| link          | string      | None     | A web address to attach to the text notification. Will not be considered by TTS.                                                 |
-| location      | string      | None     | Send notification only if you are at home (**home**) or away (**not_home**).                                                     |
-| no_show       | bool        | False    | True, disables persistent notification.                                                                                          |
-| notify        | bool/string | default  | The notify service to send the notification. Multiple notification service is allowed, comma-separated. False not to send.       |
-| priority      | bool        | False    | True, by-pass DND (do not disturb).                                                                                              |
-| alexa         | bool/dict   | None     | True, enable Alexa and send the main message. [Other parameters see below in dictionary mode](#alexa).                           |
-| google        | bool/dict   | None     | True, enable Google and send the main message. [Other parameters see below in dictionary mode](#google).                         |
-| discord       | dict        | None     | All data under [Discord](https://www.home-assistant.io/integrations/discord/).                                                   |
-| mobile        | dict        | None     | All data under [Mobile App](https://companion.home-assistant.io/).                                                               |
-| pushover      | dict        | None     | All data under [Pushover](https://www.home-assistant.io/integrations/pushover/).                                                 |
-| telegram      | dict        | None     | All data under [Telegram](https://www.home-assistant.io/integrations/telegram/).                                                 |
-| whatsapp      | dict        | None     | All data under [whatsapp addon](https://github.com/giuseppecastaldo/ha-addons/tree/main/whatsapp_addon) (whatsapp.send_message). |
+| Name          | Type        | Default  | Description                                                                                                                |
+| ------------- | ----------- | -------- | -------------------------------------------------------------------------------------------------------------------------- |
+| title         | string      | None     | Title for text notifications                                                                                               |
+| message       | string      | Greeting | Message to be sent. Including build message template.                                                                      |
+| target        | -           | None     | Not yet implemented :-/                                                                                                    |
+| called_number | string      | default  | Telephone number for [DssVoip][dssvoip] or username/number for [CallMeBot][callmebot].                                     |
+| caption       | string      | Message  | Comment accompanying an image. If missing, `message` is used.                                                              |
+| html          | bool        | False    | True, format text in HTML instead of markdown.                                                                             |
+| image         | string      | None     | The local path of an image to attach to the notification or a url.                                                         |
+| link          | string      | None     | A web address to attach to the text notification. Will not be considered by TTS.                                           |
+| location      | string      | None     | Send notification only if you are at home (**home**) or away (**not_home**).                                               |
+| no_show       | bool        | False    | True, disables persistent notification.                                                                                    |
+| notify        | bool/string | default  | The notify service to send the notification. Multiple notification service is allowed, comma-separated. False not to send. |
+| priority      | bool        | False    | True, by-pass DND (do not disturb).                                                                                        |
+| alexa         | bool/dict   | None     | True, enable Alexa and send the main message. [Other parameters see below in dictionary mode](#alexa).                     |
+| google        | bool/dict   | None     | True, enable Google and send the main message. [Other parameters see below in dictionary mode](#google).                   |
+| discord       | dict        | None     | All data under [Discord][discord].                                                                                         |
+| mobile        | dict        | None     | All data under [Mobile App][mobile_app].                                                                                   |
+| pushover      | dict        | None     | All data under [Pushover][pushover].                                                                                       |
+| telegram      | dict        | None     | All data under [Telegram][telegram].                                                                                       |
+| whatsapp      | dict        | None     | All data under [Whatsapp addon][whatsapp_addon] (whatsapp.send_message).                                                   |
 
 &nbsp;
 
@@ -308,26 +305,26 @@ data:
 
 | Options            | Type        | Default      | Description                                                                                                   |
 | ------------------ | ----------- | ------------ | ------------------------------------------------------------------------------------------------------------- |
-| mode               | bool        | False        | Useful to use as a switch with templates.                                                                     |
 | message            | string      | Main message | You can also use message, overwrites the main message anyway and does not pass to the build message template. |
-| media_player       | string/list | selected     | **entity_id**, **friendly_name** or **both**, for media player, sensor or group.                              |
+| media_player       | string/list | group        | **entity_id**, **friendly_name** or **both**, for media player, sensor or group. (comma separated list)       |
 | volume             | float       | 0.1          | Set the volume to a value between 0 and 1 (e.g. 0.3)                                                          |
 | method             | string      | all          | all, speak.                                                                                                   |
 | type               | string      | tts          | tts, announce, push, dropin_notification or dropin, it's the same.                                            |
 | title              | string      | Main title   | Title for the push service (not valid for dropin notification).                                               |
 | push               | bool        | False        | Send a push notification in addition to the tts message.                                                      |
-| wait_time          | float       | 0            | Estimated time to end the message before moving on to the next. Value expressed in seconds (e.g. -2 or 8).    |
-| ssml               | bool        | off          | By-pass switch SSML. Turn on-off ssml [SSML][ssml] mode.                                                      |
+| wait_time          | float       | 3.0          | Estimated time to finish the message before moving on to the next. Value expressed in seconds (e.g. -2 or 8). |
+| ssml               | bool        | off          | By-pass switch SSML. Turn on-off automatic [SSML][ssml] mode.                                                 |
 | audio              | string      | None         | Audio file to play.                                                                                           |
 | language           | string      | it-IT        | The format is xx-XX (e.g. en-GB) see [supported language](#alexa-supported-language-and-voice) table.         |
-| rate               | float       | 100          | min value **20** max **200**.                                                                                 |
-| pitch              | float       | 0            | min value **-33.3** max **50**.                                                                               |
-| ssml_volume        | float       | 0            | min value **-50** max **4.08**.                                                                               |
-| voice              | string      | Alexa        | See supported voice-id table.                                                                                 |
-| whisper            | bool        | False        | Whispers.                                                                                                     |
+| rate               | float       | 100          | Modify the rate of the speech. min value **20** max **200**.                                                  |
+| pitch              | float       | 0.0          | Raise or lower the tone (pitch) of the speech. min value **-33.3** max **50**.                                |
+| ssml_volume        | float       | 0.0          | Change the volume for the speech. min value **-50** max **4.08**.                                             |
+| voice              | string      | Alexa        | Speak the text with the specified Amazon Polly voice. See supported voice-id table.                           |
+| whisper            | bool        | False        | Applies a whispering effect to the speech. If true, activate ssml automatically.                              |
 | notifier           | string      | alexa_media  | Alexa services.                                                                                               |
-| media_content_id   | string      | None         | Es. amzn_sfx_doorbell_chime_01, Alexa. GoodMorning. Play.                                                     |
+| media_content_id   | string      | None         | Ex. amzn_sfx_doorbell_chime_01, Alexa. GoodMorning. Play...                                                   |
 | media_content_type | string      | None         | sound, sequence, image, TUNEIN, AMAZON_MUSIC, SPOTIFY, APPLE_MUSIC...                                         |
+| mode               | bool        | False        | Useful to use as a switch with templates.                                                                     |
 | priority           | bool        | False        | By-pass Alexa switch and dnd.                                                                                 |
 
 ### Alexa supported language and Voice
@@ -361,15 +358,15 @@ data:
 
 ## [Google](#google)
 
-| Options            | Type        | Default      | Description                                   |
-| ------------------ | ----------- | ------------ | --------------------------------------------- |
-| mode               | bool        | Optional     | Useful to use as a switch with templates.     |
-| message            | string      | Main Message | Alternative message to the main one           |
-| media_player       | string/list | -            | **entity_id** (comma separated list).         |
-| volume             | float       | None         | Volume with a value between 0 to 1 (e.g. 0.9) |
-| media_content_id   | float       | None         | xxxxxxx                                       |
-| media_content_type | string      | None         | xxxxxxx                                       |
-| priority           | bool        | False        | By-pass Alexa switch and dnd.                 |
+| Options            | Type        | Default      | Description                                                                                     |
+| ------------------ | ----------- | ------------ | ----------------------------------------------------------------------------------------------- |
+| message            | string      | Main Message | Alternative message to the main one                                                             |
+| media_player       | string/list | selected     | **entity_id**, **friendly_name** or **both**, for media player or group.(comma separated list). |
+| volume             | float       | None         | Volume with a value between 0 to 1 (e.g. 0.9)                                                   |
+| media_content_id   | float       | None         | xxxxxxx                                                                                         |
+| media_content_type | string      | None         | xxxxxxx                                                                                         |
+| mode               | bool        | Optional     | Useful to use as a switch with templates.                                                       |
+| priority           | bool        | False        | By-pass Alexa switch and dnd.                                                                   |
 
 [See Examples Google](./Examples-Google)
 
@@ -400,6 +397,7 @@ MIT
 [assets]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/assets/
 [latest]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/releases/latest
 [guida1]: https://hassiohelp.eu/2019/04/18/assistente-personale-e-centro-notifiche/
+[guida2]: https://hassiohelp.eu/2019/12/25/notifer/
 [guida3]: https://hassiohelp.eu/2020/11/09/centro-notifiche-3-0-appdaemon/
 
 <!-- HassioHElp Reference -->
@@ -419,9 +417,11 @@ MIT
 
 [timedate]: https://www.home-assistant.io/integrations/time_date/
 [workday]: https://www.home-assistant.io/integrations/workday/
-
 [packages]: https://www.home-assistant.io/docs/configuration/packages/#create-a-packages-folder
-[hacs]: https://hacs.xyz/
+[discord]: https://www.home-assistant.io/integrations/discord/
+[mobile_app]: https://companion.home-assistant.io/
+[pushover]: https://www.home-assistant.io/integrations/pushover/
+[telegram]: https://www.home-assistant.io/integrations/telegram/
 
 <!-- Alexa Media Reference -->
 
@@ -433,10 +433,12 @@ MIT
 <!-- Addons -->
 
 [dssvoip]: https://github.com/sdesalve/hassio-addons/tree/master/dss_voip
+[whatsapp_addon]: https://github.com/giuseppecastaldo/ha-addons/tree/main/whatsapp_addon
 
 <!-- Others & Custom Components-->
 
 [callmebot]: https://www.callmebot.com/telegram-call-api/
+[hacs]: https://hacs.xyz/
 
 
 <!-- Template -->
