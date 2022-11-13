@@ -1,10 +1,17 @@
 # FAQ
 
-## Generic
+- [FAQ](#faq)
+    - [Generic](#generic)
+    - [TTS Alexa-Google](#tts-alexa-google)
+    - [Phone Manager](#phone-manager)
+    - [User Interface](#user-interface)
+    - [Notify Telegram](#notify-telegram)
 
-* > How can I quickly try sending notifications?
+### Generic
 
-  From the development tools select script.my_notify and enter the parameters.
+> How can I quickly try sending notifications?
+
+From the development tools select script.my_notify and enter the parameters.
 
 ```yaml
 service: script.my_notify
@@ -19,9 +26,9 @@ data:
 
 ### TTS Alexa-Google
 
-* > I get the messages, but Alexa or Google don't work
+> I get the messages, but Alexa or Google don't work
 
-  Please check first if Alexa and Google services works, sending a message from dev-tools.
+Please check first if Alexa and Google services works, sending a message from dev-tools.
 
 ```yaml
 # Alexa service
@@ -45,9 +52,9 @@ data:
 
 ```
 
-  Please! Check the secret file carefully and make sure the services are correct.
+Please! Check the secret file carefully and make sure the services are correct.
 
-  For Alexa, if the service work, try sending this message from dev-tools using scrript.my_notify
+For Alexa, if the service work, try sending this message from dev-tools using scrript.my_notify
 
 ```yaml
 service: script.my_notify
@@ -58,21 +65,22 @@ data:
     media_player: test
 ```
 
-## Phone Manager
+### Phone Manager
 
-* > When I try to forward a call with callmebot I get an error in the log: `Error in phone notification`
+> When I try to forward a call with callmebot I get an error in the log: `Error in phone notification`
 
-  You need to authorize CallMeBot to contact you **[here](https://api2.callmebot.com/txt/auth.php)**. This is required to avoid spam.
+You need to authorize CallMeBot to contact you **[here](https://api2.callmebot.com/txt/auth.php)**. This is required to avoid spam.
 
-## User Interface
+### User Interface
 
-* > Assistant name status unknown. I can’t write to the input_text.
+> Assistant name status unknown. I can’t write to the input_text.
 
-  Click on the left icon, popup window will open, write the name here.
-  Alternative, go to the /developer-tools/state (in the left menu) search input_text.personal_assistant_name,
-  write the name in state and then click Set State.
+Click on the left icon, popup window will open, write the name here.
+Alternative, go to the /developer-tools/state (in the left menu) search input_text.personal_assistant_name,
+write the name in state and then click Set State.
 
-## Notify Telegram
+### Notify Telegram
 
-* > With the telegram service, I do not receive the images.
-  > You did not put the telegram name in the notification service. Please look [Configuration.yaml Examples](#configuration-yaml-examples).
+> With the telegram service, I do not receive the images.
+
+You did not put the telegram name in the notification service. Please look [Configuration.yaml Examples](#configuration-yaml-examples).

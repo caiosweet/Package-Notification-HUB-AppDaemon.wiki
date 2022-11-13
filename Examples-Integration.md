@@ -1,7 +1,10 @@
-
 # Integration Examples
 
-## NOTIFY
+- [Integration Examples](#integration-examples)
+    - [NOTIFY](#notify)
+    - [TTS](#tts)
+
+### NOTIFY
 
 > In order to better manage the various notification services, it is recommended to use the service name and optionally a specific name.
 > Why this? Because, for example, the service for sending an image can change from one notification service to another.
@@ -84,7 +87,7 @@ notify:
       apikey: !secret whatsapp_apikey
 ```
 
-## TTS
+### TTS
 
 ```yaml
 tts:

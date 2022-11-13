@@ -53,7 +53,7 @@ Before installing this package, you must install the following requirements.
 
 * [AppDaemon][appdaemon] - [Addon][addon-ad]
 * [Notifier][notifier] _([Guida HassioHelp][hh_appdaemon])_
-* [Home Assistant Community Store][hacs] _([Gudia HassioHelp][hh_hacs])_
+* [Home Assistant Community Store][hacs] _([Guida HassioHelp][hh_hacs])_
 * [Person Integration](https://www.home-assistant.io/integrations/person/), [Device tracker platform](https://www.home-assistant.io/integrations/device_tracker/)
 * [Sensor Time & Date][timedate]
 
@@ -326,6 +326,7 @@ data:
 | media_content_type | string      | None         | sound, sequence, image, TUNEIN, AMAZON_MUSIC, SPOTIFY, APPLE_MUSIC...                                         |
 | mode               | bool        | False        | Useful to use as a switch with templates.                                                                     |
 | priority           | bool        | False        | By-pass Alexa switch and dnd.                                                                                 |
+| event_id           | string      | None         | [Alexa Actions custom skill][alexaactions].                                                                   |
 
 ### Alexa supported language and Voice
 
@@ -358,15 +359,15 @@ data:
 
 ## [Google](#google)
 
-| Options            | Type        | Default      | Description                                                                                     |
-| ------------------ | ----------- | ------------ | ----------------------------------------------------------------------------------------------- |
-| message            | string      | Main Message | Alternative message to the main one                                                             |
-| media_player       | string/list | selected     | **entity_id**, **friendly_name** or **both**, for media player or group.(comma separated list). |
-| volume             | float       | None         | Volume with a value between 0 to 1 (e.g. 0.9)                                                   |
-| media_content_id   | float       | None         | xxxxxxx                                                                                         |
-| media_content_type | string      | None         | xxxxxxx                                                                                         |
-| mode               | bool        | Optional     | Useful to use as a switch with templates.                                                       |
-| priority           | bool        | False        | By-pass Alexa switch and dnd.                                                                   |
+| Options            | Type        | Default      | Description                                   |
+| ------------------ | ----------- | ------------ | --------------------------------------------- |
+| message            | string      | Main Message | Alternative message to the main one           |
+| media_player       | string/list | selected     | **entity_id** comma separated list.           |
+| volume             | float       | None         | Volume with a value between 0 to 1 (e.g. 0.9) |
+| media_content_id   | float       | None         | xxxxxxx                                       |
+| media_content_type | string      | None         | xxxxxxx                                       |
+| mode               | bool        | Optional     | Useful to use as a switch with templates.     |
+| priority           | bool        | False        | By-pass Alexa switch and dnd.                 |
 
 [See Examples Google](./Examples-Google)
 

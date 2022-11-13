@@ -1,6 +1,6 @@
 ## Scripts Examples
 
-## Alarm Control Panel
+### Alarm Control Panel
 
 ```yaml
 script:
@@ -21,7 +21,7 @@ script:
             voice: Matthew
 ```
 
-## How to use `mode`
+### How to use `mode`
 
 ```yaml
 script:
@@ -39,7 +39,7 @@ script:
             messaggio con audio condizionato
           alexa:
             mode: "{{vocale}}"
-            message_tts: >-
+            message: >-
               test 2 messaggio con audio condizionato
             type: announce
             media_player: last alexa

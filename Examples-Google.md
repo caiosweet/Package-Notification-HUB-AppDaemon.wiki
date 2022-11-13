@@ -1,6 +1,15 @@
 ## Examples Google
 
-### (Google Boolean option) Activate `google:` TTS and send the same message as the text notifications
+- [Examples Google](#examples-google)
+  - [Google Boolean option](#google-boolean-option)
+  - [Media player list](#media-player-list)
+  - [Send separate messages for TTS and Text notifications](#send-separate-messages-for-tts-and-text-notifications)
+  - [Send a custom message only for Google](#send-a-custom-message-only-for-google)
+  - [Mode](#mode)
+  - [Priority](#priority)
+
+### Google Boolean option
+Activate Google and send the same message as the text notifications.
 
 ```yaml
 service: script.my_notify
@@ -9,13 +18,13 @@ data:
   google: true
 ```
 
-### (Google Dictonary options) Send a custom message for multiple Google player and set volume
+### Media player list
 
 ```yaml
 service: script.my_notify
 data:
   google:
-    message_tts: test more Google.
+    message: test more Google.
     media_player: media_player.red,media_player.black2
     volume: 0.5
 ```
@@ -28,19 +37,19 @@ data:
   notify: telegram
   message: Message only for telegram
   google:
-    message_tts: Message only for Google.
+    message: Message only for Google.
     media_player: media_player.red
     volume: 0.6
 ```
 
-### Activate `google:` and send a custom message only for Google
+### Send a custom message only for Google
 
 ```yaml
 service: script.my_notify
 data:
   notify: 0
   google:
-    message_tts: Speek only Google.
+    message: Speek only Google.
     volume: 0.6
 ```
 
@@ -52,3 +61,23 @@ data:
   google: true
 ```
 
+### Mode
+
+```yaml
+service: script.my_notify
+data:
+  google:
+    mode: "{{is_state('sun.sun', 'above_horizon')}}"
+    message: "message test with condition"
+```
+
+### Priority
+
+```yaml
+service: script.my_notify
+data:
+  notify: false
+  google:
+    priority: true
+    message: This message will always play
+```

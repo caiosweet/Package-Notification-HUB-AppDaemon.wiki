@@ -1,5 +1,11 @@
 ## Examples Mobile
 
+- [Examples Mobile](#examples-mobile)
+  - [Mobile notification with TTS - Mode 1](#mobile-notification-with-tts---mode-1)
+  - [Mobile notification with TTS - Mode 2](#mobile-notification-with-tts---mode-2)
+  - [Mobile critical notification](#mobile-critical-notification)
+  - [Mobile actionable notifications](#mobile-actionable-notifications)
+
 ### Mobile notification with TTS - Mode 1
 
 ```yaml
@@ -7,7 +13,7 @@ service: script.my_notify
 data:
   title: Attenzione casa a fuoco
   message: Prova tts App
-  notify: mobile_app_claudio # CHANGE ME
+  notify: mobile_app_oneplus_a5010 # CHANGE ME
   call_no_annuncio: 1
   mobile:
     tts: true
@@ -23,7 +29,7 @@ service: script.my_notify
 data:
   title: Attenzione casa a fuoco
   message: Prova tts App
-  notify: mobile_app_claudio # CHANGE ME
+  notify: mobile_app_oneplus_a5010 # CHANGE ME
   call_no_annuncio: 1
   mobile:
     tts_text: Prova TTS casa a fuoco

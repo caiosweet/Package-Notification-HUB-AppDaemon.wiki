@@ -1,5 +1,10 @@
 ## Examples Notify
 
+- [Examples Notify](#examples-notify)
+  - [Multiple notification (friendly name)](#multiple-notification-friendly-name)
+  - [Multiple notification (entity_id)](#multiple-notification-entity_id)
+  - [Image + Multiple notification](#image--multiple-notification)
+
 ### Multiple notification (friendly name)
 
 ```yaml
@@ -27,7 +32,7 @@ service: script.my_notify
 data:
   title: Test Data
   message: 'Invio immagine'
-  notify: notify.mobile_app_claudio, telegram # CHANGE ME
+  notify: notify.mobile_app_oneplus_a5010, telegram # CHANGE ME
   call_no_annuncio: 1
   image: >-
     https://hassiohelp.eu/wp-content/uploads/2020/11/Notifer-3.0-00-2-2048x1451.jpg

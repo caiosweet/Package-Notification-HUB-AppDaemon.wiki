@@ -9,16 +9,20 @@
   - [Type announce](#type-announce)
   - [Send a sound from home assistant](#send-a-sound-from-home-assistant)
   - [Last Alexa](#last-alexa)
-  - [Sensor](#sensor)
+  - [Sensor Notifier Player Alexa](#sensor-notifier-player-alexa)
   - [Send tts and push message at the same time](#send-tts-and-push-message-at-the-same-time)
   - [Language and voice-id](#language-and-voice-id)
   - [SSML](#ssml)
   - [Prosody and whisper](#prosody-and-whisper)
+  - [Audio](#audio)
+  - [Audio 2](#audio-2)
   - [Wait time](#wait-time)
   - [Media content](#media-content)
   - [Media content extra](#media-content-extra)
   - [Notifier](#notifier)
+  - [Mode](#mode)
   - [Priority](#priority)
+  - [Event ID](#event-id)
 
 ### Send a custom message only for Alexa
 
@@ -95,17 +99,19 @@ data:
 ### Send a sound from home assistant 
 [Note the following requirements and limitations][ssmlaudio]
 The file used for this test can be found in the [sounds folder][assets]
+! still work?
 
 ```yaml
 service: script.my_notify
 data:
   alexa:
     message: test
+    ssml: true
     audio: https://YOURDOMAIN.duckdns.org/local/comic.mp3
 ```
 
 ### Last Alexa
-In this example, you need the [sensor.last_alexa](./Utility#sensor-last-alexa) and see [Amazon Sounds][amazonsounds]
+In this example, you need the [sensor.last_alexa](./Utility#sensor-last-alexa)
 
 ```yaml
 service: script.my_notify
@@ -115,7 +121,7 @@ data:
     media_player: Last Alexa
 ```
 
-### Sensor
+### Sensor Notifier Player Alexa
 Of course, you can use the sensor in the package or your own specific one, 
 provided that it has in the state one or more media player entities.
 
@@ -179,6 +185,28 @@ data:
     volume: 0.4
 ```
 
+### Audio
+Audio [Amazon Sounds][amazonsounds]
+
+```yaml
+service: script.my_notify
+data:
+  alexa:
+    ssml: true
+    audio: soundbank://soundlibrary/foley/amzn_sfx_clock_ticking_01
+```
+
+### Audio 2
+
+```yaml
+service: script.my_notify
+data:
+  alexa:
+    ssml: true
+    audio: >
+      <audio src="soundbank://soundlibrary/home/amzn_sfx_doorbell_01"/>
+```
+
 ### Wait time
 You can use wait_time to increase the pause between messages.
 Useful for long and complex templates, or for sounds.
@@ -233,6 +261,19 @@ data:
     notifier: alexa_media_sala # CHANGE ME
 ```
 
+### Mode
+
+```yaml
+service: script.my_notify
+data:
+  alexa:
+    mode: "{{is_state('sun.sun', 'above_horizon')}}"
+    message: >-
+      message test with condition
+    type: announce
+    media_player: last alexa
+```
+
 ### Priority
 
 ```yaml
@@ -242,6 +283,39 @@ data:
   alexa:
     priority: true
     message: This message will always play
+```
+
+### Event ID
+
+```yaml
+automation:
+  - alias: Basement light left on for 10 minutes
+    trigger:
+      platform: state
+      entity_id: light.basement_light
+      to: "on"
+      for:
+        minutes: 10
+    action:
+      - service: script.my_notify
+        data:
+          title: "Basement light left on"
+          message: "The Basement light has been on for a long time. Do you want me to turn it off?"
+          alexa:
+            voice: giorgio
+            event_id: "basement_light_event"
+            media_player: last_alexa
+
+  - alias: Turn off Basement light via event
+    trigger:
+      platform: event
+      event_type: alexa_actionable_notification
+      event_data:
+        event_id: basement_light_event
+        event_response: ResponseYes
+    action:
+      - service: light.turn_off
+        entity_id: light.basement_light
 ```
 
 <!-- Amazon Alexa Reference -->

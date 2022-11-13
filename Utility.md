@@ -42,17 +42,16 @@ logger:
 ## [Sensor Last Alexa](https://github.com/custom-components/alexa_media_player/wiki#setting-up-a-last-alexa-sensor)
 
 ```yaml
-# Old and Classic Last Alexa sensor
-- platform: template
-  sensors:
-    last_alexa:
-      value_template: >
-        {{ states.media_player | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
-
-# Sensor Last Alexa based on the group.media_player_alexa (see hub extra)
-- platform: template
-  sensors:
-    last_alexa:
-      value_template: >
-        {{ expand(states.group.media_player_alexa) | selectattr('attributes.last_called','eq',True) | map(attribute='entity_id') | first }}
+# Sensor Last Alexa based on the group.notifier_player_alexa
+template:
+  - sensor:
+      - name: last alexa
+        unique_id: last_alexa
+        state: >
+          {{ expand(states.group.notifier_player_alexa) 
+          | selectattr('attributes.last_called', 'eq', True) 
+          | map(attribute = 'entity_id') 
+          | first }}
+        availability: >
+          {{ expand(states.group.notifier_player_alexa) | selectattr('attributes.last_called','eq',True) | first is defined }}
 ```

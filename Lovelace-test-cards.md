@@ -39,7 +39,7 @@ cards:
           service_data:
             notify: 0
             alexa:
-              message_tts: prova alexa message
+              message: prova alexa message
       - type: button
         name: Google Only
         icon: mdi:google-home
@@ -50,7 +50,7 @@ cards:
             notify: 0
             # call_no_annuncio: 1
             google:
-              message_tts: prova google message
+              message: prova google message
 
   - type: button
     name: Alexa + Google + Main Message
@@ -164,7 +164,7 @@ cards:
             alexa:
               message: Ti ricordo, che puoi usare "message", sotto il parametro Alexa.
             google:
-              message_tts: Ti ricordo, che puoi usare "message", sotto il parametro Google.
+              message: Ti ricordo, che puoi usare "message", sotto il parametro Google.
 
   # ALEXA 
   - type: markdown
@@ -202,7 +202,7 @@ cards:
           service_data:
             notify: 0
             alexa:
-              message_tts: Alpha one-two, this is X-ray two-three, ROGER, OUT
+              message: Alpha one-two, this is X-ray two-three, ROGER, OUT
               push: true
 
       - type: button
@@ -257,7 +257,7 @@ cards:
           service_data:
             notify: 0
             alexa:
-              message_tts: "Attenzione! Allerta Temporali"
+              message: "Attenzione! Allerta Temporali"
               # media_player: Last Alexa
               audio: >
                 <audio src="soundbank://soundlibrary/weather/thunder/thunder_01"/>
@@ -271,7 +271,7 @@ cards:
           service_data:
             notify: 0
             alexa:
-              message_tts: "Attenzione! Nebbia!"
+              message: "Attenzione! Nebbia!"
               # media_player: Last Alexa
               audio: "soundbank://soundlibrary/alarms/air_horns/air_horns_01"
 
@@ -360,7 +360,7 @@ cards:
       service_data:
         title: Attenzione casa a fuoco
         message: Prova tts App
-        notify: mobile_app_claudio # CHANGE ME
+        notify: mobile_app_oneplus_a5010 # CHANGE ME
         call_no_annuncio: 1
         mobile:
           tts: true
@@ -376,7 +376,7 @@ cards:
       service_data:
         title: Test Data
         message: 'Invio immagine'
-        notify: notify.mobile_app_claudio, telegram # CHANGE ME
+        notify: notify.mobile_app_oneplus_a5010, telegram # CHANGE ME
         call_no_annuncio: 1
         image: >-
           https://hassiohelp.eu/wp-content/uploads/2020/11/Notifer-3.0-00-2-2048x1451.jpg
