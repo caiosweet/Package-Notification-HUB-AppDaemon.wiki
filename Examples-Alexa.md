@@ -170,7 +170,7 @@ data:
 ```
 
 ### Prosody and whisper
-If whisper is true, it will apply effects, even though SSML is not active.
+If whisper is true, it will apply a whispering effect to the speech.
 
 ```yaml
 service: script.my_notify
@@ -178,6 +178,7 @@ data:
   alexa:
     message: >
       Parlo piano e a bassa voce. Sono le 11 Buonanotte e sogni d'oro!
+    ssml: true
     whisper: true
     rate: 80
     ssml_volume: 4.1

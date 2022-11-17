@@ -9,7 +9,7 @@ Welcome to the `Centro Notifiche` wiki. Please feel free to make any changes you
   - [Requirements](#requirements)
   - [Installation](#installation)
   - [File structure](#file-structure)
-    - [Secret](#secret)
+    - [Secrets](#secrets)
     - [Hub Main](#hub-main)
     - [Hub Alexa](#hub-alexa)
     - [Hub Google](#hub-google)
@@ -17,6 +17,7 @@ Welcome to the `Centro Notifiche` wiki. Please feel free to make any changes you
       - [Credits for inspiration and mechanism](#credits-for-inspiration-and-mechanism)
   - [Script Variables](#script-variables)
   - [Alexa](#alexa)
+    - [Alexa SSML options](#alexa-ssml-options)
     - [Alexa supported language and Voice](#alexa-supported-language-and-voice)
   - [Google](#google)
   - [License](#license)
@@ -136,25 +137,26 @@ In the package folder, you will find all the files you need for the Notification
 └── addons/
 └── backup/
 ├── config/
-│   ├── packages/
-│   │   ├── centro_notifiche/
-│   │   │   ├── hub_main.yaml
-│   │   │   └── hub_alexa.yaml
-│   │   │   └── hub_google.yaml
-│   │   │   └── hub_build_message.yml # <-- DO NOT MODIFY THE .yml EXTENSION
-│   │   │
-│   │   └── secret.yaml
 │   │
-│   └── home-assistant.log
+│   ├── packages/
+│   │   └── centro_notifiche/
+│   │       ├── hub_main.yaml
+│   │       ├── hub_alexa.yaml
+│   │       ├── hub_google.yaml
+│   │       └── hub_build_message.yml # <-- DO NOT MODIFY THE .yml EXTENSION
+│   │
+│   ├── home-assistant.log
+│   └── secret.yaml
 └── share/
 └── ssl/
 ```
 
-### [Secret][secret]
+### [Secrets][secrets_examples]
 
-The file '**secrets.yaml**' must be created in the folder 'packages'.
+The file [**secrets.yaml**][secrets] must be created in your Home Assistant configuration directory, if you don’t already have one.
+
 Here are the entries related to the entities present in the package.
-[How to compile the Secret file](./Secret)
+[How to compile the Secrets file](./Secrets)
 
 &nbsp;
 
@@ -303,7 +305,7 @@ data:
 
 ## [Alexa](#alexa)
 
-| Options            | Type        | Default      | Description                                                                                                   |
+| Name               | Type        | Default      | Description                                                                                                   |
 | ------------------ | ----------- | ------------ | ------------------------------------------------------------------------------------------------------------- |
 | message            | string      | Main message | You can also use message, overwrites the main message anyway and does not pass to the build message template. |
 | media_player       | string/list | group        | **entity_id**, **friendly_name** or **both**, for media player, sensor or group. (comma separated list)       |
@@ -313,20 +315,25 @@ data:
 | title              | string      | Main title   | Title for the push service (not valid for dropin notification).                                               |
 | push               | bool        | False        | Send a push notification in addition to the tts message.                                                      |
 | wait_time          | float       | 3.0          | Estimated time to finish the message before moving on to the next. Value expressed in seconds (e.g. -2 or 8). |
-| ssml               | bool        | off          | By-pass switch SSML. Turn on-off automatic [SSML][ssml] mode.                                                 |
-| audio              | string      | None         | Audio file to play.                                                                                           |
-| language           | string      | it-IT        | The format is xx-XX (e.g. en-GB) see [supported language](#alexa-supported-language-and-voice) table.         |
-| rate               | float       | 100          | Modify the rate of the speech. min value **20** max **200**.                                                  |
-| pitch              | float       | 0.0          | Raise or lower the tone (pitch) of the speech. min value **-33.3** max **50**.                                |
-| ssml_volume        | float       | 0.0          | Change the volume for the speech. min value **-50** max **4.08**.                                             |
-| voice              | string      | Alexa        | Speak the text with the specified Amazon Polly voice. See supported voice-id table.                           |
-| whisper            | bool        | False        | Applies a whispering effect to the speech. If true, activate ssml automatically.                              |
+| ssml               | bool        | off          | By-pass switch [SSML][ssml] mode. (see [Alexa SSML options](#alexa-ssml-options))                             |
 | notifier           | string      | alexa_media  | Alexa services.                                                                                               |
 | media_content_id   | string      | None         | Ex. amzn_sfx_doorbell_chime_01, Alexa. GoodMorning. Play...                                                   |
 | media_content_type | string      | None         | sound, sequence, image, TUNEIN, AMAZON_MUSIC, SPOTIFY, APPLE_MUSIC...                                         |
 | mode               | bool        | False        | Useful to use as a switch with templates.                                                                     |
 | priority           | bool        | False        | By-pass Alexa switch and dnd.                                                                                 |
 | event_id           | string      | None         | [Alexa Actions custom skill][alexaactions].                                                                   |
+
+### Alexa [SSML][ssml] options
+
+| Options     | Type   | Default | Description                                                                                           |
+| ----------- | ------ | ------- | ----------------------------------------------------------------------------------------------------- |
+| audio       | string | None    | Audio file to play.                                                                                   |
+| language    | string | it-IT   | The format is xx-XX (e.g. en-GB) see [supported language](#alexa-supported-language-and-voice) table. |
+| pitch       | float  | 0.0     | Raise or lower the tone (pitch) of the speech. min value **-33.3** max **50**.                        |
+| rate        | float  | 100     | Modify the rate of the speech. min value **20** max **200**.                                          |
+| ssml_volume | float  | 0.0     | Change the volume for the speech. min value **-50** max **4.08**.                                     |
+| voice       | string | Alexa   | Speak the text with the specified Amazon Polly voice. See supported voice-id table.                   |
+| whisper     | bool   | False   | If true, applies a whispering effect to the speech.                                                   |
 
 ### Alexa supported language and Voice
 
@@ -359,7 +366,7 @@ data:
 
 ## [Google](#google)
 
-| Options            | Type        | Default      | Description                                   |
+| Name               | Type        | Default      | Description                                   |
 | ------------------ | ----------- | ------------ | --------------------------------------------- |
 | message            | string      | Main Message | Alternative message to the main one           |
 | media_player       | string/list | selected     | **entity_id** comma separated list.           |
@@ -388,7 +395,7 @@ MIT
 <!-- Centro Notifiche Reference -->
 
 [package]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/
-[secret]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/secrets.example
+[secrets_examples]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/secrets.example
 [hubmain]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/centro_notifiche/hub_main.yaml
 [hubgoogle]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/centro_notifiche/hub_google.yaml
 [hubbuild]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/centro_notifiche/hub_build_message.yml
@@ -415,7 +422,7 @@ MIT
 [ssmlaudio]: https://developer.amazon.com/it-IT/docs/alexa/custom-skills/speech-synthesis-markup-language-ssml-reference.html#audio
 
 <!-- Home Assistant Reference -->
-
+[secrets]: https://www.home-assistant.io/docs/configuration/secrets/#using-secretsyaml
 [timedate]: https://www.home-assistant.io/integrations/time_date/
 [workday]: https://www.home-assistant.io/integrations/workday/
 [packages]: https://www.home-assistant.io/docs/configuration/packages/#create-a-packages-folder

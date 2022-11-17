@@ -5,10 +5,11 @@
 - [How to install](./#Installation)
 - [New Features](./New-Features)
 - File:
-  - [Secret](./Secret)
+  - [Secrets](./Secrets)
   - [Hub Main](./Hub-Main)
   - [Hub Alexa](./Hub-Alexa)
   - [Hub Google](./Hub-Google)
+- [Migration](./Migration)
 - Examples:
   - [Alexa](./Examples-Alexa)
   - [Google](./Examples-Google)
@@ -20,3 +21,4 @@
 - [Utility](./Utility)
   - [Lovelace test card](./Lovelace-test-cards)
 - [[FAQ]]
+- 

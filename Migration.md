@@ -3,9 +3,12 @@
 1. Delete folder centro_notifiche
 2. Restart Home assistant
 3. Delete all orphan entities
-4. Clearing the browser cache
-5. Install package
-6. Restart Home assistant
-7. Update App Notifier
-8. Restart AppDemon
-9. Ready to go.
+4. Move secret from package folder to main secrets.yaml file
+5. Delete secrets.yaml in package folder if you don't use it for other scope.
+6. Clearing the browser cache
+7. Install package
+8. Check configuration
+9. Restart Home assistant
+10. Update App Notifier
+11. Restart AppDemon
+12. Ready to go.
