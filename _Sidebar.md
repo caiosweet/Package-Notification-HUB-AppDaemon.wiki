@@ -4,7 +4,7 @@
 - [Requirements](./#requirements)
 - [How to install](./#Installation)
 - [New Features](./New-Features)
-- File:
+- File structure description:
   - [Secrets](./Secrets)
   - [Hub Main](./Hub-Main)
   - [Hub Alexa](./Hub-Alexa)

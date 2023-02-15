@@ -16,6 +16,7 @@
   - [Prosody and whisper](#prosody-and-whisper)
   - [Audio](#audio)
   - [Audio 2](#audio-2)
+  - [Audio from local](#audio-from-local)
   - [Wait time](#wait-time)
   - [Media content](#media-content)
   - [Media content extra](#media-content-extra)
@@ -206,6 +207,17 @@ data:
     ssml: true
     audio: >
       <audio src="soundbank://soundlibrary/home/amzn_sfx_doorbell_01"/>
+```
+
+### Audio from local
+
+```yaml
+service: script.my_notify
+data:
+  alexa:
+    media_player: media_player.echo_dot
+    message: >
+      Test domain clodflrare <audio src="https://CHANGE_ME_YOUR_DOMAIN/local/comic.mp3"/>
 ```
 
 ### Wait time
