@@ -1,4 +1,5 @@
 # Migration
+Migration from 2022 version to 2023 
 
 1. Delete folder centro_notifiche
 2. Restart Home assistant
