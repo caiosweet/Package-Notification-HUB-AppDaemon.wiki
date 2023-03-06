@@ -146,7 +146,7 @@ In the package folder, you will find all the files you need for the Notification
 │   │       └── hub_build_message.yml # <-- DO NOT MODIFY THE .yml EXTENSION
 │   │
 │   ├── home-assistant.log
-│   └── secret.yaml
+│   └── secrets.yaml
 └── share/
 └── ssl/
 ```
