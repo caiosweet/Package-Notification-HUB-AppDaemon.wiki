@@ -5,9 +5,8 @@
 * Added management of Whatsapp messages. ([How to configure it](https://www.callmebot.com/blog/free-api-whatsapp-messages/))
 * Added HTML management in Telegram messages.
 
-* Improvments in menagement of companion app messages: it's possible to send images, TTS messages and more
-* Added management of Email, Pushover and Pushbullet messages
-* Initial support of Discord messages
-* Google Home: added "beta" resume stream function after TTS
-* Actionable Notifications with Companion app and Telegram (BETA)
+* Improvments in management of companion app messages
+* Management of Email, Gotify, Pushover, Pushbullet, Discord messages
+* Google Home: added resume stream function after TTS
+* Actionable Notifications with Companion app, Alexa and Telegram
 * Messages to multiple notification service
