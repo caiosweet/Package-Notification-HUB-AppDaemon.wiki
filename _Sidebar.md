@@ -21,4 +21,4 @@
 - [Utility](./Utility)
   - [Lovelace test card](./Lovelace-test-cards)
 - [[FAQ]]
-- 
+- [Changelog](./Changelog)
