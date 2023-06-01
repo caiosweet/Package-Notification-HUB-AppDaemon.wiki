@@ -11,17 +11,6 @@
 
 ```yaml
 notify:
-  ### PUSHBULLET
-  - name: pushbullet
-    platform: pushbullet
-    api_key: !secret pushbullet_api
-
-  ### PUSHOVER
-  - name: pushover
-    platform: pushover
-    api_key: !secret pushover_api
-    user_key: !secret pushover_user
-
   ### TELEGRAM
   - name: telegram
     platform: telegram
