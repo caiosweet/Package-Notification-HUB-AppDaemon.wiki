@@ -1,4 +1,5 @@
-Welcome to the `Centro Notifiche` wiki. Please feel free to make any changes you want and put it out.
+$${\color{green}Welcome \space \color{white}To \space \color{red}Centro \space Notifiche}\space Wiki$$
+<center> Please feel free to make any changes you want and put it out. </center>
 
 # Index
 
@@ -7,35 +8,33 @@ Welcome to the `Centro Notifiche` wiki. Please feel free to make any changes you
   - [What It Does](#what-it-does)
   - [How this works](#how-this-works)
   - [Requirements](#requirements)
+  - [Recommended](#recommended)
   - [Installation](#installation)
+    - [Manual Download](#manual-download)
   - [File structure](#file-structure)
-    - [Secrets](#secrets)
-    - [Hub Main](#hub-main)
-    - [Hub Alexa](#hub-alexa)
-    - [Hub Google](#hub-google)
-    - [Hub Build Message](#hub-build-message)
+    - [Hub Main File](#hub-main-file)
+    - [Hub Alexa File](#hub-alexa-file)
+    - [Hub Google File](#hub-google-file)
+    - [Hub Customize File](#hub-customize-file)
+    - [Hub Build Message File](#hub-build-message-file)
       - [Credits for inspiration and mechanism](#credits-for-inspiration-and-mechanism)
   - [Script Variables](#script-variables)
   - [Alexa](#alexa)
     - [Alexa SSML options](#alexa-ssml-options)
     - [Alexa supported language and Voice](#alexa-supported-language-and-voice)
+    - [See Examples Alexa](#see-examples-alexa)
   - [Google](#google)
+    - [See Examples Google](#see-examples-google)
   - [License](#license)
-
-&nbsp;
 
 ## What This Is
 
 Notification Center is a package for Home Assistant, which works together with the [Notifier][notifier] App in [AppDaemon][appdaemon].
 
-&nbsp;
-
 ## What It Does
 
 It is used to send, in one place, text messages (Telegram, Push...),
 TTS Google and Alexa, Voip notifications to you and/or your devices such as Pcs, smartphones, pads, etc.
-
-&nbsp;
 
 ## How this works
 
@@ -43,94 +42,62 @@ In summary, you send notifications with the script service ( `script.my_notify` 
 The script creates an event in Home Assistant, with the name " `notifier` " and with all the data set in the variables.
 Appdaemon’s Notifier application, which listens to the `notifier` event, distributes text, audio,
 and persistent notifications on the various devices based on the received data.
-The package must be configured with the secret file,
+The package must be configured with the [blueprints][blueprint_notifier_startup_configuration] file,
 essential to get the right information and avoid continuous changes in case of future updates.
-
-&nbsp;
 
 ## Requirements
 
-Before installing this package, you must install the following requirements.
+> __Warning__
+> Before installing this package, you must install the following requirements.
 
-* [AppDaemon][appdaemon] - [Addon][addon-ad]
+* [AppDaemon][appdaemon] - [Addon][appdaemon_addon] or [Container][appdaemon_container]
 * [Notifier][notifier] _([Guida HassioHelp][hh_appdaemon])_
-* [Home Assistant Community Store][hacs] _([Guida HassioHelp][hh_hacs])_
-* [Person Integration](https://www.home-assistant.io/integrations/person/), [Device tracker platform](https://www.home-assistant.io/integrations/device_tracker/)
-* [Sensor Time & Date][timedate]
-
-  <details>
-  <summary>Example - Click to expand</summary>
-
-  ```yaml
-        sensor:
-          - platform: time_date
-            display_options:
-              - "time"
-              - "date"
-              - "date_time"
-              - "date_time_utc"
-              - "date_time_iso"
-              - "time_date"
-              - "time_utc"
-              - "beat"
-  ```
-
-  </details>
-
-* [Sensor Workday][workday]
-  <details>
-  <summary>Example - Click to expand</summary>
-
-  ```yaml
-    binary_sensor:
-      - platform: workday
-        country: IT
-        workdays: [mon, tue, wed, thu, fri]
-        excludes: [sat, sun, holiday]
-        add_holidays:
-          - "2021-08-31"
-          - "2022-08-31"
-          - "2023-08-31"
-          - "2024-08-31"
-          - "2025-08-31"
-  ```
-
-  </details>
-
 * [Packages Folder][packages] _([Guida HassioHelp][hh_packages])_
-  <details>
-  <summary>Example configuration.yaml- Click to expand</summary>
-
   ```yaml
-    homeassistant:
-      packages: !include_dir_named packages
+  homeassistant:
+    packages: !include_dir_named packages
   ```
-
-  </details>
-
 * [Alexa Media Player Custom Component][customalexa]. Only for Alexa device ([wiki!][wikialexa])
 
-&nbsp;
+## Recommended
+
+* [HACS - Home Assistant Community Store][hacs] _([Guida HassioHelp][hh_hacs])_
+* [Person Integration](https://www.home-assistant.io/integrations/person/), [Device tracker platform](https://www.home-assistant.io/integrations/device_tracker/)
+* [Sensor Workday][workday]
 
 ## Installation
 
-1. Download [the last release from the release page][latest].
-   * Initialize the download by clicking on the "Source code(zip)" link at the bottom of the [page][latest].
-2. Unzip the file you downloaded wherever you prefer.
-3. Copy the `packages` folder to the Home Assistant configuration folder (usually `/config/`).
-4. Compile the [secret](#secret) file with your data.
-5. Restart Home Assistant.
-6. Configure your [Lovelace](#lovelace) GUI. [Here][lovelace] some examples and [here][extra] my configuration in yaml mode.
+1. Download the latest version of the [Notifier][notifier].
+2. [![][blueprint_import_shield]][blueprint_notifier_startup_configuration]
+3. Go to [![][ui_blueprints_shield]][ui_blueprints] and start configuring `Centro Notifiche - Configurazione Avvio`
+4. Finally, don't forget to toggle the download switch and hit save.
+5. Wait for a few seconds, if it doesn't work, restart AppDaemon.
+6. Configure your [Lovelace](#lovelace) GUI. [Here][lovelace] some examples.
+
+> __Note__ 
+> Don't worry, the hub_build_message and hub_customize files, if already present, will be renamed to .old and you won't lose your personal changes
+
+### Manual Download
+
+If you want to download manually, see below, but be careful, I assume packages is the name of the [packages][packages] folder.
+
+```bash
+mkdir -p packages/centro_notifiche
+cd packages/centro_notifiche
+wget https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/releases/latest/download/centro_notifiche.zip
+unzip -j centro_notifiche.zip "packages/centro_notifiche/*"
+rm centro_notifiche.zip
+```
+
+Some references
 
 * [Guida Installazione][guida3]
 * [Altre info][guida1]
 * [Forum][forum]
 
-&nbsp;
+## [File structure][hub_packages]
 
-## [File structure][package]
-
-In the package folder, you will find all the files you need for the Notification Center to work properly.
+In the package folder, you will find all the files you need, placed in the `centro_notifiche` folder, for the Notification Center to work properly.
 
 ```bash
 .
@@ -143,104 +110,44 @@ In the package folder, you will find all the files you need for the Notification
 │   │       ├── hub_main.yaml
 │   │       ├── hub_alexa.yaml
 │   │       ├── hub_google.yaml
+│   │       ├── hub_customize.yaml
 │   │       └── hub_build_message.yml # <-- DO NOT MODIFY THE .yml EXTENSION
 │   │
-│   ├── home-assistant.log
-│   └── secrets.yaml
+│   └── home-assistant.log
+│  
 └── share/
 └── ssl/
 ```
 
-### [Secrets][secrets_examples]
-
-The file [**secrets.yaml**][secrets] must be created in your Home Assistant configuration directory, if you don’t already have one.
-
-Here are the entries related to the entities present in the package.
-[How to compile the Secrets file](./Secrets)
-
-&nbsp;
-
-### [Hub Main][hubmain]
+### [Hub Main File][hub_main]
 
 This is the main file needed to create the `notifier` event via the my_notify script ( `script.my_notify` ).
 Contains numerous entities, from sensors to calculate the time of day,
 to the sensor for DND (Do Not Disturb), to the various switches to control
-priority of messages, text, tts, holidays and more.
+priority of messages, text, tts, holidays and more. [Hub Main - Pictures, jinja utility and full description](./Hub-Main)
 
-<details>
-<summary>To know all the package entities, use this jinja code in dev-tools templates - Click to expand</summary>
-
-```yaml
-{% for state in states if 'package' in state.attributes -%}
-{% if 'centro notifiche' in state.attributes.package|lower %}
-- {{ state.entity_id -}}
-{% endif %}
-{%- endfor %}
-```
-
-</details>
-
-<details>
-<summary>Jinja code to show all HubMain entities - Click to expand</summary>
-
-```yaml
-{% for state in states if 'package' in state.attributes -%}
-{% if 'centro notifiche' in state.attributes.package|lower
-  and 'main' in state.attributes.version|lower %}
-- {{ state.entity_id -}}
-{% endif %}
-{%- endfor %}
-```
-
-</details>
-
-&nbsp;
-
-### [Hub Alexa][hubgoogle]
+### [Hub Alexa File][hub_alexa]
 
 This file contains all the entities used for Alexa.
 If you don’t have any Amazon Alexa devices, you can delete it,
-saving useless entities in the system.
+saving useless entities in the system. [Hub Alexa - Pictures, jinja utility and full description](./Hub-Alexa)
 
-<details>
-<summary>Jinja code to show all HubAlexa entities - Click to expand</summary>
-
-```yaml
-{% for state in states if 'package' in state.attributes -%}
-{% if 'centro notifiche' in state.attributes.package|lower
-  and 'alexa' in state.attributes.version|lower %}
-- {{ state.entity_id -}}
-{% endif %}
-{%- endfor %}
-```
-
-</details>
-
-&nbsp;
-
-### [Hub Google][hubgoogle]
+### [Hub Google File][hub_google]
 
 This file contains all entities used for Google.
 If you don’t have any Google devices, you can delete it,
-saving useless entities in the system.
+saving useless entities in the system. [Hub Google - Pictures, jinja utility and full description](./Hub-Google)
 
-<details>
-<summary>Jinja code to show all HubGoogle entities - Click to expand</summary>
+### [Hub Customize File][hub_customize]
 
-```yaml
-{% for state in states if 'package' in state.attributes -%}
-{% if 'centro notifiche' in state.attributes.package|lower
-  and 'google' in state.attributes.version|lower %}
-- {{ state.entity_id -}}
-{% endif %}
-{%- endfor %}
-```
+[Manual Customization][manual_customization]
 
-</details>
+Entities are not supported or you can't customize what you need through the UI, you can do it manually from the hub_customize.yaml file. 
+This, to avoid as much as possible, to change the entity ID, which have reference in appdaemon, and to guarantee the functioning with the app notifier. [Hub Customize - Jinja utility and full description](./Hub-Customize)
 
-&nbsp;
+### [Hub Build Message File][hub_build]
 
-### [Hub Build Message][hubbuild]
+You could define macros or import them from [custom templates][custom_templates]
 
 <details>
 <summary>Some Examples - Click to expand</summary>
@@ -259,8 +166,6 @@ saving useless entities in the system.
 
 </details>
 
-&nbsp;
-
 ## [Script Variables](#script-variables)
 
 ```yaml
@@ -275,9 +180,8 @@ data:
 >
 > Always remember that these options override those set by default.
 
-&nbsp;
-
-**N.B.** Valid boolean value can be **1**, **True**, **On**, **Yes** or **0**, **False**, **Off**, **No**, even in lowercase letters.
+> __Note__ 
+> Valid boolean value can be **1**, **True**, **On**, **Yes** or **0**, **False**, **Off**, **No**, even in lowercase letters.
 
 | Name          | Type        | Default  | Description                                                                                                                |
 | ------------- | ----------- | -------- | -------------------------------------------------------------------------------------------------------------------------- |
@@ -300,8 +204,6 @@ data:
 | pushover      | dict        | None     | All data under [Pushover][pushover].                                                                                       |
 | telegram      | dict        | None     | All data under [Telegram][telegram].                                                                                       |
 | whatsapp      | dict        | None     | All data under [Whatsapp addon][whatsapp_addon] (whatsapp.send_message).                                                   |
-
-&nbsp;
 
 ## [Alexa](#alexa)
 
@@ -360,9 +262,7 @@ data:
 
 </details>
 
-[See Examples Alexa](./Examples-Alexa)
-
-&nbsp;
+### [See Examples Alexa](./Examples-Alexa)
 
 ## [Google](#google)
 
@@ -376,9 +276,10 @@ data:
 | mode               | bool        | Optional     | Useful to use as a switch with templates.     |
 | priority           | bool        | False        | By-pass Alexa switch and dnd.                 |
 
-[See Examples Google](./Examples-Google)
+### [See Examples Google](./Examples-Google)
 
-&nbsp;
+___
+___
 
 ## License
 
@@ -390,15 +291,19 @@ MIT
 
 [notifier]: https://github.com/jumping2000/notifier
 [appdaemon]: https://appdaemon.readthedocs.io/en/stable/index.html
-[addon-ad]: https://github.com/hassio-addons/repository
+[appdaemon_addon]: https://github.com/hassio-addons/repository
+[appdaemon_container]: https://hub.docker.com/r/acockburn/appdaemon
 
 <!-- Centro Notifiche Reference -->
 
-[package]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/
-[secrets_examples]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/secrets.example
-[hubmain]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/centro_notifiche/hub_main.yaml
-[hubgoogle]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/centro_notifiche/hub_google.yaml
-[hubbuild]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/centro_notifiche/hub_build_message.yml
+[blueprint_notifier_startup_configuration]: https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fcaiosweet%2FPackage-Notification-HUB-AppDaemon%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fcaiosweet%2Fnotifier_startup_configuration.yaml
+
+[hub_packages]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/
+[hub_main]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/centro_notifiche/hub_main.yaml
+[hub_alexa]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/centro_notifiche/hub_alexa.yaml
+[hub_google]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/centro_notifiche/hub_google.yaml
+[hub_customize]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/centro_notifiche/hub_customize.yaml
+[hub_build]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/centro_notifiche/hub_build_message.yml
 [automation]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/examples/hub_automations.yaml
 [lovelace]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/lovelace/
 [extra]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/extra/
@@ -421,22 +326,26 @@ MIT
 [ssml]: https://developer.amazon.com/it-IT/docs/alexa/custom-skills/speech-synthesis-markup-language-ssml-reference.html#about-ssml
 [ssmlaudio]: https://developer.amazon.com/it-IT/docs/alexa/custom-skills/speech-synthesis-markup-language-ssml-reference.html#audio
 
-<!-- Home Assistant Reference -->
-[secrets]: https://www.home-assistant.io/docs/configuration/secrets/#using-secretsyaml
-[timedate]: https://www.home-assistant.io/integrations/time_date/
-[workday]: https://www.home-assistant.io/integrations/workday/
-[packages]: https://www.home-assistant.io/docs/configuration/packages/#create-a-packages-folder
-[discord]: https://www.home-assistant.io/integrations/discord/
-[mobile_app]: https://companion.home-assistant.io/
-[pushover]: https://www.home-assistant.io/integrations/pushover/
-[telegram]: https://www.home-assistant.io/integrations/telegram/
-
 <!-- Alexa Media Reference -->
 
 [customalexa]: https://github.com/custom-components/alexa_media_player
 [wikialexa]: https://github.com/custom-components/alexa_media_player/wiki
 [lastalexa]: https://github.com/custom-components/alexa_media_player/wiki#creating-sensorlast_alexa
 [alexaactions]: https://github.com/keatontaylor/alexa-actions
+
+<!-- Home Assistant Reference -->
+[workday]: https://www.home-assistant.io/integrations/workday/
+[packages]: https://www.home-assistant.io/docs/configuration/packages/#create-a-packages-folder
+[discord]: https://www.home-assistant.io/integrations/discord/
+[mobile_app]: https://companion.home-assistant.io/
+[pushover]: https://www.home-assistant.io/integrations/pushover/
+[telegram]: https://www.home-assistant.io/integrations/telegram/
+[custom_templates]: https://www.home-assistant.io/docs/configuration/templating/#reusing-templates
+[manual_customization]: https://www.home-assistant.io/docs/configuration/customizing-devices/#manual-customization
+<!-- UI REDIRECT -->
+[ui_blueprints]: https://my.home-assistant.io/redirect/blueprints/
+[ui_blueprints_shield]: https://my.home-assistant.io/badges/blueprints.svg
+[blueprint_import_shield]: https://my.home-assistant.io/badges/blueprint_import.svg
 
 <!-- Addons -->
 
@@ -459,3 +368,16 @@ MIT
 
 <!--  ~~barrato~~
 [ interrogare alexa vocalmente su micro argomenti (alexa controlla le finestre, alexa controlla i riscaldamenti, etc...)](https://forum.hassiohelp.eu/showthread.php?tid=276&pid=1681#pid1681) -->
+
+<!--  other
+[![Open your Home Assistant instance and show your service developer tools with a specific service selected.](https://my.home-assistant.io/badges/developer_call_service.svg)](https://my.home-assistant.io/redirect/developer_call_service/?service=script.my_notify)
+
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jumping2000&repository=https%3A%2F%2Fgithub.com%2Fjumping2000%2Fnotifier&category=appdaemon)
+
+&nbsp;
+
+[![][black-shield]][black]
+[black]: http://github.com/psf/black
+[black-shield]: https://img.shields.io/badge/code%20style-black-black.svg?style=for-the-badge&labelColor=gray
+
+-->

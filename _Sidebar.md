@@ -4,13 +4,8 @@
 - [Requirements](./#requirements)
 - [How to install](./#Installation)
 - [New Features](./New-Features)
-- File structure description:
-  - [Secrets](./Secrets)
-  - [Hub Main](./Hub-Main)
-  - [Hub Alexa](./Hub-Alexa)
-  - [Hub Google](./Hub-Google)
 - [Migration](./Migration)
-- Examples:
+- [Examples](./Examples)
   - [Alexa](./Examples-Alexa)
   - [Google](./Examples-Google)
   - [Mobile](./Examples-Mobile)
@@ -20,5 +15,5 @@
   - [Integration](./Examples-Integration)
 - [Utility](./Utility)
   - [Lovelace test card](./Lovelace-test-cards)
-- [[FAQ]]
+- [FAQ](./faq)
 - [Changelog](./Changelog)

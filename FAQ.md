@@ -52,8 +52,6 @@ data:
 
 ```
 
-Please! Check the secret file carefully and make sure the services are correct.
-
 For Alexa, if the service work, try sending this message from dev-tools using scrript.my_notify
 
 ```yaml
