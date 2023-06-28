@@ -4,7 +4,6 @@
     - [Generic](#generic)
     - [TTS Alexa-Google](#tts-alexa-google)
     - [Phone Manager](#phone-manager)
-    - [User Interface](#user-interface)
     - [Notify Telegram](#notify-telegram)
 
 ### Generic
@@ -68,14 +67,6 @@ data:
 > When I try to forward a call with callmebot I get an error in the log: `Error in phone notification`
 
 You need to authorize CallMeBot to contact you **[here](https://api2.callmebot.com/txt/auth.php)**. This is required to avoid spam.
-
-### User Interface
-
-> Assistant name status unknown. I can’t write to the input_text.
-
-Click on the left icon, popup window will open, write the name here.
-Alternative, go to the /developer-tools/state (in the left menu) search input_text.personal_assistant_name,
-write the name in state and then click Set State.
 
 ### Notify Telegram
 

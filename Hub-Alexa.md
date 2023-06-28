@@ -1,18 +1,17 @@
-# Hub Alexa
+# Jinja helper template
 
-- [Hub Alexa](#hub-alexa)
+Put this code (copy and paste) into [templates](https://my.home-assistant.io/redirect/developer_template/).
 
 ```jinja
-{% for state in states | sort(reverse=false, attribute='entity_id') if 'attribution' in state.attributes -%}
-{% if 'centro notifiche alexa' in state.attributes.attribution | lower %}
-- {{ state.entity_id -}}
-{% endif %}
-{%- endfor %}
+- {{ states 
+| selectattr('object_id','match','notifier.*alexa', ignorecase=true)
+| sort(reverse=false, attribute='entity_id')
+| map(attribute='entity_id') | join('\n- ') }}
 ```
 
 ```yaml
 - binary_sensor.notifier_alexa_speak
-- button.notifier_ssml_reset
+- button.notifier_alexa_ssml_reset
 - group.notifier_player_alexa
 - input_boolean.notifier_alexa_smart_volume
 - input_boolean.notifier_alexa_ssml

@@ -10,6 +10,7 @@ $${\color{green}Welcome \space \color{white}To \space \color{red}Centro \space N
   - [Requirements](#requirements)
   - [Recommended](#recommended)
   - [Installation](#installation)
+    - [Automatic download](#automatic-download)
     - [Manual Download](#manual-download)
   - [File structure](#file-structure)
     - [Hub Main File](#hub-main-file)
@@ -68,18 +69,23 @@ essential to get the right information and avoid continuous changes in case of f
 ## Installation
 
 1. Download the latest version of the [Notifier][notifier].
-2. [![][blueprint_import_shield]][blueprint_notifier_startup_configuration]
-3. Go to [![][ui_blueprints_shield]][ui_blueprints] and start configuring `Centro Notifiche - Configurazione Avvio`
-4. Finally, don't forget to toggle the download switch and hit save.
-5. Wait for a few seconds, if it doesn't work, restart AppDaemon.
-6. Configure your [Lovelace](#lovelace) GUI. [Here][lovelace] some examples.
+2. Click on this badge [![][blueprint_import_shield]][blueprint_notifier_startup_configuration] you will be redirected in your Home Assistant instance to import the configuration automation.
+3. Go to [![][ui_blueprints_shield]][ui_blueprints] create and configure the automation `Centro Notifiche - Configurazione Avvio`
+4. Configure your [dashboard][dashboards]. Some basic examples to start using the app can be found [Here][lovelace]
+
+### Automatic download
+
+1. If you want the package to be downloaded automatically, don't forget to activate the download switch, at the end of the configuration, and press Save.
+2. Wait for a few seconds, if it doesn't work, restart AppDaemon.
 
 > __Note__ 
+> 
 > Don't worry, the hub_build_message and hub_customize files, if already present, will be renamed to .old and you won't lose your personal changes
+> If you have permission problems, or download errors, alternatively, you can download the package manually. (see below)
 
 ### Manual Download
 
-If you want to download manually, see below, but be careful, I assume packages is the name of the [packages][packages] folder.
+If you want to download manually, see below, but be careful. I assume packages is the name of the [packages][packages] folder.
 
 ```bash
 mkdir -p packages/centro_notifiche
@@ -334,6 +340,7 @@ MIT
 [alexaactions]: https://github.com/keatontaylor/alexa-actions
 
 <!-- Home Assistant Reference -->
+[dashboards]: https://www.home-assistant.io/dashboards
 [workday]: https://www.home-assistant.io/integrations/workday/
 [packages]: https://www.home-assistant.io/docs/configuration/packages/#create-a-packages-folder
 [discord]: https://www.home-assistant.io/integrations/discord/

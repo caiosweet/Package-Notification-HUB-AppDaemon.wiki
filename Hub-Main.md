@@ -1,11 +1,13 @@
-# Hub Main
+# Jinja helper template
+
+Put this code (copy and paste) into [templates](https://my.home-assistant.io/redirect/developer_template/).
 
 ```jinja
-{% for state in states | sort(reverse=false, attribute='entity_id') if 'attribution' in state.attributes -%}
-{% if 'centro notifiche main' in state.attributes.attribution | lower %}
-- {{ state.entity_id -}}
-{% endif %}
-{%- endfor %}
+- {{ states 
+| selectattr('object_id','match','notifier.|centro_notifiche*', ignorecase=true)
+| rejectattr('object_id','match','.*alexa|.*google', ignorecase=true)
+| sort(reverse=false, attribute='entity_id')
+| map(attribute='entity_id') | join('\n- ') }}
 ```
 
 ```yaml
@@ -51,10 +53,10 @@
 - input_text.notifier_called_number
 - input_text.notifier_intercom_message
 - input_text.notifier_last_message
-- script.my_notify
 - select.notifier_text_notify
 - sensor.notifier_config
 - sensor.notifier_day_period
 - sensor.notifier_day_period_volume
+- sensor.notifier_debug_error
 - sensor.notifier_text_notify
 ````
