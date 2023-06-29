@@ -27,21 +27,25 @@ Put this code (copy and paste) into [templates](https://my.home-assistant.io/red
 - sensor.notifier_player_alexa
 ```
 
-<table>
-<tr>
-<th align="center">
-<img width="411" height="1">
-<p> 
-<small>
-<img src="./assets/images/alexa.png" width="411">
-</small>
-</p>
-</th>
 
-<th align="center">
-<img width="411" height="1">
-<p> 
-<small>
+<table>
+  <thead>
+    <tr>
+      <th width="500px">PREVIEW</th>
+      <th width="500px">DESCRIPTION</th>
+    </tr>
+  </thead>
+  <tbody>
+  <tr width="600px">
+<td>
+
+<p align="center">
+<img src="./assets/images/alexa.png" width="400">
+<br><br>
+</p>
+
+</td>
+<td>
 
 1. Alexa switch
     > On/Off Alexa
@@ -90,8 +94,10 @@ Put this code (copy and paste) into [templates](https://my.home-assistant.io/red
 15. Group Alexa
     > `group.notifier_player_alexa`
 
-</small>
-</p></th></tr><tr><td>
+</td>
+</tr>
+
+  </tbody>
 </table>
 
 ### Binary sensor Notifier alexa speak attributes
@@ -117,3 +123,5 @@ ssml_volume: 0
 whisper: false
 ssml: true
 ```
+
+
