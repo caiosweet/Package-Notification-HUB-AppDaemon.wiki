@@ -27,7 +27,6 @@ Put this code (copy and paste) into [templates](https://my.home-assistant.io/red
 - sensor.notifier_player_alexa
 ```
 
-
 <table>
   <thead>
     <tr>
@@ -38,12 +37,10 @@ Put this code (copy and paste) into [templates](https://my.home-assistant.io/red
   <tbody>
   <tr width="600px">
 <td>
-
 <p align="center">
-<img src="./assets/images/alexa.png" width="400">
+<img src="./assets/images/alexa.png">
 <br><br>
 </p>
-
 </td>
 <td>
 
