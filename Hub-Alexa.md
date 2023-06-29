@@ -36,12 +36,7 @@ Put this code (copy and paste) into [templates](https://my.home-assistant.io/red
   </thead>
   <tbody>
   <tr width="600px">
-<td>
-<p align="center">
-<img src="./assets/images/alexa.png">
-<br><br>
-</p>
-</td>
+<td><img src="./assets/images/alexa.png" width="500"></td>
 <td>
 
 1. Alexa switch
