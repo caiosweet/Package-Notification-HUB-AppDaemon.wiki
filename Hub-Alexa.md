@@ -91,47 +91,45 @@ Put this code (copy and paste) into [templates](https://my.home-assistant.io/red
     > Supported Amazon Polly [voices](https://developer.amazon.com/en-US/docs/alexa/custom-skills/speech-synthesis-markup-language-ssml-reference.html#voice).
     >
     > `input_select.notifier_alexa_voice`
-9.  Alexa language
+9. Alexa language
     > Supported locales for the xml:[lang](https://developer.amazon.com/en-US/docs/alexa/custom-skills/speech-synthesis-markup-language-ssml-reference.html#lang) attribute.
     >
     > `input_select.notifier_alexa_language`
 
 > 10, 11, 12 - Modifies the pitch, rate and volume of the tagged speech. [Prosody](https://developer.amazon.com/en-US/docs/alexa/custom-skills/speech-synthesis-markup-language-ssml-reference.html#prosody)
 
-1.  Alexa prosody pitch
-    > `input_number.notifier_alexa_prosody_pitch`
-2.  Alexa prosody rate
-    > `input_number.notifier_alexa_prosody_rate`
-3.  Alexa prosody volume
-    > `input_number.notifier_alexa_prosody_volume`
-4.  Alexa sml reset
-    > A simple button, to set the default values for the volume, pitch, and rate of the tagged speech SSML
-    >
-    > `button.notifier_alexa_ssml_reset`
-5.  Sensor Alexa
-    > The sensor returns the currently selected media players as status, separated by a comma and the friendly names and the list of media players as attributes. It is also used to check that they actually exist in the system.
-    >
-    ```yaml
-    selected: Sala
-    entities:
-    - media_player.sala
-    icon: mdi:speaker
-    friendly_name: Player Alexa Predefinito
-    attribution: Centro Notifiche 🔔 Caio & Gianpi by hassiohelp.eu
-    ```
-    > `sensor.notifier_player_alexa`
-6.  Group Alexa
-    > It is the group created automatically, with all the media players selected by the user, during configuration.
-    >
-    ```yaml
-    entity_id:
-    - media_player.sala
-    - media_player.studio
-    - media_player.echo_dot
-    order: 16
-    auto: true
-    friendly_name: Gruppo Alexa
-    attribution: Centro Notifiche 🔔 Caio & Gianpi by hassiohelp.eu
-    icon: mdi:speaker-multiple
-    ```
-    > `group.notifier_player_alexa`
+10. Alexa prosody pitch
+     > `input_number.notifier_alexa_prosody_pitch`
+11. Alexa prosody rate
+     > `input_number.notifier_alexa_prosody_rate`
+12. Alexa prosody volume
+     > `input_number.notifier_alexa_prosody_volume`
+13. Alexa sml reset
+     > A simple button, to set the default values for the volume, pitch, and rate of the tagged speech SSML
+     >
+     > `button.notifier_alexa_ssml_reset`
+14. Sensor Alexa
+     > The sensor returns the currently selected media players as status, separated by a comma and the friendly names and the list of media players as attributes. It is also used to check that they actually exist in the system.
+     ```yaml
+     selected: Sala
+     entities:
+     - media_player.sala
+     icon: mdi:speaker
+     friendly_name: Player Alexa Predefinito
+     attribution: Centro Notifiche 🔔 Caio & Gianpi by hassiohelp.eu
+     ```
+     > `sensor.notifier_player_alexa`
+15. Group Alexa
+     > It is the group created automatically, with all the media players selected by the user, during configuration.
+     ```yaml
+     entity_id:
+     - media_player.sala
+     - media_player.studio
+     - media_player.echo_dot
+     order: 16
+     auto: true
+     friendly_name: Gruppo Alexa
+     attribution: Centro Notifiche 🔔 Caio & Gianpi by hassiohelp.eu
+     icon: mdi:speaker-multiple
+     ```
+     > `group.notifier_player_alexa`
