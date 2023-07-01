@@ -93,7 +93,7 @@ essential to get the right information and avoid continuous changes in case of f
 
 ### Manual Download
 
-If you want to download manually, see below, but be careful. I assume packages is the name of the [packages][packages] folder.
+If you want to download manually, see below, but be careful. I assume __packages__ is the name of the [packages][packages] folder.
 
 ```bash
 mkdir -p packages/centro_notifiche
