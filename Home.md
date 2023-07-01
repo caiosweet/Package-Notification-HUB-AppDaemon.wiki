@@ -10,6 +10,7 @@ $${\color{green}Welcome \space \color{white}To \space \color{red}Centro \space N
   - [Requirements](#requirements)
   - [Recommended](#recommended)
   - [Installation](#installation)
+    - [Manage your configuration with a simple interface.](#manage-your-configuration-with-a-simple-interface)
     - [Automatic download](#automatic-download)
     - [Manual Download](#manual-download)
   - [File structure](#file-structure)
@@ -68,10 +69,17 @@ essential to get the right information and avoid continuous changes in case of f
 
 ## Installation
 
+### Manage your configuration with a simple interface.
+
+![The Nginx Proxy Manager add-on](./assets/videos/blueprint_centro_notifiche_configuration_and_changes.gif)
+
 1. Download the latest version of the [Notifier][notifier].
-2. Click on this badge [![][blueprint_import_shield]][blueprint_notifier_startup_configuration] you will be redirected in your Home Assistant instance to import the configuration automation.
-3. Go to [![][ui_blueprints_shield]][ui_blueprints] create and configure the automation `Centro Notifiche - Configurazione Avvio`
-4. Configure your [dashboard][dashboards]. Some basic examples to start using the app can be found [Here][lovelace]
+2. Click the Home Assistant My button below to open the import blueprint on your Home Assistant instance. 
+
+    [![][blueprint_import_shield]][blueprint_notifier_startup_configuration]
+3. [Go to Settings > Automations & Scenes > Blueprints.][ui_blueprints] 
+4. Create and configure the automation `Centro Notifiche - Configurazione Avvio`
+5. Configure your [dashboard][dashboards]. Some basic examples to start using the app can be found [Here][lovelace]
 
 ### Automatic download
 
@@ -386,5 +394,7 @@ MIT
 [![][black-shield]][black]
 [black]: http://github.com/psf/black
 [black-shield]: https://img.shields.io/badge/code%20style-black-black.svg?style=for-the-badge&labelColor=gray
+
+[![][ui_blueprints_shield]][ui_blueprints] 
 
 -->
