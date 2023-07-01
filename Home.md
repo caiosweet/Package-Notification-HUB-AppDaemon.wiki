@@ -1,4 +1,4 @@
-$${\color{green}Welcome \space \color{white}To \space \color{red}Centro \space Notifiche}\space Wiki$$
+$${\color{green}Welcome \space \color{gray}To \space \color{red}Centro \space Notifiche}\space Wiki$$
 <center> Please feel free to make any changes you want and put it out. </center>
 
 # Index
