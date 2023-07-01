@@ -13,6 +13,7 @@ $${\color{green}Welcome \space \color{gray}To \space \color{red}Centro \space No
     - [Manage your configuration with a simple interface.](#manage-your-configuration-with-a-simple-interface)
     - [Automatic download](#automatic-download)
     - [Manual Download](#manual-download)
+  - [Uninstall](#uninstall)
   - [File structure](#file-structure)
     - [Hub Main File](#hub-main-file)
     - [Hub Alexa File](#hub-alexa-file)
@@ -71,7 +72,7 @@ essential to get the right information and avoid continuous changes in case of f
 
 ### Manage your configuration with a simple interface.
 
-![The Nginx Proxy Manager add-on](./assets/videos/blueprint_centro_notifiche_configuration_and_changes.gif)
+![Blueprint Configuration](./assets/videos/blueprint_centro_notifiche_configuration_and_changes.gif)
 
 1. Download the latest version of the [Notifier][notifier].
 2. Click the Home Assistant My button below to open the import blueprint on your Home Assistant instance. 
@@ -108,6 +109,14 @@ Some references
 * [Guida Installazione][guida3]
 * [Altre info][guida1]
 * [Forum][forum]
+
+## Uninstall
+
+1. Turn off the download switch.
+2. Delte the `centro_notifiche` folder.
+3. Reload all yaml configuration.
+4. You will see a persistent notification like this: Purge Notification Center PURGE DATABASE
+5. Now you can also delete the automation and/or blueprint.
 
 ## [File structure][hub_packages]
 
