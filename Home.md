@@ -1,6 +1,5 @@
-$$\LARGE \textbf{\color{green}Welcome \color{lightgray} To \color{red} Centro Notifiche \color{gray} Wiki}$$
-
-<center> Please feel free to make any changes you want and put it out. </center>
+$$\textbf{\color{green} \huge Welcome \color{lightgray} To \color{red} Centro Notifiche \color{gray} Wiki}$$
+<p align="center"> Please feel free to make any changes you want and put it out. </p>
 
 # Index
 
