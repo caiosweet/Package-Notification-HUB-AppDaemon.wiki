@@ -1,45 +1,42 @@
 $$\textbf{\color{green} \huge Welcome \color{lightgray} To \color{red} Centro Notifiche \color{gray} Wiki}$$
 <p align="center"> Please feel free to make any changes you want and put it out. </p>
 
-# Index
-
-- [Index](#index)
-  - [What This Is](#what-this-is)
-  - [What It Does](#what-it-does)
-  - [How this works](#how-this-works)
-  - [Requirements](#requirements)
-  - [Recommended](#recommended)
-  - [Installation](#installation)
-    - [Manage your configuration with a simple interface.](#manage-your-configuration-with-a-simple-interface)
-    - [Automatic download](#automatic-download)
-    - [Manual Download](#manual-download)
-  - [Uninstall](#uninstall)
-  - [File structure](#file-structure)
-    - [Hub Main File](#hub-main-file)
-    - [Hub Alexa File](#hub-alexa-file)
-    - [Hub Google File](#hub-google-file)
-    - [Hub Customize File](#hub-customize-file)
-    - [Hub Build Message File](#hub-build-message-file)
-      - [Credits for inspiration and mechanism](#credits-for-inspiration-and-mechanism)
-  - [Script Variables](#script-variables)
-  - [Alexa](#alexa)
-    - [Alexa SSML options](#alexa-ssml-options)
-    - [Alexa supported language and Voice](#alexa-supported-language-and-voice)
+- [What This Is](#what-this-is)
+- [What It Does](#what-it-does)
+- [How this works](#how-this-works)
+- [Requirements](#requirements)
+- [Recommended](#recommended)
+- [Installation](#installation)
+  - [Manage your configuration with a simple interface.](#manage-your-configuration-with-a-simple-interface)
+  - [Automatic download](#automatic-download)
+  - [Manual Download](#manual-download)
+- [Uninstall](#uninstall)
+- [File structure](#file-structure)
+  - [Hub Main File](#hub-main-file)
+  - [Hub Alexa File](#hub-alexa-file)
+  - [Hub Google File](#hub-google-file)
+  - [Hub Customize File](#hub-customize-file)
+  - [Hub Build Message File](#hub-build-message-file)
+    - [Credits for inspiration and mechanism](#credits-for-inspiration-and-mechanism)
+- [Script Variables](#script-variables)
+- [Alexa](#alexa)
+  - [Alexa SSML options](#alexa-ssml-options)
+  - [Alexa supported language and Voice](#alexa-supported-language-and-voice)
     - [See Examples Alexa](#see-examples-alexa)
-  - [Google](#google)
+- [Google](#google)
     - [See Examples Google](#see-examples-google)
-  - [License](#license)
+- [License](#license)
 
-## What This Is
+# What This Is
 
 Notification Center is a package for Home Assistant, which works together with the [Notifier][notifier] App in [AppDaemon][appdaemon].
 
-## What It Does
+# What It Does
 
 It is used to send, in one place, text messages (Telegram, Push...),
 TTS Google and Alexa, Voip notifications to you and/or your devices such as Pcs, smartphones, pads, etc.
 
-## How this works
+# How this works
 
 In summary, you send notifications with the script service ( `script.my_notify` ) via variables.
 The script creates an event in Home Assistant, with the name " `notifier` " and with all the data set in the variables.
@@ -48,7 +45,7 @@ and persistent notifications on the various devices based on the received data.
 The package must be configured with the [blueprints][blueprint_notifier_startup_configuration] file,
 essential to get the right information and avoid continuous changes in case of future updates.
 
-## Requirements
+# Requirements
 
 > __Warning__
 > Before installing this package, you must install the following requirements.
@@ -62,16 +59,16 @@ essential to get the right information and avoid continuous changes in case of f
   ```
 * [Alexa Media Player Custom Component][customalexa]. Only for Alexa device ([wiki!][wikialexa])
 
-## Recommended
+# Recommended
 
 * [HACS - Home Assistant Community Store][hacs] _([Guida HassioHelp][hh_hacs])_
 * [Home Assistant Community Add-ons](https://addons.community/)
 * [Person Integration](https://www.home-assistant.io/integrations/person/), [Device tracker platform](https://www.home-assistant.io/integrations/device_tracker/)
 * [Sensor Workday][workday]
 
-## Installation
+# Installation
 
-### Manage your configuration with a simple interface.
+## Manage your configuration with a simple interface.
 
 ![Blueprint Configuration](./assets/videos/blueprint_centro_notifiche_configuration_and_changes.gif)
 
@@ -83,7 +80,7 @@ essential to get the right information and avoid continuous changes in case of f
 4. Create and configure the automation `Centro Notifiche - Configurazione Avvio`
 5. Configure your [dashboard][dashboards]. Some basic examples to start using the app can be found [Here][lovelace]
 
-### Automatic download
+## Automatic download
 
 1. If you want the package to be downloaded automatically, don't forget to activate the download switch, at the end of the configuration, and press Save.
 2. Wait for a few seconds, if it doesn't work, restart AppDaemon.
@@ -93,7 +90,7 @@ essential to get the right information and avoid continuous changes in case of f
 > Don't worry, the hub_build_message and hub_customize files, if already present, will be renamed to .old and you won't lose your personal changes
 > If you have permission problems, or download errors, alternatively, you can download the package manually. (see below)
 
-### Manual Download
+## Manual Download
 
 If you want to download manually, see below, but be careful. I assume __packages__ is the name of the [packages][packages] folder.
 
@@ -111,7 +108,7 @@ Some references
 * [Altre info][guida1]
 * [Forum][forum]
 
-## Uninstall
+# Uninstall
 
 1. Turn off the download switch.
 2. Delte the `centro_notifiche` folder.
@@ -119,7 +116,7 @@ Some references
 4. You will see a persistent notification like this: Purge Notification Center PURGE DATABASE
 5. Now you can also delete the automation and/or blueprint.
 
-## [File structure][hub_packages]
+# [File structure][hub_packages]
 
 In the package folder, you will find all the files you need, placed in the `centro_notifiche` folder, for the Notification Center to work properly.
 
@@ -143,40 +140,40 @@ In the package folder, you will find all the files you need, placed in the `cent
 └── ssl/
 ```
 
-### [Hub Main File][hub_main]
+## [Hub Main File][hub_main]
 
 This is the main file needed to create the `notifier` event via the my_notify script ( `script.my_notify` ).
 Contains numerous entities, from sensors to calculate the time of day,
 to the sensor for DND (Do Not Disturb), to the various switches to control
 priority of messages, text, tts, holidays and more. [Hub Main - Pictures, jinja utility and full description](./Hub-Main)
 
-### [Hub Alexa File][hub_alexa]
+## [Hub Alexa File][hub_alexa]
 
 This file contains all the entities used for Alexa.
 If you don’t have any Amazon Alexa devices, you can delete it,
 saving useless entities in the system. [Hub Alexa - Pictures, jinja utility and full description](./Hub-Alexa)
 
-### [Hub Google File][hub_google]
+## [Hub Google File][hub_google]
 
 This file contains all entities used for Google.
 If you don’t have any Google devices, you can delete it,
 saving useless entities in the system. [Hub Google - Pictures, jinja utility and full description](./Hub-Google)
 
-### [Hub Customize File][hub_customize]
+## [Hub Customize File][hub_customize]
 
 [Manual Customization][manual_customization]
 
 Entities are not supported or you can't customize what you need through the UI, you can do it manually from the hub_customize.yaml file. 
 This, to avoid as much as possible, to change the entity ID, which have reference in appdaemon, and to guarantee the functioning with the app notifier. [Hub Customize - Jinja utility and full description](./Hub-Customize)
 
-### [Hub Build Message File][hub_build]
+## [Hub Build Message File][hub_build]
 
 You could define macros or import them from [custom templates][custom_templates]
 
 <details>
 <summary>Some Examples - Click to expand</summary>
 
-#### Credits for inspiration and mechanism
+### Credits for inspiration and mechanism
 
 [Janet (The Good Place) (@Lentron)][lentron]
 
@@ -190,7 +187,7 @@ You could define macros or import them from [custom templates][custom_templates]
 
 </details>
 
-## [Script Variables](#script-variables)
+# [Script Variables](#script-variables)
 
 ```yaml
 service: script.my_notify
@@ -229,7 +226,7 @@ data:
 | telegram      | dict        | None     | All data under [Telegram][telegram].                                                                                       |
 | whatsapp      | dict        | None     | All data under [Whatsapp addon][whatsapp_addon] (whatsapp.send_message).                                                   |
 
-## [Alexa](#alexa)
+# [Alexa](#alexa)
 
 | Name               | Type        | Default      | Description                                                                                                   |
 | ------------------ | ----------- | ------------ | ------------------------------------------------------------------------------------------------------------- |
@@ -249,7 +246,7 @@ data:
 | priority           | bool        | False        | By-pass Alexa switch and dnd.                                                                                 |
 | event_id           | string      | None         | [Alexa Actions custom skill][alexaactions].                                                                   |
 
-### Alexa [SSML][ssml] options
+## Alexa [SSML][ssml] options
 
 | Options     | Type   | Default | Description                                                                                           |
 | ----------- | ------ | ------- | ----------------------------------------------------------------------------------------------------- |
@@ -261,7 +258,7 @@ data:
 | voice       | string | Alexa   | Speak the text with the specified Amazon Polly voice. See supported voice-id table.                   |
 | whisper     | bool   | False   | If true, applies a whispering effect to the speech.                                                   |
 
-### Alexa supported language and Voice
+## Alexa supported language and Voice
 
 <details>
 <summary>Table - Click to expand</summary>
@@ -288,7 +285,7 @@ data:
 
 ### [See Examples Alexa](./Examples-Alexa)
 
-## [Google](#google)
+# [Google](#google)
 
 | Name               | Type        | Default      | Description                                   |
 | ------------------ | ----------- | ------------ | --------------------------------------------- |
@@ -305,7 +302,7 @@ data:
 ___
 ___
 
-## License
+# License
 
 MIT
 
