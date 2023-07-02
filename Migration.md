@@ -1,5 +1,10 @@
 # Migration
-Migration from 2022 version to 2023 
+
+## July 2023
+
+[Please see the new installation method using a blueprint.](https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/wiki#installation)
+
+## Migration from 2022 version to 2023 
 
 1. Delete folder centro_notifiche
 2. Restart Home assistant
