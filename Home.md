@@ -1,4 +1,5 @@
-$${\color{green}Welcome \space \color{gray}To \space \color{red}Centro \space Notifiche}\space Wiki$$
+$$\LARGE \textbf{\color{green}Welcome \color{lightgray} To \color{red} Centro Notifiche \color{gray} Wiki}$$
+
 <center> Please feel free to make any changes you want and put it out. </center>
 
 # Index
@@ -65,6 +66,7 @@ essential to get the right information and avoid continuous changes in case of f
 ## Recommended
 
 * [HACS - Home Assistant Community Store][hacs] _([Guida HassioHelp][hh_hacs])_
+* [Home Assistant Community Add-ons](https://addons.community/)
 * [Person Integration](https://www.home-assistant.io/integrations/person/), [Device tracker platform](https://www.home-assistant.io/integrations/device_tracker/)
 * [Sensor Workday][workday]
 
