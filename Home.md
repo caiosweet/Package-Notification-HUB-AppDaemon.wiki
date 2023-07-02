@@ -32,7 +32,7 @@ It is used to send, in one place, text messages (Telegram, Push...),
 TTS Google and Alexa, Voip notifications to you and/or your devices such as Pcs, smartphones, pads, etc.
 
 In summary, you send notifications with the script service ( `script.my_notify` ) via variables.
-The script creates an event in Home Assistant, with the name " `notifier` " and with all the data set in the variables.
+The script creates an event in Home Assistant, with the name `notifier` and with all the data set in the variables.
 Appdaemon’s Notifier application, which listens to the `notifier` event, distributes text, audio,
 and persistent notifications on the various devices based on the received data.
 The package must be configured with the [blueprints][blueprint_notifier_startup_configuration] file,
@@ -55,7 +55,7 @@ essential to get the right information and avoid continuous changes in case of f
 
 * [HACS - Home Assistant Community Store][hacs] _([Guida HassioHelp][hh_hacs])_
 * [Home Assistant Community Add-ons](https://addons.community/)
-* [Person Integration](https://www.home-assistant.io/integrations/person/), [Device tracker platform](https://www.home-assistant.io/integrations/device_tracker/)
+* [Person Integration][person] - [Device tracker][device_tracker]
 * [Sensor Workday][workday]
 
 # Installation
@@ -74,8 +74,8 @@ essential to get the right information and avoid continuous changes in case of f
 
 ## Automatic download
 
-1. If you want the package to be downloaded automatically, don't forget to activate the download switch, at the end of the configuration, and press Save.
-2. Wait for a few seconds, if it doesn't work, restart AppDaemon.
+1. If you want the package to be downloaded automatically, don't forget to activate the [download switch](./assets/videos/blueprint_switch_download.gif), at the end of the configuration, and press Save.
+2. Wait for a few seconds, if it doesn't work, [restart AppDaemon](./assets/videos/addon_restart.gif).
 
 > **✅ Note:** don't worry, the hub_build_message and hub_customize files, if already present, will be renamed to .old and you won't lose your personal changes.
 
@@ -95,7 +95,6 @@ rm centro_notifiche.zip
 
 Some references in Italian
 
-* [Guida AppDaemon][guida_appdaemon]
 * [Other info][guida3]
 * [Forum][forum]
 
@@ -324,7 +323,6 @@ $$\textbf{\color{#0099ff} \huge Enjoy Yourself \unicode{x1f973} Caio Sweet}$$
 [guida1]: https://hassiohelp.eu/2019/04/18/assistente-personale-e-centro-notifiche/
 [guida2]: https://hassiohelp.eu/2019/12/25/notifer/
 [guida3]: https://hassiohelp.eu/2020/11/09/centro-notifiche-3-0-appdaemon/
-[guida_appdaemon]: https://hassiohelp.eu/2019/12/23/appdaemon-automazioni-al-massimo/
 
 <!-- HassioHElp Reference -->
 
@@ -347,15 +345,19 @@ $$\textbf{\color{#0099ff} \huge Enjoy Yourself \unicode{x1f973} Caio Sweet}$$
 [alexaactions]: https://github.com/keatontaylor/alexa-actions
 
 <!-- Home Assistant Reference -->
+
 [dashboards]: https://www.home-assistant.io/dashboards
 [workday]: https://www.home-assistant.io/integrations/workday/
-[packages]: https://www.home-assistant.io/docs/configuration/packages/#create-a-packages-folder
 [discord]: https://www.home-assistant.io/integrations/discord/
-[mobile_app]: https://companion.home-assistant.io/
 [pushover]: https://www.home-assistant.io/integrations/pushover/
 [telegram]: https://www.home-assistant.io/integrations/telegram/
+[person]: https://www.home-assistant.io/integrations/person/
+[device_tracker]: https://www.home-assistant.io/integrations/device_tracker/
+[packages]: https://www.home-assistant.io/docs/configuration/packages/#create-a-packages-folder
 [custom_templates]: https://www.home-assistant.io/docs/configuration/templating/#reusing-templates
 [manual_customization]: https://www.home-assistant.io/docs/configuration/customizing-devices/#manual-customization
+[mobile_app]: https://companion.home-assistant.io/
+
 <!-- UI REDIRECT -->
 [ui_blueprints]: https://my.home-assistant.io/redirect/blueprints/
 [ui_blueprints_shield]: https://my.home-assistant.io/badges/blueprints.svg
@@ -379,6 +381,18 @@ $$\textbf{\color{#0099ff} \huge Enjoy Yourself \unicode{x1f973} Caio Sweet}$$
 [mf-social]: https://github.com/mf-social/Home-Assistant/blob/master/homeassistant/packages/interactive/notifications.yaml
 [3vasi0n89]: https://github.com/3vasi0n89/home-assistant-config-files/blob/master/packages/notification_center.yaml
 [happyleavesaoc]: https://github.com/happyleavesaoc/my-home-automation/blob/master/homeassistant/packages/briefings.yaml
+
+<!-- Video/Gif -->
+
+[Aaddon_install_appdaemon_1]: ./assets/videos/addon_install_appdaemon_1.gif
+[addon_install_appdaemon_2]: ./assets/videos/addon_install_appdaemon_2.gif
+[addon_install_appdaemon_3]: ./assets/videos/addon_install_appdaemon_3.gif
+[hacs_enable_appdaemon]: ./assets/videos/hacs_enable_appdaemon.gif
+[hacs_notifier_install_repository]: ./assets/videos/hacs_notifier_install_repository.gif
+[blueprint_centro_notifiche_configuration_and_changes]: ./assets/videos/blueprint_centro_notifiche_configuration_and_changes.gif
+[Aaddon_restart]: ./assets/videos/addon_restart.gif
+[blueprint_switch_download]: ./assets/videos/blueprint_switch_download.gif
+[hacs_automation_beta_version]: ./assets/videos/hacs_automation_beta_version.gif
 
 <!--  ~~barrato~~
 [ interrogare alexa vocalmente su micro argomenti (alexa controlla le finestre, alexa controlla i riscaldamenti, etc...)](https://forum.hassiohelp.eu/showthread.php?tid=276&pid=1681#pid1681) -->
