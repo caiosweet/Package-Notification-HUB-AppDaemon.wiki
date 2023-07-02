@@ -38,10 +38,9 @@ and persistent notifications on the various devices based on the received data.
 The package must be configured with the [blueprints][blueprint_notifier_startup_configuration] file,
 essential to get the right information and avoid continuous changes in case of future updates.
 
-# Requirements
+> **⚠ WARNING:** Before installing this package, you must install the following requirements.
 
-> __Warning__
-> Before installing this package, you must install the following requirements.
+# Requirements
 
 * [AppDaemon][appdaemon] - [Addon][appdaemon_addon] or [Container][appdaemon_container]
 * [Notifier][notifier] _([Guida HassioHelp][hh_appdaemon])_
@@ -65,13 +64,13 @@ essential to get the right information and avoid continuous changes in case of f
 
 ![Blueprint Configuration](./assets/videos/blueprint_centro_notifiche_configuration_and_changes.gif)
 
-1. Download the latest version of the [Notifier][notifier].
-2. Click the Home Assistant My button below to open the import blueprint on your Home Assistant instance. 
+1. ⏬ Download the latest version of the [Notifier][notifier].
+2. 👇 Click the Home Assistant My button below to open the import blueprint on your Home Assistant instance. 
 
     [![][blueprint_import_shield]][blueprint_notifier_startup_configuration]
-3. [Go to Settings > Automations & Scenes > Blueprints.][ui_blueprints] 
-4. Create and configure the automation `Centro Notifiche - Configurazione Avvio`
-5. Configure your [dashboard][dashboards]. Some basic examples to start using the app can be found [Here][lovelace]
+3. 👉 [Go to Settings > Automations & Scenes > Blueprints.][ui_blueprints] 
+4. ✍🏻 Create and configure the automation `Centro Notifiche - Configurazione Avvio`
+5. 👀 Configure your [dashboard][dashboards]. Some basic examples to start using the app can be found [Here][lovelace]
 
 ## Automatic download
 
@@ -94,10 +93,10 @@ unzip -j centro_notifiche.zip "packages/centro_notifiche/*"
 rm centro_notifiche.zip
 ```
 
-Some references
+Some references in Italian
 
-* [Guida Installazione][guida3]
-* [Altre info][guida1]
+* [Guida AppDaemon][guida_appdaemon]
+* [Other info][guida3]
 * [Forum][forum]
 
 # Uninstall
@@ -325,6 +324,7 @@ $$\textbf{\color{#0099ff} \huge Enjoy Yourself \unicode{x1f973} Caio Sweet}$$
 [guida1]: https://hassiohelp.eu/2019/04/18/assistente-personale-e-centro-notifiche/
 [guida2]: https://hassiohelp.eu/2019/12/25/notifer/
 [guida3]: https://hassiohelp.eu/2020/11/09/centro-notifiche-3-0-appdaemon/
+[guida_appdaemon]: https://hassiohelp.eu/2019/12/23/appdaemon-automazioni-al-massimo/
 
 <!-- HassioHElp Reference -->
 
