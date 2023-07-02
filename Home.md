@@ -78,10 +78,9 @@ essential to get the right information and avoid continuous changes in case of f
 1. If you want the package to be downloaded automatically, don't forget to activate the download switch, at the end of the configuration, and press Save.
 2. Wait for a few seconds, if it doesn't work, restart AppDaemon.
 
-> __Note__ 
-> 
-> Don't worry, the hub_build_message and hub_customize files, if already present, will be renamed to .old and you won't lose your personal changes
-> If you have permission problems, or download errors, alternatively, you can download the package manually. (see below)
+> **✅ Note:** don't worry, the hub_build_message and hub_customize files, if already present, will be renamed to .old and you won't lose your personal changes.
+
+> **⚠ WARNING:** If you have permission problems, or download errors, with other installation systems (e.g. ha-supervised, ha-container), alternatively, you can download the package manually (see [Manual Download](#manual-download)).
 
 ## Manual Download
 
