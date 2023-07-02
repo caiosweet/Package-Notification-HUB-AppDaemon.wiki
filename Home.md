@@ -1,9 +1,7 @@
 $$\textbf{\color{green} \huge Welcome \color{lightgray} To \color{red} Centro Notifiche \color{gray} Wiki}$$
 <p align="center"> Please feel free to make any changes you want and put it out. </p>
 
-- [What This Is](#what-this-is)
-- [What It Does](#what-it-does)
-- [How this works](#how-this-works)
+- [About](#about)
 - [Requirements](#requirements)
 - [Recommended](#recommended)
 - [Installation](#installation)
@@ -22,21 +20,16 @@ $$\textbf{\color{green} \huge Welcome \color{lightgray} To \color{red} Centro No
 - [Alexa](#alexa)
   - [Alexa SSML options](#alexa-ssml-options)
   - [Alexa supported language and Voice](#alexa-supported-language-and-voice)
-    - [See Examples Alexa](#see-examples-alexa)
+    - [Please see the Examples Alexa](#please-see-the-examples-alexa)
 - [Google](#google)
-    - [See Examples Google](#see-examples-google)
-- [License](#license)
+    - [Please see the Examples Google](#please-see-the-examples-google)
 
-# What This Is
+# About
 
 Notification Center is a package for Home Assistant, which works together with the [Notifier][notifier] App in [AppDaemon][appdaemon].
 
-# What It Does
-
 It is used to send, in one place, text messages (Telegram, Push...),
 TTS Google and Alexa, Voip notifications to you and/or your devices such as Pcs, smartphones, pads, etc.
-
-# How this works
 
 In summary, you send notifications with the script service ( `script.my_notify` ) via variables.
 The script creates an event in Home Assistant, with the name " `notifier` " and with all the data set in the variables.
@@ -283,7 +276,7 @@ data:
 
 </details>
 
-### [See Examples Alexa](./Examples-Alexa)
+### [Please see the Examples Alexa](./Examples-Alexa)
 
 # [Google](#google)
 
@@ -297,22 +290,22 @@ data:
 | mode               | bool        | Optional     | Useful to use as a switch with templates.     |
 | priority           | bool        | False        | By-pass Alexa switch and dnd.                 |
 
-### [See Examples Google](./Examples-Google)
+### [Please see the Examples Google](./Examples-Google)
 
 ___
-___
 
-# License
+$$\textbf{\color{0099ff} \huge Enjoy Yourself 🥳 Caio Sweet}$$
 
-MIT
-
-[![N|Solid](https://avatars1.githubusercontent.com/u/24454580?s=400&u=4d6b36443980882e973bccdc4e1a280f7afdffda&v=4)](https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/wiki)
+<p align="center">
+<img src="https://github.com/caiosweet.png">
+<br><br>
+</p>
 
 <!-- AppDaemon Reference -->
 
 [notifier]: https://github.com/jumping2000/notifier
 [appdaemon]: https://appdaemon.readthedocs.io/en/stable/index.html
-[appdaemon_addon]: https://github.com/hassio-addons/repository
+[appdaemon_addon]: https://github.com/hassio-addons/addon-appdaemon
 [appdaemon_container]: https://hub.docker.com/r/acockburn/appdaemon
 
 <!-- Centro Notifiche Reference -->

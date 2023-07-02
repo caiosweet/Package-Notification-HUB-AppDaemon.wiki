@@ -1,8 +1,6 @@
 # Wiki
 
 - [Home](./)
-- [Requirements](./#requirements)
-- [How to install](./#Installation)
 - [New Features](./New-Features)
 - [Migration](./Migration)
 - [Examples](./Examples)
