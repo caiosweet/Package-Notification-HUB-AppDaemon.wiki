@@ -5,9 +5,18 @@ $$\textbf{\color{green} \huge Welcome \color{lightgray} To \color{red} Centro No
 - [Requirements](#requirements)
 - [Recommended](#recommended)
 - [Installation](#installation)
-  - [Manage your configuration with a simple interface.](#manage-your-configuration-with-a-simple-interface)
-  - [Automatic download](#automatic-download)
-  - [Manual Download](#manual-download)
+  - [AppDaemon](#appdaemon)
+    - [Home Assistant add-on](#home-assistant-add-on)
+    - [Other installation methods supported](#other-installation-methods-supported)
+  - [HACS](#hacs)
+  - [Notifier App](#notifier-app)
+    - [Use HACS](#use-hacs)
+    - [Manually](#manually)
+  - [Blueprint](#blueprint)
+  - [Package](#package)
+    - [Automatic download](#automatic-download)
+    - [Manual Download](#manual-download)
+  - [Restart AppDaemon](#restart-appdaemon)
 - [Uninstall](#uninstall)
 - [File structure](#file-structure)
   - [Hub Main File](#hub-main-file)
@@ -42,13 +51,13 @@ essential to get the right information and avoid continuous changes in case of f
 
 # Requirements
 
-* [AppDaemon][appdaemon] - [Addon][appdaemon_addon] or [Container][appdaemon_container]
-* [Notifier][notifier] _([Guida HassioHelp][hh_appdaemon])_
 * [Packages Folder][packages] _([Guida HassioHelp][hh_packages])_
   ```yaml
   homeassistant:
     packages: !include_dir_named packages
   ```
+* [AppDaemon][appdaemon] - [Addon][appdaemon_addon] or [Container][appdaemon_container]
+* [Notifier][notifier] _([Guida HassioHelp][hh_appdaemon])_
 * [Alexa Media Player Custom Component][customalexa]. Only for Alexa device ([wiki!][wikialexa])
 
 # Recommended
@@ -60,19 +69,88 @@ essential to get the right information and avoid continuous changes in case of f
 
 # Installation
 
-## Manage your configuration with a simple interface.
+## AppDaemon
 
-![Blueprint Configuration](./assets/videos/blueprint_centro_notifiche_configuration_and_changes.gif)
+### Home Assistant add-on
 
-1. ⏬ Download the latest version of the [Notifier][notifier].
-2. 👇 Click the Home Assistant My button below to open the import blueprint on your Home Assistant instance. 
+1. Click the Home Assistant My button below to open the add-on on your Home
+   Assistant instance.
+
+   [![Open this add-on in your Home Assistant instance.][addon-badge]][my_addon_appdaemon]
+
+2. Click the "Install" button to install the add-on.
+3. Start the "AppDaemon" add-on
+4. Check the logs of the "AppDaemon" add-on to see if everything went well.
+
+- Please, if you don't find the AppDaemon add-on in the Home Assistant add-on store, follow these [instructions to import Home Assistant Community Add-ons](https://addons.community/)
+
+- <details>
+  <summary>Video Install Addon appDaemon</summary>
+
+  ![Add Addon Appdaemon](./assets/videos/addon_install_appdaemon_1.gif)
+  ![Install Addon Appdaemon 1](./assets/videos/addon_install_appdaemon_2.gif)
+  ![Check Logs Addon Appdaemon 1](./assets/videos/addon_install_appdaemon_3.gif)
+
+  </details>
+
+### Other installation methods supported
+
+  - [Docker][appdaemon_container]
+  - [pip](https://appdaemon.readthedocs.io/en/latest/INSTALL.html#pip-install)
+
+## HACS
+
+- The Notifier app is best installed using [HACS](https://hacs.xyz/), so that you can easily track and download updates.
+Please follow the installation instructions on the official page [HACS download](https://hacs.xyz/docs/setup/download)
+
+- Make sure you have the option [Enable AppDaemon apps discovery & tracking](https://hacs.xyz/docs/categories/appdaemon_apps#enable-appdaemon-apps-in-hacs). This is located in: [Configuration -> Integrations -> HACS (CONFIGURE)](https://my.home-assistant.io/redirect/integration/?domain=hacs).
+
+  <details>
+  <summary>Video Option - Enable AppDaemon</summary>
+
+  ![HACS](./assets/videos/hacs_enable_appdaemon.gif)
+
+  </details>
+
+## Notifier App
+
+### Use HACS
+
+- click the button below
+
+  [![image](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jumping2000&repository=notifier&category=appdaemon)
+
+- <details>
+  <summary>Video Install Notifier App</summary>
+
+  ![HACS](./assets/videos/hacs_notifier_install_repository.gif)
+
+  </details>
+
+### Manually 
+  - download the notifier directory from inside the apps directory [here][notifier] to your local apps directory. That's all.
+
+
+## Blueprint
+
+- <details>
+  <summary>Video. Manage your configuration with a simple interface.</summary>
+
+  ![Blueprint Configuration](./assets/videos/blueprint_centro_notifiche_configuration_and_changes.gif)
+
+  </details>
+
+
+1. 👇 Click the Home Assistant My button below to open the import blueprint on your Home Assistant instance. 
 
     [![][blueprint_import_shield]][blueprint_notifier_startup_configuration]
-3. 👉 [Go to Settings > Automations & Scenes > Blueprints.][ui_blueprints] 
-4. ✍🏻 Create and configure the automation `Centro Notifiche - Configurazione Avvio`
-5. 👀 Configure your [dashboard][dashboards]. Some basic examples to start using the app can be found [Here][lovelace]
+2. 👉 [Go to Settings > Automations & Scenes > Blueprints.][ui_blueprints] 
+3. ✍🏻 Create and configure the automation `Centro Notifiche - Configurazione Avvio`
+4. 👀 Configure your [dashboard][dashboards]. Some basic examples to start using the app can be found [Here][lovelace]
 
-## Automatic download
+## Package
+
+### Automatic download
 
 1. If you want the package to be downloaded automatically, don't forget to activate the [download switch](./assets/videos/blueprint_switch_download.gif), at the end of the configuration, and press Save.
 2. Wait for a few seconds, if it doesn't work, [restart AppDaemon](./assets/videos/addon_restart.gif).
@@ -81,7 +159,7 @@ essential to get the right information and avoid continuous changes in case of f
 
 > **⚠ WARNING:** If you have permission problems, or download errors, with other installation systems (e.g. ha-supervised, ha-container), alternatively, you can download the package manually (see [Manual Download](#manual-download)).
 
-## Manual Download
+### Manual Download
 
 If you want to download manually, see below, but be careful. I assume __packages__ is the name of the [packages][packages] folder.
 
@@ -98,23 +176,57 @@ Some references in Italian
 * [Other info][guida3]
 * [Forum][forum]
 
+## Restart AppDaemon
+
+wait a few seconds for it to start and try to send a text from Intercom
+
+<details>
+<summary>Video Restart AppDaemon</summary>
+
+![Addon Restart](./assets/videos/addon_restart.gif)
+
+</details>
+
 # Uninstall
 
 1. Turn off the download switch.
-2. Delte the `centro_notifiche` folder.
-3. Reload all yaml configuration.
-4. You will see a persistent notification like this: Purge Notification Center PURGE DATABASE
-5. Now you can also delete the automation and/or blueprint.
+1. Delete the `centro_notifiche` folder.
+1. Reload all yaml configuration.
+1. You will see a persistent notification like this: Purge Notification Center PURGE DATABASE
+1. Now you can also delete the automation and blueprint.
 
 # [File structure][hub_packages]
 
-In the package folder, you will find all the files you need, placed in the `centro_notifiche` folder, for the Notification Center to work properly.
+In the config folder, you will find all the files you need.
+
+- The Notifier app in the `appdaemon/apps` directory
+- The blueprint in the `blueprints/automation/caiosweet` directory
+- The package in the `packages/centro_notifiche` directory
 
 ```bash
 .
 └── addons/
 └── backup/
 ├── config/
+│   ├── appdaemon/
+│   │   └── apps/
+│   │       └── notifier/
+│   │           ├── alexa_manager.py
+│   │           ├── alexa_manager.yaml
+│   │           ├── gh_manager.py
+│   │           ├── gh_manager.yaml
+│   │           ├── helpermoduler.py
+│   │           ├── notification_manager.py
+│   │           ├── notification_manager.yaml
+│   │           ├── notifier_dispatch.py
+│   │           ├── notifier_dispatch.yaml
+│   │           ├── phone_manager.py
+│   │           └── phone_manager.yaml
+│   │
+│   ├── blueprints/
+│   │   └── automation/
+│   │       └── caiosweet/
+│   │           └── notifier_startup_configuration.yaml
 │   │
 │   ├── packages/
 │   │   └── centro_notifiche/
@@ -291,20 +403,14 @@ data:
 
 ___
 
-$$\textbf{\color{#0099ff} \huge Enjoy Yourself \unicode{x1f973} Caio Sweet}$$
-
-<p align="center">
-<img src="https://github.com/caiosweet.png">
-<br><br>
-</p>
-
 <!-- AppDaemon Reference -->
 
 [notifier]: https://github.com/jumping2000/notifier
 [appdaemon]: https://appdaemon.readthedocs.io/en/stable/index.html
 [appdaemon_addon]: https://github.com/hassio-addons/addon-appdaemon
 [appdaemon_container]: https://hub.docker.com/r/acockburn/appdaemon
-
+[addon-badge]: https://my.home-assistant.io/badges/supervisor_addon.svg
+[my_addon_appdaemon]: https://my.home-assistant.io/redirect/supervisor_addon/?addon=a0d7b954_appdaemon&repository_url=https%3A%2F%2Fgithub.com%2Fhassio-addons%2Frepository
 <!-- Centro Notifiche Reference -->
 
 [blueprint_notifier_startup_configuration]: https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fcaiosweet%2FPackage-Notification-HUB-AppDaemon%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fcaiosweet%2Fnotifier_startup_configuration.yaml
@@ -398,7 +504,6 @@ $$\textbf{\color{#0099ff} \huge Enjoy Yourself \unicode{x1f973} Caio Sweet}$$
 [ interrogare alexa vocalmente su micro argomenti (alexa controlla le finestre, alexa controlla i riscaldamenti, etc...)](https://forum.hassiohelp.eu/showthread.php?tid=276&pid=1681#pid1681) -->
 
 <!--  other
-[![Open your Home Assistant instance and show your service developer tools with a specific service selected.](https://my.home-assistant.io/badges/developer_call_service.svg)](https://my.home-assistant.io/redirect/developer_call_service/?service=script.my_notify)
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jumping2000&repository=https%3A%2F%2Fgithub.com%2Fjumping2000%2Fnotifier&category=appdaemon)
 
