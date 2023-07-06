@@ -5,6 +5,7 @@ $$\textbf{\color{green} \huge Welcome \color{lightgray} To \color{red} Centro No
 - [Requirements](#requirements)
 - [Recommended](#recommended)
 - [Installation](#installation)
+  - [Enable Packages in Home Assistant](#enable-packages-in-home-assistant)
   - [AppDaemon](#appdaemon)
     - [Home Assistant add-on](#home-assistant-add-on)
     - [Other installation methods supported](#other-installation-methods-supported)
@@ -51,23 +52,28 @@ essential to get the right information and avoid continuous changes in case of f
 
 # Requirements
 
-* [Packages Folder][packages] _([Guida HassioHelp][hh_packages])_
-  ```yaml
-  homeassistant:
-    packages: !include_dir_named packages
-  ```
+* [Packages Folder][packages]
 * [AppDaemon][appdaemon] - [Addon][appdaemon_addon] or [Container][appdaemon_container]
-* [Notifier][notifier] _([Guida HassioHelp][hh_appdaemon])_
+* [Notifier][notifier]
 * [Alexa Media Player Custom Component][customalexa]. Only for Alexa device ([wiki!][wikialexa])
 
 # Recommended
 
-* [HACS - Home Assistant Community Store][hacs] _([Guida HassioHelp][hh_hacs])_
+* [HACS - Home Assistant Community Store][hacs]
 * [Home Assistant Community Add-ons](https://addons.community/)
 * [Person Integration][person] - [Device tracker][device_tracker]
 * [Sensor Workday][workday]
 
 # Installation
+
+## Enable Packages in Home Assistant
+
+First of all you need to enable [Packages Folder][packages] in Home Assistant.
+```yaml
+homeassistant:
+  packages: !include_dir_named packages
+```
+_[IT Guida HassioHelp][hh_packages]_
 
 ## AppDaemon
 
@@ -88,10 +94,14 @@ essential to get the right information and avoid continuous changes in case of f
   <summary>Video Install Addon appDaemon</summary>
 
   ![Add Addon Appdaemon](./assets/videos/addon_install_appdaemon_1.gif)
+
   ![Install Addon Appdaemon 1](./assets/videos/addon_install_appdaemon_2.gif)
+
   ![Check Logs Addon Appdaemon 1](./assets/videos/addon_install_appdaemon_3.gif)
 
   </details>
+
+  _[IT Guida HassioHelp][hh_appdaemon]_
 
 ### Other installation methods supported
 
@@ -100,7 +110,7 @@ essential to get the right information and avoid continuous changes in case of f
 
 ## HACS
 
-- The Notifier app is best installed using [HACS](https://hacs.xyz/), so that you can easily track and download updates.
+- The Notifier app is best installed using [HACS](https://hacs.xyz/) (Home Assistant Community Store), so that you can easily track and download updates.
 Please follow the installation instructions on the official page [HACS download](https://hacs.xyz/docs/setup/download)
 
 - Make sure you have the option [Enable AppDaemon apps discovery & tracking](https://hacs.xyz/docs/categories/appdaemon_apps#enable-appdaemon-apps-in-hacs). This is located in: [Configuration -> Integrations -> HACS (CONFIGURE)](https://my.home-assistant.io/redirect/integration/?domain=hacs).
@@ -112,11 +122,13 @@ Please follow the installation instructions on the official page [HACS download]
 
   </details>
 
+  _[IT Guida HassioHelp][hh_hacs]_
+
 ## Notifier App
 
 ### Use HACS
 
-- click the button below
+- Click the button below to add the custom repository into hacs and download it
 
   [![image](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jumping2000&repository=notifier&category=appdaemon)
 
@@ -128,7 +140,7 @@ Please follow the installation instructions on the official page [HACS download]
   </details>
 
 ### Manually 
-  - download the notifier directory from inside the apps directory [here][notifier] to your local apps directory. That's all.
+  - Download the notifier directory from inside the apps directory [here][notifier] to your local apps directory. That's all.
 
 
 ## Blueprint
@@ -161,7 +173,7 @@ Please follow the installation instructions on the official page [HACS download]
 
 ### Manual Download
 
-If you want to download manually, see below, but be careful. I assume __packages__ is the name of the [packages][packages] folder.
+If you want to download manually, see below, but be careful. I assume `packages` is the name of the [packages][packages] folder.
 
 ```bash
 mkdir -p packages/centro_notifiche
@@ -173,12 +185,13 @@ rm centro_notifiche.zip
 
 Some references in Italian
 
-* [Other info][guida3]
+* [Guida Centro Notifiche HassioHelp][guida3]
 * [Forum][forum]
 
 ## Restart AppDaemon
 
-wait a few seconds for it to start and try to send a text from Intercom
+To do this [Go to Settings > Add-ons > AppDaemon](https://my.home-assistant.io/redirect/supervisor_addon/?addon=a0d7b954_appdaemon) 
+and wait a few seconds for it to start and try to send a text from Intercom
 
 <details>
 <summary>Video Restart AppDaemon</summary>
