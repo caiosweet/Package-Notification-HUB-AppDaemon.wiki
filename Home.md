@@ -12,8 +12,12 @@ $$\textbf{\color{green} \huge Welcome \color{lightgray} To \color{red} Centro No
   - [HACS](#hacs)
   - [Notifier App](#notifier-app)
     - [Use HACS](#use-hacs)
-    - [Manually](#manually)
+    - [Manually Without HACS](#manually-without-hacs)
   - [Blueprint](#blueprint)
+    - [Use import blueprint](#use-import-blueprint)
+    - [Manually by copying the blueprint](#manually-by-copying-the-blueprint)
+  - [Create and configure the automation](#create-and-configure-the-automation)
+  - [Dashboard](#dashboard)
   - [Package](#package)
     - [Automatic download](#automatic-download)
     - [Manual Download](#manual-download)
@@ -48,6 +52,13 @@ and persistent notifications on the various devices based on the received data.
 The package must be configured with the [blueprints][blueprint_notifier_startup_configuration] file,
 essential to get the right information and avoid continuous changes in case of future updates.
 
+Some references in Italian:
+
+* [Since 2018/19 - Guida Centro Notifiche HassioHelp 1][guida1]
+* [Guida Centro Notifiche HassioHelp 2][guida2]
+* [Guida Centro Notifiche HassioHelp 3][guida3]
+* [Forum][forum]
+
 > **⚠ WARNING:** Before installing this package, you must install the following requirements.
 
 # Requirements
@@ -65,6 +76,9 @@ essential to get the right information and avoid continuous changes in case of f
 * [Sensor Workday][workday]
 
 # Installation
+
+The complete installation, including the requirements, is described below.
+In some cases, you can choose whether to continue manually or use the various tools provided (simple and fast). (example [My Home Assistant][my])
 
 ## Enable Packages in Home Assistant
 
@@ -139,7 +153,7 @@ Please follow the installation instructions on the official page [HACS download]
 
   </details>
 
-### Manually 
+### Manually Without HACS
   - Download the notifier directory from inside the apps directory [here][notifier] to your local apps directory. That's all.
 
 
@@ -152,13 +166,28 @@ Please follow the installation instructions on the official page [HACS download]
 
   </details>
 
+### Use import blueprint
 
 1. 👇 Click the Home Assistant My button below to open the import blueprint on your Home Assistant instance. 
 
     [![][blueprint_import_shield]][blueprint_notifier_startup_configuration]
-2. 👉 [Go to Settings > Automations & Scenes > Blueprints.][ui_blueprints] 
-3. ✍🏻 Create and configure the automation `Centro Notifiche - Configurazione Avvio`
-4. 👀 Configure your [dashboard][dashboards]. Some basic examples to start using the app can be found [Here][lovelace]
+   
+### Manually by copying the blueprint
+
+1. ⏬ Download the [blueprint file][blueprint_file] to your local blueprints directory, under `/blueprints/automation
+/caiosweet/
+`
+2. 🔄 Reload automation.
+
+## Create and configure the automation
+
+1. 👉 [Go to Settings > Automations & Scenes > Blueprints.][ui_blueprints]
+2. ✍🏻 Create and configure the automation `Centro Notifiche - Configurazione Avvio`.
+3. 🛠 To review or change the configuration, simply edit the [automation][ui_automation] you just created. (please, not the blueprint)
+
+## Dashboard
+
+1. 👀 Configure your [dashboard][dashboards]. Some basic examples to start using the app can be found [Here][lovelace]
 
 ## Package
 
@@ -183,11 +212,6 @@ unzip -j centro_notifiche.zip "packages/centro_notifiche/*"
 rm centro_notifiche.zip
 ```
 
-Some references in Italian
-
-* [Guida Centro Notifiche HassioHelp][guida3]
-* [Forum][forum]
-
 ## Restart AppDaemon
 
 To do this [Go to Settings > Add-ons > AppDaemon](https://my.home-assistant.io/redirect/supervisor_addon/?addon=a0d7b954_appdaemon) 
@@ -207,6 +231,8 @@ and wait a few seconds for it to start and try to send a text from Intercom
 1. Reload all yaml configuration.
 1. You will see a persistent notification like this: Purge Notification Center PURGE DATABASE
 1. Now you can also delete the automation and blueprint.
+1. If you used hacs, don't forget to remove the repository `Notifier`.
+1. If you manually installed the app, don't forget to delete the `Notifier` folder.
 
 # [File structure][hub_packages]
 
@@ -260,26 +286,26 @@ In the config folder, you will find all the files you need.
 This is the main file needed to create the `notifier` event via the my_notify script ( `script.my_notify` ).
 Contains numerous entities, from sensors to calculate the time of day,
 to the sensor for DND (Do Not Disturb), to the various switches to control
-priority of messages, text, tts, holidays and more. [Hub Main - Pictures, jinja utility and full description](./Hub-Main)
+priority of messages, text, tts, holidays and more. [See: Entities, Pictures, Jinja helper and Full description](./Hub-Main)
 
 ## [Hub Alexa File][hub_alexa]
 
 This file contains all the entities used for Alexa.
 If you don’t have any Amazon Alexa devices, you can delete it,
-saving useless entities in the system. [Hub Alexa - Pictures, jinja utility and full description](./Hub-Alexa)
+saving useless entities in the system. [See: Entities, Pictures, Jinja helper and Full description](./Hub-Alexa)
 
 ## [Hub Google File][hub_google]
 
 This file contains all entities used for Google.
 If you don’t have any Google devices, you can delete it,
-saving useless entities in the system. [Hub Google - Pictures, jinja utility and full description](./Hub-Google)
+saving useless entities in the system. [See: Entities, Pictures, Jinja helper and Full description](./Hub-Google)
 
 ## [Hub Customize File][hub_customize]
 
 [Manual Customization][manual_customization]
 
 Entities are not supported or you can't customize what you need through the UI, you can do it manually from the hub_customize.yaml file. 
-This, to avoid as much as possible, to change the entity ID, which have reference in appdaemon, and to guarantee the functioning with the app notifier. [Hub Customize - Jinja utility and full description](./Hub-Customize)
+This, to avoid as much as possible, to change the entity ID, which have reference in appdaemon, and to guarantee the functioning with the app notifier. [See: Jinja helper and Full description](./Hub-Customize)
 
 ## [Hub Build Message File][hub_build]
 
@@ -424,9 +450,11 @@ ___
 [appdaemon_container]: https://hub.docker.com/r/acockburn/appdaemon
 [addon-badge]: https://my.home-assistant.io/badges/supervisor_addon.svg
 [my_addon_appdaemon]: https://my.home-assistant.io/redirect/supervisor_addon/?addon=a0d7b954_appdaemon&repository_url=https%3A%2F%2Fgithub.com%2Fhassio-addons%2Frepository
+
 <!-- Centro Notifiche Reference -->
 
 [blueprint_notifier_startup_configuration]: https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fcaiosweet%2FPackage-Notification-HUB-AppDaemon%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fcaiosweet%2Fnotifier_startup_configuration.yaml
+[blueprint_file]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/blob/main/blueprints/automation/caiosweet/notifier_startup_configuration.yaml
 
 [hub_packages]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/
 [hub_main]: https://github.com/caiosweet/Package-Notification-HUB-AppDaemon/tree/main/packages/centro_notifiche/hub_main.yaml
@@ -466,6 +494,7 @@ ___
 <!-- Home Assistant Reference -->
 
 [dashboards]: https://www.home-assistant.io/dashboards
+[my]: https://www.home-assistant.io/integrations/my/
 [workday]: https://www.home-assistant.io/integrations/workday/
 [discord]: https://www.home-assistant.io/integrations/discord/
 [pushover]: https://www.home-assistant.io/integrations/pushover/
@@ -481,6 +510,9 @@ ___
 [ui_blueprints]: https://my.home-assistant.io/redirect/blueprints/
 [ui_blueprints_shield]: https://my.home-assistant.io/badges/blueprints.svg
 [blueprint_import_shield]: https://my.home-assistant.io/badges/blueprint_import.svg
+
+[ui_automation]: https://my.home-assistant.io/redirect/automations/
+[ui_automation_shield]: https://my.home-assistant.io/badges/automations.svg
 
 <!-- Addons -->
 
