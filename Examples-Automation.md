@@ -96,14 +96,15 @@ automation:
     trigger:
       - platform: state
         entity_id: binary_sensor.notifier_people_home
-        attribute: name
         for: "00:02:00"
     variables:
-      current_people: "{{ trigger.to_state.attributes.name |default([], true) }}"
-      previous_people: "{{ trigger.from_state.attributes.name |default([], true) }}"
-      people: "{{ current_people | reject('in', previous_people + ['Ospiti']) | list }}"
+      current_people: "{{ trigger.to_state.attributes.entity | default([], true) }}"
+      previous_people: "{{ trigger.from_state.attributes.entity | default([], true) }}"
+      people: "{{ current_people | reject('in', previous_people) | map('state_attr', 'friendly_name') | list }}"
       total_people: "{{ state_attr('group.notifier_location_tracker', 'entity_id') | count }}"
-    condition: "{{ not not people }}"
+    condition: 
+      - "{{ is_state('binary_sensor.notifier_people_home', 'on') }}"
+      - "{{ not not people }}"
     action:
       - service: script.my_notify
         data:

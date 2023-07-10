@@ -174,9 +174,7 @@ Please follow the installation instructions on the official page [HACS download]
    
 ### Manually by copying the blueprint
 
-1. ⏬ Download the [blueprint file][blueprint_file] to your local blueprints directory, under `/blueprints/automation
-/caiosweet/
-`
+1. ⏬ Download the [blueprint file][blueprint_file] to your local blueprints directory, under `/blueprints/automation/caiosweet/`
 2. 🔄 Reload automation.
 
 ## Create and configure the automation

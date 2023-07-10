@@ -1,6 +1,6 @@
-# FAQ
+# Frequently Asked Questions
 
-- [FAQ](#faq)
+- [Frequently Asked Questions](#frequently-asked-questions)
   - [Problem](#problem)
     - [Intercom send duplicate messages](#intercom-send-duplicate-messages)
     - [With the telegram service, I do not receive the images](#with-the-telegram-service-i-do-not-receive-the-images)
