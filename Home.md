@@ -156,8 +156,10 @@ Please follow the installation instructions on the official page [HACS download]
 ### Manually Without HACS
   - Download the notifier directory from inside the apps directory [here][notifier] to your local apps directory. That's all.
 
-
 ## Blueprint
+
+> 📌 Please note, that usually blueprints are able to create multiple automations with different parameters. 
+> This is not the case for this project, you only need to create **one automation** from the blueprint.
 
 - <details>
   <summary>Video. Manage your configuration with a simple interface.</summary>
@@ -309,10 +311,10 @@ This, to avoid as much as possible, to change the entity ID, which have referenc
 
 You could define macros or import them from [custom templates][custom_templates]
 
+### Credits for inspiration and mechanism
+
 <details>
 <summary>Some Examples - Click to expand</summary>
-
-### Credits for inspiration and mechanism
 
 [Janet (The Good Place) (@Lentron)][lentron]
 
@@ -321,8 +323,6 @@ You could define macros or import them from [custom templates][custom_templates]
 [Notifications (@mf-social)][mf-social]
 
 [Notification Center (@3vasi0n89)][3vasi0n89]
-
-[my-home-automation (@happyleavesaoc)][happyleavesaoc]
 
 </details>
 
@@ -529,7 +529,6 @@ ___
 [ccostan]: https://github.com/CCOSTAN/Home-AssistantConfig/blob/master/config/script/speech_engine.yaml
 [mf-social]: https://github.com/mf-social/Home-Assistant/blob/master/homeassistant/packages/interactive/notifications.yaml
 [3vasi0n89]: https://github.com/3vasi0n89/home-assistant-config-files/blob/master/packages/notification_center.yaml
-[happyleavesaoc]: https://github.com/happyleavesaoc/my-home-automation/blob/master/homeassistant/packages/briefings.yaml
 
 <!-- Video/Gif -->
 

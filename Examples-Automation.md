@@ -59,7 +59,6 @@ automation:
           message: |
             {{ icon }} Accesso {{ access }}: {{ ipv4 }}
             {{ as_timestamp(trigger.notification.created_at) | timestamp_custom('%X', true, now()) }}
-
           link: &link_tracker >-
             http://www.ip-tracker.org/locator/ip-lookup.php?ip={{ ipv4 }}
           notify: mobile app pixel 7, pushover, telegram
@@ -90,16 +89,26 @@ automation:
 ---
 automation:
   - alias: Centro Notifiche - Benvenuto
-    description: "Welcome Message"
+    description: >
+      Questa automazione invia un messaggio di benvenuto, ed è un puro esempio, 
+      di come poter utilizzare il sensore di presenza in casa insieme al gruppo di persone. 
+      In questo esempio, invia messaggi diversi a seconda del numero di persone che entrano in casa.
+      La variabile utilizzata è "Benvenuto" ed è contenuta nel nostro file hub_build_message.yml di esempio.
+   
+      This automation sends a welcome message and is a pure example, 
+      to be able to use the presence sensor in the house together with the group of people.
+      In this example, it sends different messages depending on the number of persons entering the house.
+      The variable used is "benvenuto" (welcome) and is contained in our example hub_build_message.yml file.
     mode: restart
     # initial_state: true
     trigger:
       - platform: state
         entity_id: binary_sensor.notifier_people_home
+        attribute: entity
         for: "00:02:00"
     variables:
       current_people: "{{ trigger.to_state.attributes.entity | default([], true) }}"
-      previous_people: "{{ trigger.from_state.attributes.entity | default([], true) }}"
+      previous_people: "{{ trigger.from_state.attributes.entity | default(current_people, true) }}"
       people: "{{ current_people | reject('in', previous_people) | map('state_attr', 'friendly_name') | list }}"
       total_people: "{{ state_attr('group.notifier_location_tracker', 'entity_id') | count }}"
     condition: 
@@ -116,44 +125,25 @@ automation:
           benvenuto: >-
             {%- macro single(person) -%}
             {{ [
-              "Finalmente a casa " ~person~ " ",
-              "Indovina chi è a casa? è " ~person~ " ",
-              person + " è ora in casa. ",
-              "Sei a casa " ~person~ ". Sentivo nostalgia di te. ",
-              "La nostra casa è ora completa, ripòsati e rilàssati! " ~person~ " ",
-              "La vita è come una canzone, sei di nuovo al posto tuo, " ~person~ " ",
-              "Ehilà!. " ~person~ " Di nuovo a casa!. ",
-              "Toc toc. Chi c'è qui? è " ~person~ " ",
-              person~ "!. Tu sei a casa!.",
-              "Conosco un segreto!. " ~person~ " è a casa!. ",
-              "Sto percependo un disturbo nella forza.. " ~person~ " deve essere a casa!. ",
-              "E la casa diventa una casa, con la presenza di " ~person~ " ",
-              person~ " è qui ora. Felice di rivederti. ",
-              person~ " è ora qui. ",
-              "Solo un piccolo annuncio. " ~person~ " è qui!. ",
-              "Perdonate l'interruzione, ma " ~person~ " è a casa!. ",
-              "I miei sistemi stanno rilevando la presenza di ulteriori umani. Lo stato di " ~person~ " è: in casa. "
-              ~person~ "!. La casa si sta attivando!. ",
-              "Welcome! " ~person~ "!. È bello rivederti!. Lasciami accendere la casa. ",
-              "Beh, sembra che " ~person~ " sia finalmente a casa!. Preparerò la casa per te. ",
-              "È bello vedere che sei di nuovo qui "~person~"!. Lasciami aprire la porta e preparare la casa. ",
-              "Fantastico, " ~person~ " è tra noi!. Permettimi di preparare la casa per te. "
+              "Welcome home " ~person~ "! It's nice to see you again! ",
+              "Well it looks like " ~person~ "'s finally home! I'll get the house ready for you. ",
+              "Awesome, " ~person~ "'s back! "
             ] | random }}
             {%- endmacro -%}
 
             {%- macro multiple(persons) -%}
             {{ [
-              "Finalmente! " ~persons~ ", siente di nuovo qui con me. ",
-              "Indovina chi è tornato a casa? Sono " ~persons~ " ",
-              persons + " sono ora in casa. ",
+              "Well, looks like " ~persons~ " are finally home! I'm going to the front door. ",
+              "Finally! " ~persons~ ", you're back here with me again. ",
+              "Guess who's back home? It's " ~persons~ " ",
             ] | random }}
             {%- endmacro -%}
 
             {%- macro all(persons) -%}
             {{ [
-              "La nostra casa è ora completa. ",
-              "Ci siamo tutti, non manca più nessuno. Faccio l'appello: " ~persons~ " ",
-              " Bene bene. La famiglia è al completo. ",
+              "Our house is now complete. ",
+              "We're all here, no one is missing anymore. I'm calling roll call: " ~persons~ " ",
+              "Good good. The family is complete. ",
             ] | random }}
             {%- endmacro -%}
 
@@ -164,6 +154,8 @@ automation:
             {% else -%}
               {{ multiple([people[:-1] | join(', '), 'e', people[-1]] | join(' ')) }}
             {% endif -%}
+          message: >-
+            it's {{ now().strftime('%I:%M %p') }}, and all is well!
 ```
 
 </details>
