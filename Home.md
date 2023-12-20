@@ -142,6 +142,50 @@ Please follow the installation instructions on the official page [HACS download]
 
 ### Use HACS
 
+> **⚠ WARNING:** Any AppDaemon app downloaded with HACS is stored in appdaemon/apps/ in your Home Assistant configuration directory.
+
+🚨 Breaking changes for addon-appdaemon v0.15.0 [Migrate AppDaemon config out of Home Assistant config folder](https://github.com/hassio-addons/addon-appdaemon/releases/tag/v0.15.0)
+
+If you want to use HACS and keep your apps up to date, you need to edit the [appdaemon configuration file](https://appdaemon.readthedocs.io/en/latest/CONFIGURE.html#appdaemon), and point to a different directory for apps.
+To do this, you can use for example, Home Assistant Add-on File editor. See Home Assistant [Advanced configuration](https://www.home-assistant.io/getting-started/configuration/)
+
+Why wont the file editor allow me to navigate out of config/?
+If you have a look at the app (configurator/file editor) there is an option that says enforce basepath, change that to false. Then restart the app.
+
+Below, a complete example, for those who use the AppDaemon addon. `/addon_configs/a0d7b954_appdaemon/appdaemon.yaml`
+
+```
+---
+secrets: /homeassistant/secrets.yaml
+appdaemon:
+  app_dir: /homeassistant/appdaemon/apps
+  latitude: !secret latitude_home
+  longitude: !secret longitude_home
+  elevation: !secret elevation_home
+  time_zone: Europe/Rome
+  plugins:
+    HASS:
+      type: hass
+http:
+  url: http://127.0.0.1:5050
+hadashboard:
+admin:
+api:
+
+# Optional
+logs:
+  main_log:
+    filename: /homeassistant/logs/appdaemon/appdaemon.log
+  access_log:
+    filename: /homeassistant/logs/appdaemon/access.log
+  error_log:
+    filename: /homeassistant/logs/appdaemon/error.log
+  diag_log:
+    filename: /homeassistant/logs/appdaemon/diag.log
+    log_generations: 1
+    log_size: 1024
+```
+
 - Click the button below to add the custom repository into hacs and download it
 
   [![image](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jumping2000&repository=notifier&category=appdaemon)
